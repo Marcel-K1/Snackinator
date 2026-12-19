@@ -75,6 +75,14 @@ public class GameManager : MonoBehaviour
         }
 
         float finalScore = score != null ? score.PlayerScore : 0f;
+        int bestCombo = ComboSystem.Instance != null ? ComboSystem.Instance.BestCombo : 0;
+        int snacksCaught = RunTracker.Instance != null ? RunTracker.Instance.SnacksCaught : 0;
+        int powerUpsCaught = RunTracker.Instance != null ? RunTracker.Instance.PowerUpsCaught : 0;
+        int hazardsHit = RunTracker.Instance != null ? RunTracker.Instance.HazardsHit : 0;
+
+        ComboSystem.Instance?.SaveComboStats();
+        ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit);
+
         PlayerPrefs.SetFloat(LastScoreKey, finalScore);
 
         if (finalScore >= highScore)

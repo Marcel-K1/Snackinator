@@ -13,6 +13,10 @@ public class ScoreWinner : MonoBehaviour
         }
 
         int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
-        highscoreText.text = $"Neue Höchstpunktzahl: {highScore}";
+        string summary = PlayerPrefs.GetString(ProgressionManager.LastRunSummaryKey, string.Empty);
+
+        highscoreText.text = string.IsNullOrEmpty(summary)
+            ? $"Neue Höchstpunktzahl: {highScore}"
+            : $"Neue Höchstpunktzahl: {highScore}\n{summary}";
     }
 }

@@ -19,10 +19,13 @@ public class Score : MonoBehaviour
         int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(HighScoreKey, 300f));
         int lastScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(LastScoreKey, 0f));
         string nameWinner = PlayerPrefs.GetString(NameKey, "Standard");
+        string summary = PlayerPrefs.GetString(ProgressionManager.LastRunSummaryKey, string.Empty);
 
         if (lastScore > 0)
         {
-            highscoreText.text = $"Punkte: {lastScore}\nHöchstpunktzahl: {highScore} ({nameWinner})";
+            highscoreText.text = string.IsNullOrEmpty(summary)
+                ? $"Punkte: {lastScore}\nHöchstpunktzahl: {highScore} ({nameWinner})"
+                : $"Punkte: {lastScore}\nHöchstpunktzahl: {highScore} ({nameWinner})\n{summary}";
         }
         else
         {

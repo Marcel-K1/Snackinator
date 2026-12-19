@@ -90,6 +90,7 @@ public class MenuManager : MonoBehaviour
         PlayerPrefs.DeleteKey(GameManager.HighScoreKey);
         PlayerPrefs.DeleteKey(GameManager.LastScoreKey);
         PlayerPrefs.DeleteKey(NameKey);
+        ProgressionManager.ResetAll();
         PlayerPrefs.Save();
         LoadScene("MainMenu");
     }
