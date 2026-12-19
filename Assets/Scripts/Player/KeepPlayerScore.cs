@@ -1,52 +1,62 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class KeepPlayerScore : MonoBehaviour
 {
-    [SerializeField]
-    private TextMeshProUGUI currentScore;
+    [SerializeField] private TextMeshProUGUI currentScore;
+    [SerializeField] private TextMeshProUGUI highScoreText;
+    [SerializeField] private ScoreData scoreData;
 
-    [SerializeField]
-    private TextMeshProUGUI highScoreText;
+    private float lastDisplayedScore = float.MinValue;
 
-    [SerializeField]
-    private ScoreData scoreData;
+    private void OnEnable()
+    {
+        Snack.OnSnackCaught += HandleSnackCaught;
+    }
+
+    private void OnDisable()
+    {
+        Snack.OnSnackCaught -= HandleSnackCaught;
+    }
 
     private void Start()
     {
-        highScoreText.text = PlayerPrefs.GetFloat("HighScore", 300).ToString();
+        if (highScoreText != null)
+        {
+            highScoreText.text = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)).ToString();
+        }
+        RefreshScoreDisplay();
+    }
+
+    private void HandleSnackCaught(Snack snack)
+    {
+        if (scoreData == null || snack == null)
+        {
+            return;
+        }
+
+        if (!snack.IsHazard)
+        {
+            scoreData.PlayerScore += snack.Points;
+        }
+        RefreshScoreDisplay();
     }
 
     private void Update()
     {
-        currentScore.text = scoreData.PlayerScore.ToString();
+        if (scoreData != null && !Mathf.Approximately(scoreData.PlayerScore, lastDisplayedScore))
+        {
+            RefreshScoreDisplay();
+        }
     }
 
-    //Teilt den Snacks verschiedene Punkte zu
-    private void OnTriggerEnter2D(Collider2D _collision)
+    private void RefreshScoreDisplay()
+    {
+        if (scoreData == null || currentScore == null)
         {
-            switch (_collision.gameObject.tag)
-            {
-                case "Soda":
-                    scoreData.PlayerScore += 5f;
-                    break;
-                case "Chocolate":
-                    scoreData.PlayerScore += 6f;
-                    break;
-                case "Candy":
-                    scoreData.PlayerScore += 15f;
-                    break;
-                case "Chips":
-                    scoreData.PlayerScore += 9f;
-                    break;
-                case "Nuts":
-                    scoreData.PlayerScore += 10f;
-                    break;
-                default:
-                    break;
-            }
+            return;
         }
+        lastDisplayedScore = scoreData.PlayerScore;
+        currentScore.text = Mathf.RoundToInt(lastDisplayedScore).ToString();
+    }
 }
-

@@ -1,22 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class ScoreWinner : MonoBehaviour
 {
-    float highScore;
+    [SerializeField] private TextMeshProUGUI highscoreText;
 
-    string highScoreKey = "HighScore";
-
-    [SerializeField]
-    private TextMeshProUGUI highscoreText;
-
-
-    void Start()
+    private void Start()
     {
-        highScore = PlayerPrefs.GetFloat(highScoreKey, 300);
-        highscoreText.text = "Punktzahl: " + highScore.ToString();
-    }
+        if (highscoreText == null)
+        {
+            return;
+        }
 
+        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
+        highscoreText.text = $"Neue Höchstpunktzahl: {highScore}";
+    }
 }

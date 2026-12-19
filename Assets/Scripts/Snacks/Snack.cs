@@ -1,51 +1,109 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Snack : MonoBehaviour
 {
-    [SerializeField]
-    private Rigidbody2D snackObject;
+    public static event Action<Snack> OnSnackCaught;
+    public static event Action<Snack> OnSnackMissed;
 
-    // Ersetzt Start(). Wird JEDES MAL aufgerufen, wenn der Spawner den Snack aktiviert.
-    void OnEnable()
+    [SerializeField] private Rigidbody2D snackObject;
+
+    public SnackConfig Config { get; set; }
+
+    public float Points
     {
-        // 1. Reset: Den Schwung (Geschwindigkeit) vom vorherigen Wurf auf null setzen
-        snackObject.linearVelocity = Vector2.zero; 
-        
-        // 2. Reset: Gravitation wieder ausstellen, damit er schwebt
-        snackObject.gravityScale = 0f; 
+        get
+        {
+            if (Config != null)
+            {
+                return Config.points;
+            }
 
-        // 3. Jetzt erst die Coroutine zum Fallen starten
-        StartCoroutine(SetGravityScaleAfterSeconds());
+            if (CompareTag("Soda")) return 5f;
+            if (CompareTag("Chocolate")) return 6f;
+            if (CompareTag("Chips")) return 9f;
+            if (CompareTag("Nuts")) return 10f;
+            if (CompareTag("Candy")) return 15f;
+            return 0f;
+        }
     }
 
-    private void OnTriggerEnter2D(Collider2D _collision)
+    public bool IsHazard => Config != null && Config.isHazard;
+
+    private Coroutine dropRoutine;
+
+    private void Awake()
     {
-        // Pro-Tipp: CompareTag() ist für WebGL performanter als == "String"
-        if (_collision.gameObject.CompareTag("Player")) 
+        if (snackObject == null)
         {
-            AudioSource snackEffect = _collision.gameObject.GetComponent<AudioSource>();
-            
-            // Kleine Sicherheitsabfrage, falls mal keine AudioSource da ist
-            if (snackEffect != null) 
+            snackObject = GetComponent<Rigidbody2D>();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (snackObject == null)
+        {
+            snackObject = GetComponent<Rigidbody2D>();
+        }
+
+        if (snackObject != null)
+        {
+            snackObject.linearVelocity = Vector2.zero;
+            snackObject.angularVelocity = 0f;
+            snackObject.gravityScale = 0f;
+        }
+
+        if (dropRoutine != null)
+        {
+            StopCoroutine(dropRoutine);
+        }
+        dropRoutine = StartCoroutine(SetGravityScaleAfterSeconds());
+    }
+
+    private void OnDisable()
+    {
+        if (dropRoutine != null)
+        {
+            StopCoroutine(dropRoutine);
+            dropRoutine = null;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            if (other.TryGetComponent(out AudioSource snackEffect))
             {
                 snackEffect.Play();
             }
-            
-            // RECYCLING: Zerstöre das Objekt nicht, verstecke es nur!
+
+            OnSnackCaught?.Invoke(this);
             gameObject.SetActive(false);
         }
-        else if (_collision.gameObject.CompareTag("Bottom"))
+        else if (other.CompareTag("Bottom"))
         {
-            // RECYCLING: Auch hier nur verstecken
+            OnSnackMissed?.Invoke(this);
             gameObject.SetActive(false);
         }
     }
 
     private IEnumerator SetGravityScaleAfterSeconds()
     {
-        yield return new WaitForSeconds(0.25f);
-        snackObject.gravityScale = 3f;
+        float delay = Config != null ? Config.hoverDelay : 0.25f;
+        float gravity = Config != null ? Config.gravityScale : 3f;
+
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+
+        if (snackObject != null)
+        {
+            snackObject.gravityScale = gravity;
+        }
+        dropRoutine = null;
     }
 }

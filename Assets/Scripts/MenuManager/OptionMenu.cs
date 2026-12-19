@@ -1,121 +1,176 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
-    [DisallowMultipleComponent]
+[DisallowMultipleComponent]
+public class OptionMenu : MonoBehaviour
+{
+    private const string MasterVolKey = "PlayerMasterVolumeLinear";
+    private const string MusicVolKey = "PlayerMusicVolumeLinear";
+    private const string EffectsVolKey = "PlayerEffectsVolumeLinear";
+    private const float DefaultLinearVolume = 0.8f;
 
-    public class OptionMenu : MonoBehaviour
+    [SerializeField] private AudioMixer m_masterMixer;
+    [SerializeField] private Slider m_masterVolumeSlider;
+    [SerializeField] private Slider m_musicVolumeSlider;
+    [SerializeField] private Slider m_effectsVolumeSlider;
+
+    private float m_savedMasterDb;
+    private float m_savedMusicDb;
+    private float m_savedEffectsDb;
+
+    private void Start()
     {
-        [SerializeField]
-        private AudioMixer m_masterMixer;
+        float master = PlayerPrefs.GetFloat(MasterVolKey, DefaultLinearVolume);
+        float music = PlayerPrefs.GetFloat(MusicVolKey, DefaultLinearVolume);
+        float effects = PlayerPrefs.GetFloat(EffectsVolKey, DefaultLinearVolume);
 
-        private float m_masterVolume;
-        private float m_musicVolume;
-        private float m_effectsVolume;
+        SetupSlider(m_masterVolumeSlider, master);
+        SetupSlider(m_musicVolumeSlider, music);
+        SetupSlider(m_effectsVolumeSlider, effects);
 
-        [SerializeField]
-        private Slider m_masterVolumeSlider;
-        
-        [SerializeField]
-        private Slider m_musicVolumeSlider;
-        
-        [SerializeField]
-        private Slider m_effectsVolumeSlider;
+        ApplyMixerDb("MasterVolume", LinearToDb(master));
+        ApplyMixerDb("MusicVolume", LinearToDb(music));
+        ApplyMixerDb("EffectsVolume", LinearToDb(effects));
+    }
 
-        public void Start()
+    private static void SetupSlider(Slider slider, float linearValue)
+    {
+        if (slider == null)
         {
-            SetMasterVolumeSlider();
-            SetMusicVolumeSlider();
-            SetEffectsVolumeSlider();
+            return;
         }
+        slider.minValue = 0.0001f;
+        slider.maxValue = 1f;
+        slider.SetValueWithoutNotify(Mathf.Clamp(linearValue, 0.0001f, 1f));
+    }
 
-        public void ChangeMasterVolume(float _value)
+    private float ToLinear(float value, Slider slider)
+    {
+        if (slider != null && slider.minValue < 0f)
         {
-            PlayerPrefs.SetFloat("PlayerMasterVolume", _value);
-            PlayerPrefs.Save();
-            m_masterMixer.SetFloat("MasterVolume", PlayerPrefs.GetFloat("PlayerMasterVolume", 0f));
+            return Mathf.Pow(10f, value / 20f);
         }
+        return Mathf.Clamp(value, 0.0001f, 1f);
+    }
 
-        public void SetMasterVolumeSlider()
+    private static float LinearToDb(float linear)
+    {
+        return Mathf.Log10(Mathf.Clamp(linear, 0.0001f, 1f)) * 20f;
+    }
+
+    private void ApplyMixerDb(string parameterName, float db)
+    {
+        if (m_masterMixer != null)
         {
-            m_masterVolumeSlider.value = PlayerPrefs.GetFloat("PlayerMasterVolume", 0f);
+            m_masterMixer.SetFloat(parameterName, db);
         }
+    }
 
-        public void ChangeMusicVolume(float _value)
-        {
-            PlayerPrefs.SetFloat("PlayerMusicVolume", _value);
-            PlayerPrefs.Save();
-            m_masterMixer.SetFloat("MusicVolume", PlayerPrefs.GetFloat("PlayerMusicVolume", 0f));
-            m_musicVolumeSlider.value = PlayerPrefs.GetFloat("PlayerMusicVolume", 0f);
-        }
+    public void ChangeMasterVolume(float value)
+    {
+        float linear = ToLinear(value, m_masterVolumeSlider);
+        PlayerPrefs.SetFloat(MasterVolKey, linear);
+        PlayerPrefs.Save();
+        ApplyMixerDb("MasterVolume", LinearToDb(linear));
+    }
 
-        public void SetMusicVolumeSlider()
-        {
-            m_musicVolumeSlider.value = PlayerPrefs.GetFloat("PlayerMusicVolume", 0f);
-        }
+    public void SetMasterVolumeSlider()
+    {
+        float linear = PlayerPrefs.GetFloat(MasterVolKey, DefaultLinearVolume);
+        SetupSlider(m_masterVolumeSlider, linear);
+    }
 
-        public void ChangeEffectVolume(float _value)
+    public void ChangeMusicVolume(float value)
+    {
+        float linear = ToLinear(value, m_musicVolumeSlider);
+        PlayerPrefs.SetFloat(MusicVolKey, linear);
+        PlayerPrefs.Save();
+        ApplyMixerDb("MusicVolume", LinearToDb(linear));
+    }
+
+    public void SetMusicVolumeSlider()
+    {
+        float linear = PlayerPrefs.GetFloat(MusicVolKey, DefaultLinearVolume);
+        SetupSlider(m_musicVolumeSlider, linear);
+    }
+
+    public void ChangeEffectVolume(float value)
+    {
+        float linear = ToLinear(value, m_effectsVolumeSlider);
+        PlayerPrefs.SetFloat(EffectsVolKey, linear);
+        PlayerPrefs.Save();
+        ApplyMixerDb("EffectsVolume", LinearToDb(linear));
+
+        if (TryGetComponent(out AudioSource snackEffect))
         {
-            PlayerPrefs.SetFloat("PlayerEffectsVolume", _value);
-            PlayerPrefs.Save();
-            AudioSource snackEffect = gameObject.GetComponent<AudioSource>();
             snackEffect.Play();
-            m_masterMixer.SetFloat("EffectsVolume", PlayerPrefs.GetFloat("PlayerEffectsVolume", 8f));
-            m_effectsVolumeSlider.value = PlayerPrefs.GetFloat("PlayerEffectsVolume", 0f);
         }
+    }
 
-        public void SetEffectsVolumeSlider()
-        {
-            m_effectsVolumeSlider.value = PlayerPrefs.GetFloat("PlayerEffectsVolume", 8f);
-        }
+    public void SetEffectsVolumeSlider()
+    {
+        float linear = PlayerPrefs.GetFloat(EffectsVolKey, DefaultLinearVolume);
+        SetupSlider(m_effectsVolumeSlider, linear);
+    }
 
-        public void MuteMaster(bool _mute)
+    public void MuteMaster(bool mute)
+    {
+        if (m_masterMixer == null)
         {
-            if (_mute)
-            {
-                if (m_masterMixer.GetFloat("MasterVolume", out float volume))
-                {
-                    m_masterVolume = volume;
-                }
-                m_masterMixer.SetFloat("MasterVolume", -80.0f);
-            }
-            else
-            {
-                m_masterMixer.SetFloat("MasterVolume", m_masterVolume);
-            }
+            return;
         }
-        public void MuteMusic(bool _mute)
+        if (mute)
         {
-            if (_mute)
+            if (m_masterMixer.GetFloat("MasterVolume", out float volume))
             {
-                if (m_masterMixer.GetFloat("MusicVolume", out float volume))
-                {
-                    m_musicVolume = volume;
-                }
-                m_masterMixer.SetFloat("MusicVolume", -80.0f);
+                m_savedMasterDb = volume;
             }
-            else
-            {
-                m_masterMixer.SetFloat("MusicVolume", m_musicVolume);
-            }
+            m_masterMixer.SetFloat("MasterVolume", -80f);
         }
-        public void MuteEffects(bool _mute)
+        else
         {
-            if (_mute)
-            {
-                if (m_masterMixer.GetFloat("EffectsVolume", out float volume))
-                {
-                    m_effectsVolume = volume;
-                }
-                m_masterMixer.SetFloat("EffectsVolume", -80.0f);
-            }
-            else
-            {
-                m_masterMixer.SetFloat("EffectsVolume", m_effectsVolume);
-            }
+            m_masterMixer.SetFloat("MasterVolume", m_savedMasterDb);
         }
+    }
+
+    public void MuteMusic(bool mute)
+    {
+        if (m_masterMixer == null)
+        {
+            return;
+        }
+        if (mute)
+        {
+            if (m_masterMixer.GetFloat("MusicVolume", out float volume))
+            {
+                m_savedMusicDb = volume;
+            }
+            m_masterMixer.SetFloat("MusicVolume", -80f);
+        }
+        else
+        {
+            m_masterMixer.SetFloat("MusicVolume", m_savedMusicDb);
+        }
+    }
+
+    public void MuteEffects(bool mute)
+    {
+        if (m_masterMixer == null)
+        {
+            return;
+        }
+        if (mute)
+        {
+            if (m_masterMixer.GetFloat("EffectsVolume", out float volume))
+            {
+                m_savedEffectsDb = volume;
+            }
+            m_masterMixer.SetFloat("EffectsVolume", -80f);
+        }
+        else
+        {
+            m_masterMixer.SetFloat("EffectsVolume", m_savedEffectsDb);
+        }
+    }
 }
-

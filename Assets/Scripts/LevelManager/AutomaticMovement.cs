@@ -1,45 +1,54 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class AutomaticMovement : MonoBehaviour
 {
-    private float _speed = 15f;
+    [SerializeField] private float _speed = 15f;
+    [SerializeField] private Rigidbody2D body;
+    [SerializeField] private Vector2 startPos = new Vector2(-2.75f, -7.2f);
+    [SerializeField] private bool endPosition = false;
 
-    public float Speed { get { return _speed; } set { _speed = value; } }
-
-    [SerializeField]
-    private Rigidbody2D rigidbody;
-
-    [SerializeField]
-    private bool endPosition = false;
-
-    void Start()
+    public float Speed
     {
-        rigidbody.GetComponent<Rigidbody2D>();
+        get => _speed;
+        set => _speed = value;
+    }
+
+    private void Awake()
+    {
+        if (body == null)
+        {
+            body = GetComponent<Rigidbody2D>();
+        }
     }
 
     private void FixedUpdate()
     {
-        //Kontrollieren ob die Endposition f�r den Arm in vertikaler Richtung erreicht ist, wenn ja, dann auf Anfangsposition setzen
-        if (endPosition == false)
+        if (body == null)
         {
-            Vector2 direction = new Vector2(0, 1);
-            rigidbody.linearVelocity = direction * _speed;
+            return;
+        }
+
+        if (!GameManager.IsRoundActive)
+        {
+            body.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        if (!endPosition)
+        {
+            body.linearVelocity = new Vector2(0f, _speed);
         }
         else
         {
-            Vector2 startPos = new Vector2(-2.77f,-33.35f); 
-            rigidbody.position = startPos;
+            body.linearVelocity = Vector2.zero;
+            body.position = startPos;
             endPosition = false;
         }
-         
     }
 
-    //�berpr�ft die Kollision des Arms mit dem oberen Ende der Spielfl�che
-    void OnTriggerEnter2D (Collider2D _collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (_collision.gameObject.tag == "DownMovement")
+        if (collision.CompareTag("DownMovement"))
         {
             endPosition = true;
         }

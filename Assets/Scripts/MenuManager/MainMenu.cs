@@ -1,81 +1,81 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine;
 
 [DisallowMultipleComponent]
-    public class MainMenu : MonoBehaviour
+public class MainMenu : MonoBehaviour
+{
+    [SerializeField] private TextMeshProUGUI infoText;
+
+    private TextWriterSingle textWriterSingle;
+
+    private void Start()
     {
-        [SerializeField]
-        private TextMeshProUGUI infoText;
-
-        [SerializeField]
-        private TextWriterSingle textWriterSingle;
-
-
-        private void Start()
+        if (infoText != null && !string.IsNullOrEmpty(infoText.text))
         {
-            AddWriter(infoText, infoText.text, 0.05f, true);
+            AddWriter(infoText, infoText.text, 0.04f);
+        }
+    }
+
+    private void Update()
+    {
+        if (textWriterSingle == null)
+        {
+            return;
         }
 
-        private void Update()
+        if (textWriterSingle.Update())
         {
-            if (textWriterSingle != null)
+            textWriterSingle = null;
+        }
+    }
+
+    public void AddWriter(TextMeshProUGUI textField, string textToWrite, float timePerCharacter, bool invisibleCharacters = false)
+    {
+        textWriterSingle = new TextWriterSingle(textField, textToWrite, timePerCharacter);
+    }
+
+    public class TextWriterSingle
+    {
+        private TextMeshProUGUI textField;
+        private readonly string textToWrite;
+        private readonly float timePerCharacter;
+        private float timer;
+        private int characterIndex;
+
+        public TextWriterSingle(TextMeshProUGUI textField, string textToWrite, float timePerCharacter)
+        {
+            this.textField = textField;
+            this.textToWrite = textToWrite ?? string.Empty;
+            this.timePerCharacter = Mathf.Max(0.005f, timePerCharacter);
+            characterIndex = 0;
+
+            if (this.textField != null)
             {
-                textWriterSingle.Update();
+                this.textField.text = string.Empty;
             }
         }
 
-        public void AddWriter(TextMeshProUGUI _textField, string _textToWrite, float _timePerCharacter, bool _invisibleCharacters)
+        public bool Update()
         {
-            textWriterSingle = new TextWriterSingle(_textField, _textToWrite, _timePerCharacter, _invisibleCharacters);
-        }
+            if (textField == null || string.IsNullOrEmpty(textToWrite))
+            {
+                return true;
+            }
 
-    //Nested Class um das TMPro Buchstabe für Buchstabe auszugeben
-    public class TextWriterSingle
-    {
-        //Felder
-        private TextMeshProUGUI textField;
-        private string textToWrite;
-        private float timePerCharacter;
-        private float timer;
-        private int characterIndex;
-        private bool invisibleCharacters;
-
-        //Konstruktor
-        public TextWriterSingle(TextMeshProUGUI _textField, string _textToWrite, float _timePerCharacter, bool _invisibleCharacters)
-        {
-            this.textField = _textField;
-            this.textToWrite = _textToWrite;
-            this.timePerCharacter = _timePerCharacter;
-            this.invisibleCharacters = _invisibleCharacters;
-            characterIndex = 0;
-
-        }
-
-        // Gibt jeden Buchstaben einzeln aus
-        public void Update()
-        {
             timer -= Time.deltaTime;
             while (timer <= 0f)
             {
-                //Nächsten Buchstaben anzeigen
                 timer += timePerCharacter;
                 characterIndex++;
-                string text = textToWrite.Substring(0, characterIndex);
-                if (invisibleCharacters)
-                {
-                    textField.text += "<color=#00000000>" + textToWrite.Substring(0, characterIndex) + "</color>";
-                }
-                textField.text = text;
+                textField.text = textToWrite.Substring(0, Mathf.Min(characterIndex, textToWrite.Length));
+
                 if (characterIndex >= textToWrite.Length)
                 {
-                    //Ganzer String wurde angezeigt
                     textField = null;
-                    return;
+                    return true;
                 }
             }
+            return false;
         }
     }
 }

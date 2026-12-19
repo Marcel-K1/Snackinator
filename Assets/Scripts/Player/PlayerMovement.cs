@@ -1,55 +1,179 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.EventSystems;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private float m_speedPlayer = 35f;
+    [Header("Movement Settings")]
+    [SerializeField] private float m_speedPlayer = 35f;
+    [SerializeField] private float dragFollowSpeed = 28f;
+    [SerializeField] private float maxHorizontalSpeed = 55f;
+    [SerializeField] private float minX = -9.8f;
+    [SerializeField] private float maxX = 4.3f;
 
-    public float SpeedPlayer { get { return m_speedPlayer; } set { m_speedPlayer = value; } }
+    [Header("References")]
+    [SerializeField] private Rigidbody2D rigidbodyPlayer;
 
-    [SerializeField]
-    private Rigidbody2D rigidbodyPlayer;
+    private Camera mainCam;
+    private bool isDragging;
+    private float targetWorldX;
+    private float keyboardInput;
+    private int activeFingerId = -1;
 
-    // cached input used by FixedUpdate (physics)
-    [SerializeField]
-    private float m_horizontalInput;
-
-    void Start()
+    public float SpeedPlayer
     {
-        rigidbodyPlayer.GetComponent<Rigidbody2D>(); 
+        get => m_speedPlayer;
+        set => m_speedPlayer = value;
     }
 
-    // Read player input (keyboard or touch) in Update, store for physics in FixedUpdate.
-    void Update()
+    public float MinX => minX;
+    public float MaxX => maxX;
+
+    private void Awake()
     {
-        // Default to keyboard / joystick axis
-        float horizontal = Input.GetAxis("Horizontal");
-
-        // Touch support: map touch x position to -1..1 (left = -1, center = 0, right = +1)
-        if (Input.touchCount > 0)
+        if (rigidbodyPlayer == null)
         {
-            Touch t = Input.GetTouch(0);
+            rigidbodyPlayer = GetComponent<Rigidbody2D>();
+        }
+        mainCam = Camera.main;
+    }
 
-            // Consider Began, Moved and Stationary as active input
-            if (t.phase == TouchPhase.Began || t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
-            {
-                // Normalize touch x to range -1..1
-                float normalized = (t.position.x / (float)Screen.width - 0.5f) * 2f;
-                horizontal = Mathf.Clamp(normalized, -1f, 1f);
-            }
+    private void Update()
+    {
+        if (Time.timeScale <= 0f || !GameManager.IsRoundActive)
+        {
+            isDragging = false;
+            keyboardInput = 0f;
+            activeFingerId = -1;
+            return;
         }
 
-        m_horizontalInput = horizontal;
+        if (mainCam == null)
+        {
+            mainCam = Camera.main;
+        }
+
+        bool pointerHandled = false;
+
+        if (Input.touchCount > 0)
+        {
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch t = Input.GetTouch(i);
+
+                if (t.phase == TouchPhase.Began)
+                {
+                    if (!IsPointerOverUI(t.fingerId))
+                    {
+                        activeFingerId = t.fingerId;
+                        isDragging = true;
+                        UpdateTargetFromScreen(t.position);
+                        pointerHandled = true;
+                        break;
+                    }
+                }
+                else if (t.fingerId == activeFingerId)
+                {
+                    if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary)
+                    {
+                        UpdateTargetFromScreen(t.position);
+                        pointerHandled = true;
+                    }
+                    else
+                    {
+                        isDragging = false;
+                        activeFingerId = -1;
+                    }
+                    break;
+                }
+            }
+        }
+        else if (Input.GetMouseButton(0))
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                isDragging = !IsPointerOverUI(-1);
+            }
+
+            if (isDragging)
+            {
+                UpdateTargetFromScreen(Input.mousePosition);
+                pointerHandled = true;
+            }
+        }
+        else
+        {
+            isDragging = false;
+            activeFingerId = -1;
+        }
+
+        if (!pointerHandled)
+        {
+            keyboardInput = Input.GetAxisRaw("Horizontal");
+        }
+        else
+        {
+            keyboardInput = 0f;
+        }
     }
 
-    // Use the cached input to move the rigidbody in FixedUpdate for correct physics timing.
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        Vector2 direction = new Vector2(m_horizontalInput, 0);
-        rigidbodyPlayer.linearVelocity = direction * m_speedPlayer;
+        if (rigidbodyPlayer == null)
+        {
+            return;
+        }
+
+        float currentYVel = rigidbodyPlayer.linearVelocity.y;
+
+        if (!GameManager.IsRoundActive)
+        {
+            rigidbodyPlayer.linearVelocity = new Vector2(0f, currentYVel);
+            return;
+        }
+
+        float vx;
+        if (isDragging)
+        {
+            float deltaX = targetWorldX - rigidbodyPlayer.position.x;
+            vx = Mathf.Clamp(deltaX * dragFollowSpeed, -maxHorizontalSpeed, maxHorizontalSpeed);
+        }
+        else
+        {
+            vx = keyboardInput * m_speedPlayer;
+        }
+
+        if (rigidbodyPlayer.position.x <= minX && vx < 0f)
+        {
+            vx = 0f;
+        }
+        else if (rigidbodyPlayer.position.x >= maxX && vx > 0f)
+        {
+            vx = 0f;
+        }
+
+        rigidbodyPlayer.linearVelocity = new Vector2(vx, currentYVel);
     }
 
-}
+    private void UpdateTargetFromScreen(Vector2 screenPos)
+    {
+        if (mainCam == null)
+        {
+            return;
+        }
 
+        float distance = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
+        Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, distance));
+        targetWorldX = Mathf.Clamp(worldPos.x, minX, maxX);
+    }
+
+    private static bool IsPointerOverUI(int fingerId)
+    {
+        if (EventSystem.current == null)
+        {
+            return false;
+        }
+        return fingerId >= 0
+            ? EventSystem.current.IsPointerOverGameObject(fingerId)
+            : EventSystem.current.IsPointerOverGameObject();
+    }
+}

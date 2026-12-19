@@ -1,68 +1,92 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
-    public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour
+{
+    public const string HighScoreKey = "HighScore";
+    public const string LastScoreKey = "LastScore";
+
+    public static bool IsRoundActive { get; private set; }
+
+    [SerializeField] private TimerController time;
+    [SerializeField] private ScoreData score;
+    [SerializeField] private SnackSpawner snackSpawner;
+
+    private float highScore;
+    private bool roundEnded;
+
+    private void Awake()
     {
-        [SerializeField]
-        private TimerController time;
-
-        [SerializeField]
-        private ScoreData score;
-
-        float highScore;
-
-        string highScoreKey = "HighScore";
-
-
-        private void Awake()
+        if (time == null)
         {
-            GetComponent<TimerController>();
+            time = FindAnyObjectByType<TimerController>();
         }
-
-        private void Start()
+        if (snackSpawner == null)
         {
-            if (score.PlayerScore != 0)
-            {
-                score.PlayerScore = 0;
-            }
-
-            highScore = PlayerPrefs.GetFloat(highScoreKey, 300);
-
-            TimerController.instance.BeginTimer();
-        }
-
-        private void Update()
-        {
-            PlayerWon();
-            PlayerLoose();
-        }
-
-        private void LoadScene(string _sceneName)
-        {
-            SceneManager.LoadScene(_sceneName);
-        }
-
-        private void PlayerWon()
-        {
-            if (TimerController.instance.timeCounter.text == "ENDE" && score.PlayerScore > highScore)
-            {
-                PlayerPrefs.SetFloat(highScoreKey, score.PlayerScore);
-                PlayerPrefs.Save();
-                LoadScene("Win");
-            }
-        }
-
-        private void PlayerLoose()
-        {
-            if (TimerController.instance.timeCounter.text == "ENDE"
-                && score.PlayerScore < highScore)
-            {
-                LoadScene("Loose");
-            }
+            snackSpawner = FindAnyObjectByType<SnackSpawner>();
         }
     }
 
+    private void Start()
+    {
+        Time.timeScale = 1f;
+        roundEnded = false;
+        IsRoundActive = true;
 
+        if (score != null)
+        {
+            score.PlayerScore = 0f;
+        }
+
+        highScore = PlayerPrefs.GetFloat(HighScoreKey, 300f);
+
+        TimerController activeTimer = time != null ? time : TimerController.instance;
+        if (activeTimer != null)
+        {
+            activeTimer.OnTimerEnded += HandleRoundEnded;
+            activeTimer.BeginTimer();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        IsRoundActive = false;
+        TimerController activeTimer = time != null ? time : TimerController.instance;
+        if (activeTimer != null)
+        {
+            activeTimer.OnTimerEnded -= HandleRoundEnded;
+        }
+    }
+
+    private void HandleRoundEnded()
+    {
+        if (roundEnded)
+        {
+            return;
+        }
+
+        roundEnded = true;
+        IsRoundActive = false;
+
+        if (snackSpawner != null)
+        {
+            snackSpawner.ResetAndStopAll();
+        }
+
+        float finalScore = score != null ? score.PlayerScore : 0f;
+        PlayerPrefs.SetFloat(LastScoreKey, finalScore);
+
+        if (finalScore >= highScore)
+        {
+            PlayerPrefs.SetFloat(HighScoreKey, finalScore);
+            PlayerPrefs.Save();
+            SceneManager.LoadScene("Win");
+        }
+        else
+        {
+            PlayerPrefs.Save();
+            SceneManager.LoadScene("Loose");
+        }
+    }
+}

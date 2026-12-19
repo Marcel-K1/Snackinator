@@ -4,81 +4,228 @@ using UnityEngine;
 
 public class SnackSpawner : MonoBehaviour
 {
-    [Header("Was soll gespawnt werden?")]
-    [SerializeField] private GameObject snackPrefab;
-    [SerializeField] private int poolSize = 3;
+    [Header("Unified Configs (Preferred)")]
+    [SerializeField] private List<SnackConfig> snackConfigs = new List<SnackConfig>();
 
-    [Header("Referenzen")]
-    [SerializeField] private Transform spawnZone;
+    [Header("References")]
     [SerializeField] private Transform arm;
+    [SerializeField] private Transform poolContainer;
 
-    [Header("Spawn-Bereich (Koordinaten)")]
-    [SerializeField] private float minX;
-    [SerializeField] private float maxX;
-    [SerializeField] private float spawnY;
+    [Header("Legacy Single-Snack Fallback")]
+    [SerializeField] private GameObject snackPrefab;
+    [SerializeField] private int poolSize = 4;
+    [SerializeField] private Transform spawnZone;
+    [SerializeField] private float minX = -10.5f;
+    [SerializeField] private float maxX = 4.9f;
+    [SerializeField] private float spawnY = 16.5f;
+    [SerializeField] private float startVerzoegerung = 1f;
+    [SerializeField] private float minSpawnZeit = 1.2f;
+    [SerializeField] private float maxSpawnZeit = 3.2f;
 
-    [Header("Zeit-Einstellungen")]
-    [SerializeField] private float startVerzoegerung = 1f; // Wie lange bis zum ersten Spawn?
-    [SerializeField] private float minSpawnZeit = 1f;
-    [SerializeField] private float maxSpawnZeit = 3f;
+    private readonly Dictionary<SnackConfig, List<GameObject>> pools = new Dictionary<SnackConfig, List<GameObject>>();
+    private readonly List<GameObject> legacyPool = new List<GameObject>();
+    private readonly List<Coroutine> activeRoutines = new List<Coroutine>();
+    private bool spawningEnabled = true;
 
-    private List<GameObject> snackPool = new List<GameObject>();
+    public List<SnackConfig> SnackConfigs => snackConfigs;
 
-    void Start()
+    public int TotalPooledInstances
     {
-        // 1. POOL AUFBAUEN
-        for (int i = 0; i < poolSize; i++)
+        get
         {
-            GameObject obj = Instantiate(snackPrefab);
-            obj.SetActive(false); // Unsichtbar machen
-            snackPool.Add(obj);
+            int total = legacyPool.Count;
+            foreach (var kv in pools)
+            {
+                total += kv.Value.Count;
+            }
+            return total;
         }
-
-        // 2. Routine starten
-        StartCoroutine(SpawnRoutine());
     }
 
-    IEnumerator SpawnRoutine()
+    private void Start()
     {
-        // Wartet die initiale Zeit ab (z.B. 3 Sekunden bei Chips)
-        yield return new WaitForSeconds(startVerzoegerung);
-
-        while (true)
+        if (poolContainer == null)
         {
-            // Warte eine zufällige Zeit basierend auf deinen Inspector-Einstellungen
-            yield return new WaitForSeconds(Random.Range(minSpawnZeit, maxSpawnZeit));
+            var containerObj = new GameObject("SnackPool");
+            poolContainer = containerObj.transform;
+        }
+
+        if (snackConfigs != null && snackConfigs.Count > 0)
+        {
+            foreach (SnackConfig config in snackConfigs)
+            {
+                if (config == null || config.prefab == null)
+                {
+                    continue;
+                }
+
+                BuildPool(config);
+                activeRoutines.Add(StartCoroutine(ConfigSpawnRoutine(config)));
+            }
+        }
+        else if (snackPrefab != null)
+        {
+            for (int i = 0; i < poolSize; i++)
+            {
+                GameObject obj = Instantiate(snackPrefab, poolContainer);
+                obj.SetActive(false);
+                legacyPool.Add(obj);
+            }
+            activeRoutines.Add(StartCoroutine(LegacySpawnRoutine()));
+        }
+    }
+
+    private void BuildPool(SnackConfig config)
+    {
+        int count = Mathf.Max(1, config.poolSize);
+        var list = new List<GameObject>(count);
+
+        for (int i = 0; i < count; i++)
+        {
+            GameObject obj = Instantiate(config.prefab, poolContainer);
+            if (obj.TryGetComponent(out Snack snack))
+            {
+                snack.Config = config;
+            }
+            obj.SetActive(false);
+            list.Add(obj);
+        }
+
+        pools[config] = list;
+    }
+
+    private IEnumerator ConfigSpawnRoutine(SnackConfig config)
+    {
+        if (config.startDelay > 0f)
+        {
+            yield return new WaitForSeconds(config.startDelay);
+        }
+
+        while (spawningEnabled)
+        {
+            float wait = UnityEngine.Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
+            yield return new WaitForSeconds(wait);
+
+            if (!spawningEnabled || !GameManager.IsRoundActive)
+            {
+                continue;
+            }
+
+            SpawnFromConfig(config);
+        }
+    }
+
+    private IEnumerator LegacySpawnRoutine()
+    {
+        if (startVerzoegerung > 0f)
+        {
+            yield return new WaitForSeconds(startVerzoegerung);
+        }
+
+        while (spawningEnabled)
+        {
+            yield return new WaitForSeconds(UnityEngine.Random.Range(minSpawnZeit, Mathf.Max(minSpawnZeit, maxSpawnZeit)));
+
+            if (!spawningEnabled || !GameManager.IsRoundActive)
+            {
+                continue;
+            }
 
             SpawnSnack();
         }
     }
 
+    public void SpawnFromConfig(SnackConfig config)
+    {
+        if (config == null || !pools.TryGetValue(config, out List<GameObject> list))
+        {
+            return;
+        }
+
+        if (arm != null && arm.position.y >= config.spawnY)
+        {
+            return;
+        }
+
+        GameObject obj = GetInactive(list);
+        if (obj == null)
+        {
+            return;
+        }
+
+        float x = UnityEngine.Random.Range(config.minX, config.maxX);
+        obj.transform.position = new Vector3(x, config.spawnY, 0f);
+        obj.transform.rotation = Quaternion.identity;
+
+        if (obj.TryGetComponent(out Snack snack))
+        {
+            snack.Config = config;
+        }
+
+        obj.SetActive(true);
+    }
+
     public void SpawnSnack()
     {
-        float armPositionY = arm.position.y;
-
-        // Nutzt die eingestellten Koordinaten für X und Y
-        spawnZone.position = new Vector3(Random.Range(minX, maxX), spawnY, 0);
-
-        if (armPositionY < spawnZone.position.y)
+        Vector3 pos = new Vector3(UnityEngine.Random.Range(minX, maxX), spawnY, 0f);
+        if (spawnZone != null)
         {
-            GameObject snack = GetPooledSnack();
+            spawnZone.position = pos;
+        }
 
-            if (snack != null)
+        if (arm != null && arm.position.y >= pos.y)
+        {
+            return;
+        }
+
+        GameObject snack = GetInactive(legacyPool);
+        if (snack != null)
+        {
+            snack.transform.position = pos;
+            snack.transform.rotation = Quaternion.identity;
+            snack.SetActive(true);
+        }
+    }
+
+    public void ResetAndStopAll()
+    {
+        spawningEnabled = false;
+        foreach (Coroutine routine in activeRoutines)
+        {
+            if (routine != null)
             {
-                snack.transform.position = spawnZone.position;
-                snack.transform.rotation = Quaternion.identity;
-                snack.SetActive(true);
+                StopCoroutine(routine);
+            }
+        }
+        activeRoutines.Clear();
+
+        foreach (var kv in pools)
+        {
+            foreach (GameObject obj in kv.Value)
+            {
+                if (obj != null)
+                {
+                    obj.SetActive(false);
+                }
+            }
+        }
+
+        foreach (GameObject obj in legacyPool)
+        {
+            if (obj != null)
+            {
+                obj.SetActive(false);
             }
         }
     }
 
-    private GameObject GetPooledSnack()
+    private static GameObject GetInactive(List<GameObject> list)
     {
-        for (int i = 0; i < snackPool.Count; i++)
+        for (int i = 0; i < list.Count; i++)
         {
-            if (!snackPool[i].activeInHierarchy)
+            if (list[i] != null && !list[i].activeInHierarchy)
             {
-                return snackPool[i];
+                return list[i];
             }
         }
         return null;
