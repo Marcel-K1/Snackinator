@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182b9af227c681e67b35e6b2f87491f5, type: 3}
+  m_Name: TimeBonusConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SnackConfig
+  snackId: timebonus
+  displayName: Zeit-Bonus
+  prefab: {fileID: 1002827475742671941, guid: 8b8a0eb0c2bb77475a49e7badc23ac06, type: 3}
+  itemType: 3
+  tintColor: {r: 1, g: 0.92, b: 0.25, a: 1}
+  points: 25
+  isHazard: 0
+  timeDelta: 5
+  effectDuration: 0
+  poolSize: 2
+  spawnY: 12
+  minX: -10.5
+  maxX: 4.9
+  startDelay: 11.5
+  minSpawnInterval: 13
+  maxSpawnInterval: 20
+  hoverDelay: 0.25
+  gravityScale: 2.2

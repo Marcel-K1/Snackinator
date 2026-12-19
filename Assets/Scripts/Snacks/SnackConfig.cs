@@ -1,5 +1,14 @@
 using UnityEngine;
 
+public enum SnackItemType
+{
+    Regular = 0,
+    Hazard = 1,
+    MagnetPowerUp = 2,
+    TimeBonusPowerUp = 3,
+    FeverPowerUp = 4
+}
+
 [CreateAssetMenu(fileName = "SnackConfig", menuName = "Snackinator/Snack Config")]
 public class SnackConfig : ScriptableObject
 {
@@ -7,11 +16,14 @@ public class SnackConfig : ScriptableObject
     public string snackId;
     public string displayName;
     public GameObject prefab;
+    public SnackItemType itemType = SnackItemType.Regular;
+    public Color tintColor = Color.white;
 
     [Header("Scoring & Gameplay")]
     public float points = 5f;
     public bool isHazard = false;
     public float timeDelta = 0f;
+    [Min(0f)] public float effectDuration = 6f;
 
     [Header("Pooling")]
     [Min(1)] public int poolSize = 4;
@@ -29,4 +41,6 @@ public class SnackConfig : ScriptableObject
     [Header("Drop Physics")]
     [Min(0f)] public float hoverDelay = 0.25f;
     [Min(0.1f)] public float gravityScale = 3f;
+
+    public bool IsHazardItem => isHazard || itemType == SnackItemType.Hazard;
 }

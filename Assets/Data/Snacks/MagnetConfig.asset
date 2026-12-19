@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182b9af227c681e67b35e6b2f87491f5, type: 3}
+  m_Name: MagnetConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SnackConfig
+  snackId: magnet
+  displayName: Snack-Magnet
+  prefab: {fileID: 1002827475742671941, guid: e3a904bd2e69bb27cbb402a386c904fc, type: 3}
+  itemType: 2
+  tintColor: {r: 0.2, g: 0.95, b: 1, a: 1}
+  points: 10
+  isHazard: 0
+  timeDelta: 0
+  effectDuration: 6
+  poolSize: 2
+  spawnY: 16.5
+  minX: -10.5
+  maxX: 4.9
+  startDelay: 8.5
+  minSpawnInterval: 11
+  maxSpawnInterval: 17
+  hoverDelay: 0.25
+  gravityScale: 2.2

@@ -1,15 +1,21 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Snack : MonoBehaviour
 {
+    public static readonly HashSet<Snack> ActiveSnacks = new HashSet<Snack>();
+
     public static event Action<Snack> OnSnackCaught;
     public static event Action<Snack> OnSnackMissed;
 
     [SerializeField] private Rigidbody2D snackObject;
+    [SerializeField] private SpriteRenderer spriteRenderer;
 
     public SnackConfig Config { get; set; }
+
+    public SnackItemType ItemType => Config != null ? Config.itemType : SnackItemType.Regular;
 
     public float Points
     {
@@ -29,7 +35,8 @@ public class Snack : MonoBehaviour
         }
     }
 
-    public bool IsHazard => Config != null && Config.isHazard;
+    public bool IsHazard => Config != null && Config.IsHazardItem;
+    public Color DisplayColor => Config != null ? Config.tintColor : Color.white;
 
     private Coroutine dropRoutine;
 
@@ -39,13 +46,28 @@ public class Snack : MonoBehaviour
         {
             snackObject = GetComponent<Rigidbody2D>();
         }
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
     }
 
     private void OnEnable()
     {
+        ActiveSnacks.Add(this);
+
         if (snackObject == null)
         {
             snackObject = GetComponent<Rigidbody2D>();
+        }
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+
+        if (spriteRenderer != null && Config != null)
+        {
+            spriteRenderer.color = Config.tintColor;
         }
 
         if (snackObject != null)
@@ -64,6 +86,8 @@ public class Snack : MonoBehaviour
 
     private void OnDisable()
     {
+        ActiveSnacks.Remove(this);
+
         if (dropRoutine != null)
         {
             StopCoroutine(dropRoutine);
@@ -71,15 +95,15 @@ public class Snack : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        ActiveSnacks.Remove(this);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            if (other.TryGetComponent(out AudioSource snackEffect))
-            {
-                snackEffect.Play();
-            }
-
             OnSnackCaught?.Invoke(this);
             gameObject.SetActive(false);
         }
