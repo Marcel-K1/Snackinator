@@ -15,9 +15,9 @@ public class TimerController : MonoBehaviour
 
     [Header("Round Settings")]
     [SerializeField] private float roundDuration = 60f;
-    [SerializeField] private float armSpeedPhase1 = 15f;
-    [SerializeField] private float armSpeedPhase2 = 22f;
-    [SerializeField] private float armSpeedPhase3 = 32f;
+    [SerializeField] private float armMultiplierPhase1 = 1.0f;
+    [SerializeField] private float armMultiplierPhase2 = 1.22f;
+    [SerializeField] private float armMultiplierPhase3 = 1.45f;
 
     private bool timerGoing;
     private float roundTime;
@@ -44,7 +44,7 @@ public class TimerController : MonoBehaviour
 
         if (speedControlArm != null)
         {
-            speedControlArm.Speed = armSpeedPhase1;
+            speedControlArm.SpeedMultiplier = armMultiplierPhase1;
         }
 
         timerRoutine = StartCoroutine(UpdateTimer());
@@ -90,7 +90,7 @@ public class TimerController : MonoBehaviour
 
                 if (speedControlArm != null)
                 {
-                    speedControlArm.Speed = 0f;
+                    speedControlArm.SpeedMultiplier = 0f;
                 }
 
                 timerRoutine = null;
@@ -103,15 +103,15 @@ public class TimerController : MonoBehaviour
             {
                 if (ratio < 0.35f)
                 {
-                    speedControlArm.Speed = armSpeedPhase3;
+                    speedControlArm.SpeedMultiplier = armMultiplierPhase3;
                 }
                 else if (ratio < 0.65f)
                 {
-                    speedControlArm.Speed = armSpeedPhase2;
+                    speedControlArm.SpeedMultiplier = armMultiplierPhase2;
                 }
                 else
                 {
-                    speedControlArm.Speed = armSpeedPhase1;
+                    speedControlArm.SpeedMultiplier = armMultiplierPhase1;
                 }
             }
 

@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1002827475742671936}
   - component: {fileID: 879907195783641545}
   - component: {fileID: 1002827475742671943}
-  - component: {fileID: 3792265024987106347}
   - component: {fileID: 2546705079977233964}
   - component: {fileID: 1212135603643390132}
+  - component: {fileID: 3896429138481935834}
   m_Layer: 0
   m_Name: OrangeCandy
   m_TagString: Candy
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.59, y: -3.7, z: 0}
-  m_LocalScale: {x: 0.72, y: 0.72, z: 1}
+  m_LocalScale: {x: 0.43945312, y: 0.43945312, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -112,7 +112,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a356bb63117a3294f9cbc57d8cf35c90, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0c5d32e1655664f1e9ecaddb1d0208ee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -123,28 +123,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &3792265024987106347
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1002827475742671941}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2d17cfa61d458294cbb366c63583e848, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &2546705079977233964
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -183,13 +161,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.22, y: 3.01}
+    oldSize: {x: 5.12, y: 5.12}
     newSize: {x: 2.22, y: 3.01}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.22, y: 3.01}
+  m_Size: {x: 4.352, y: 4.352}
   m_EdgeRadius: 0
 --- !u!114 &1212135603643390132
 MonoBehaviour:
@@ -204,3 +182,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   snackObject: {fileID: 879907195783641545}
+  spriteRenderer: {fileID: 0}
+--- !u!114 &3896429138481935834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002827475742671941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2fc6e5058ff896c6b62d0bc4c0df8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::SnackVisualMotion
+  rotationSpeed: 22
+  randomizeDirection: 1
+  useGentleRocking: 0
+  rockAngle: 14
+  rockFrequency: 1.6

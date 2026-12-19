@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 2462135469760121399}
   - component: {fileID: 1516742522031894815}
   - component: {fileID: 2462135469760121384}
-  - component: {fileID: 2462135469760121385}
   - component: {fileID: 2715732637909583177}
   - component: {fileID: -2415902956993527309}
+  - component: {fileID: 3435960912221600991}
   m_Layer: 0
   m_Name: GreenNuts
   m_TagString: Nuts
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5.05, y: 1.65, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 1}
+  m_LocalScale: {x: 0.44921875, y: 0.44921875, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -112,7 +112,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: f093fa9b6aa598444b744d3a2591d2f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 26290e631d1b5dc3eb36e1f9709bcad9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -123,28 +123,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!95 &2462135469760121385
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2462135469760121386}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: baf99b1dabadd974a8c546e6561315de, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &2715732637909583177
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -183,13 +161,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.79, y: 3.34}
+    oldSize: {x: 5.12, y: 5.12}
     newSize: {x: 3.79, y: 3.34}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.79, y: 3.34}
+  m_Size: {x: 4.352, y: 4.352}
   m_EdgeRadius: 0
 --- !u!114 &-2415902956993527309
 MonoBehaviour:
@@ -204,3 +182,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   snackObject: {fileID: 1516742522031894815}
+  spriteRenderer: {fileID: 0}
+--- !u!114 &3435960912221600991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2462135469760121386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2fc6e5058ff896c6b62d0bc4c0df8d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::SnackVisualMotion
+  rotationSpeed: 22
+  randomizeDirection: 1
+  useGentleRocking: 0
+  rockAngle: 14
+  rockFrequency: 1.6

@@ -5,9 +5,11 @@ using UnityEngine.UI;
 
 public class ShopAndMetaUI : MonoBehaviour
 {
-    [Header("MainMenu Meta Header")]
+    [Header("MainMenu Meta Header & Highscore Explainer")]
     [SerializeField] private TextMeshProUGUI coinsText;
     [SerializeField] private TextMeshProUGUI missionText;
+    [SerializeField] private TextMeshProUGUI highscoreBadgeText;
+    [SerializeField] private TextMeshProUGUI highscoreExplainerText;
 
     [Header("Shop Panel")]
     [SerializeField] private GameObject shopPanel;
@@ -70,6 +72,7 @@ public class ShopAndMetaUI : MonoBehaviour
     public void RefreshAll()
     {
         ProgressionSaveData d = ProgressionManager.Data;
+        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
         string coinLine = $"COINS: {d.coins}";
 
         if (coinsText != null)
@@ -79,6 +82,16 @@ public class ShopAndMetaUI : MonoBehaviour
         if (shopCoinsText != null)
         {
             shopCoinsText.text = coinLine;
+        }
+        if (highscoreBadgeText != null)
+        {
+            highscoreBadgeText.text = $"REKORD: {highScore} PKT";
+        }
+        if (highscoreExplainerText != null)
+        {
+            highscoreExplainerText.text = highScore > 300
+                ? $"Stark! Knacke deinen Rekord von {highScore} Pkt – fange Snacks für Combos & weiche grünen Dosen aus!"
+                : "Schlage 300 Pkt in 60s: Snacks fangen, Combos halten & grünen Dosen ausweichen!";
         }
         if (missionText != null)
         {

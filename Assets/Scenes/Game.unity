@@ -1790,7 +1790,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 21.8
+  orthographic size: 22.423223
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1868,8 +1868,8 @@ Transform:
   m_GameObject: {fileID: 667997734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.33684212, z: 0}
-  m_LocalScale: {x: 0.4469274, y: 1.0526316, z: 1}
+  m_LocalPosition: {x: 0, y: 0.35555556, z: 0}
+  m_LocalScale: {x: 0.5, y: 1.1111112, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1370508680}
@@ -3854,7 +3854,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -5154,8 +5154,8 @@ Transform:
   m_GameObject: {fileID: 1370508678}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.75, y: -7.2, z: 0}
-  m_LocalScale: {x: 1.7480469, y: 0.7421875, z: 1}
+  m_LocalPosition: {x: -2.75, y: -12.8, z: 0}
+  m_LocalScale: {x: 1.5625, y: 0.703125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 667997735}
@@ -5317,9 +5317,9 @@ MonoBehaviour:
   speedControlArm: {fileID: 3146433752311470381}
   speedControlPlayer: {fileID: 5876301809052155718}
   roundDuration: 60
-  armSpeedPhase1: 15
-  armSpeedPhase2: 22
-  armSpeedPhase3: 32
+  armMultiplierPhase1: 1
+  armMultiplierPhase2: 1.22
+  armMultiplierPhase3: 1.45
 --- !u!1 &1406674987
 GameObject:
   m_ObjectHideFlags: 0
@@ -5348,8 +5348,8 @@ Transform:
   m_GameObject: {fileID: 1406674987}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -15.88, y: 5.5, z: 0}
-  m_LocalScale: {x: 26.46, y: 0.1, z: 1}
+  m_LocalPosition: {x: -15.390326, y: 2.589161, z: 0}
+  m_LocalScale: {x: 0.2, y: 34, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 941954455}
@@ -5384,7 +5384,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -7488,6 +7488,7 @@ GameObject:
   - component: {fileID: 1999005957}
   - component: {fileID: 1999005956}
   - component: {fileID: 1999005960}
+  - component: {fileID: 1999005961}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -7559,7 +7560,6 @@ MonoBehaviour:
   screenOverlay: {fileID: 365760878}
   pauseMenu: {fileID: 1581654199}
   punchDuration: 0.16
-  shakeMagnitudeCatch: 0.12
   shakeMagnitudeHazard: 0.38
   hitstopDuration: 0.03
 --- !u!114 &1999005958
@@ -7606,6 +7606,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::RunTracker
   playerTransform: {fileID: 667997735}
   playerSprite: {fileID: 667997736}
+--- !u!114 &1999005961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999005953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd8227afeec1f750396efa6a3687b6ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::CatchSunburstPool
+  sunburstSprite: {fileID: 21300000, guid: 1dcb319f17341f5c59ca4ca490429d4c, type: 3}
+  sortingLayerName: Default
+  sortingOrder: 7
+  poolSize: 12
+  duration: 0.58
+  rotationSpeedDeg: 58
+  startScale: 0.35
+  endScale: 1.3
+  regularColor: {r: 1, g: 0.9, b: 0.22, a: 0.95}
+  powerUpColor: {r: 1, g: 0.96, b: 0.45, a: 1}
+  hazardColor: {r: 1, g: 0.45, b: 0.16, a: 0.85}
 --- !u!1 &2017363011
 GameObject:
   m_ObjectHideFlags: 0
@@ -7747,8 +7770,8 @@ Transform:
   m_GameObject: {fileID: 2062631696}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 1.99, y: 5.5, z: 0}
-  m_LocalScale: {x: 26.5, y: -0.1, z: 1}
+  m_LocalPosition: {x: 1.4096742, y: 2.589161, z: 0}
+  m_LocalScale: {x: 0.2, y: 34, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 941954455}
@@ -7783,7 +7806,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -8442,7 +8465,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -8450,7 +8473,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 10.24, y: 1.28}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -9235,10 +9258,64 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0f730d1552df0f478fdc952fe10360a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 15
+  armX: -2.75
+  bottomStartY: -12.8
+  topEndY: 17.6
+  riseDuration: 4.8
+  returnDuration: 1.35
+  bottomPauseDuration: 0.28
+  topPauseDuration: 0.18
+  riseEaseCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  returnEaseCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  speedMultiplier: 1
+  maxVerticalVelocity: 36
   body: {fileID: 6057339902307725357}
-  startPos: {x: -2.75, y: -7.2}
-  endPosition: 0
 --- !u!50 &3953898065483860766
 Rigidbody2D:
   serializedVersion: 5
@@ -9304,7 +9381,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 5.12, y: 2.56}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
