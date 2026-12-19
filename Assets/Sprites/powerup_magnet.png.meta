@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9269b45405beff942a3c35ce9fddf671
+guid: 478aea0a6bdca2330ab1a5d441b8199e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3039181589432029416
-    second: snackinator_title_new_0
+      213: -2367184325203753348
+    second: powerup_magnet_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -56,7 +56,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -72,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -139,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: snackinator_title_new_0
+      name: powerup_magnet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1048
-        height: 146
+        x: 40
+        y: 35
+        width: 432
+        height: 442
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e0d006ad875d2a20800000000000000
-      internalID: 3039181589432029416
+      spriteID: c768b5ae562162fd0800000000000000
+      internalID: -2367184325203753348
       vertices: []
       indices: 
       edges: []
@@ -164,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -174,9 +176,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      snackinator_title_new_0: 3039181589432029416
+      powerup_magnet_0: -2367184325203753348
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

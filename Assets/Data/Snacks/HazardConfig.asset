@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Gammeldose
   prefab: {fileID: 8868212904135818119, guid: 4d51088db6a743d1caeba003e36792b6, type: 3}
   itemType: 1
-  tintColor: {r: 0.6, g: 1, b: 0.2, a: 1}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: -15
   isHazard: 1
   timeDelta: -3

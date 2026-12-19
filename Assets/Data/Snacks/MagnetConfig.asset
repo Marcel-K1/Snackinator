@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Snack-Magnet
   prefab: {fileID: 1002827475742671941, guid: e3a904bd2e69bb27cbb402a386c904fc, type: 3}
   itemType: 2
-  tintColor: {r: 0.2, g: 0.95, b: 1, a: 1}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 10
   isHazard: 0
   timeDelta: 0

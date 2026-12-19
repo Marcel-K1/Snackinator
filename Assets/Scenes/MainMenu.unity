@@ -3339,7 +3339,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1503652832741021756, guid: 69aae8f6e090aa94bb241460b31db27a, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 610274872efd89849a6425b33a38649b, type: 3}
+  m_Resource: {fileID: 8300000, guid: bf7664cc7195021c2acace0517023dd6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -4579,7 +4579,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3657926050929496770, guid: 69aae8f6e090aa94bb241460b31db27a, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: b17fe8e4e173faf45afbbf0534216e5b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0c58b1b082c0a0d51a8b8945ac4d4ab1, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -5586,7 +5586,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3c94fda2044e25842aca9458177751d9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 145b41e4096e5d4129d4809adb2c7c52, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -1,5 +1,7 @@
 # Unity AI Subscription – Asset Prompts & Integrations-Guide („Snackinator“)
 
+> **Status:** Alle unten beschriebenen Original-PNG-Sprites (`mascot_menu_bg`, `mascot_win`, `mascot_lose`, `vendingmachine_neon`, `arm_rail`, `catcher_tray`, `plate_dispenser`, `hazard_toxic_can`, `powerup_magnet`, `powerup_clock`) und alle WAV-Soundtracks/SFX (`Assets/Audio/AI/*.wav`) wurden bereits generiert, eingebunden und alle alten `.jpg`/`.mp3`/Terminator-Dateien entfernt. Dieser Guide dient weiterhin als Referenz, falls du einzelne Assets später über deine **Unity AI Subscription** neu variieren möchtest.
+
 Dieser Guide bündelt alle empfohlenen **Unity AI Image Generator**- und **Unity AI Audio Generator**-Prompts, um alle urheberrechtlich kritischen Platzhalter (`ArnoldSchwarzenegger_*.jpg`, `terminator_sprite.png`, `I Want Candy.mp3`, `Terminator Theme bearbeitet.mp3`) sowie den einfachen Roboter-Arm und das Catcher-Rechteck durch einen **eigenständigen, konsistenten Mobile-Arcade-Look** zu ersetzen.
 
 ---

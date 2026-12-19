@@ -56,10 +56,10 @@ public static class ProgressionManager
 
     public static readonly SkinDefinition[] Skins =
     {
-        new SkinDefinition(0, "Gold Classic", 0, new Color(1f, 0.83f, 0.23f, 1f)),
-        new SkinDefinition(1, "Cyber Cyan", 40, new Color(0.18f, 0.92f, 1f, 1f)),
-        new SkinDefinition(2, "Neon Magenta", 80, new Color(1f, 0.36f, 0.86f, 1f)),
-        new SkinDefinition(3, "Emerald Plasma", 120, new Color(0.25f, 0.98f, 0.55f, 1f)),
+        new SkinDefinition(0, "Chrome Classic", 0, Color.white),
+        new SkinDefinition(1, "Cyber Cyan", 40, new Color(0.28f, 0.94f, 1f, 1f)),
+        new SkinDefinition(2, "Neon Magenta", 80, new Color(1f, 0.44f, 0.88f, 1f)),
+        new SkinDefinition(3, "Emerald Plasma", 120, new Color(0.32f, 0.98f, 0.60f, 1f)),
     };
 
     private static readonly (string desc, int reward)[] Missions =

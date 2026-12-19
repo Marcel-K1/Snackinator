@@ -1868,8 +1868,8 @@ Transform:
   m_GameObject: {fileID: 667997734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.21, y: 5.46, z: 1}
+  m_LocalPosition: {x: 0, y: 0.33684212, z: 0}
+  m_LocalScale: {x: 0.4469274, y: 1.0526316, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1370508680}
@@ -1921,10 +1921,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  m_Color: {r: 1, g: 0.83, b: 0.23, a: 1}
+  m_Sprite: {fileID: 21300000, guid: b6a94fdc9d69aea5b9ac382009ca208c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1945,7 +1945,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1503652832741021756, guid: 69aae8f6e090aa94bb241460b31db27a, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 610274872efd89849a6425b33a38649b, type: 3}
+  m_Resource: {fileID: 8300000, guid: bf7664cc7195021c2acace0517023dd6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -2103,7 +2103,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1503652832741021756, guid: 69aae8f6e090aa94bb241460b31db27a, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 610274872efd89849a6425b33a38649b, type: 3}
+  m_Resource: {fileID: 8300000, guid: bf7664cc7195021c2acace0517023dd6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -2500,7 +2500,7 @@ SpriteRenderer:
   m_SortingLayer: -1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0f13fa150b2201147b9705ceb4741689, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a5379ac340e4b895e89d194c3232d31a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2521,7 +2521,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 0.9463727, z: 1}
+  m_LocalScale: {x: 2.2657406, y: 1.9729166, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2849,7 +2849,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3657926050929496770, guid: 69aae8f6e090aa94bb241460b31db27a, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1d8a960c7352aab47be49bd62b858af4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 3755b8df44fed39bc844bb3dded7c9ca, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -4493,7 +4493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1245116809
 SpriteRenderer:
   serializedVersion: 3
@@ -4543,7 +4543,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b154a02dbb4080647983776d95b457ec, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 175a96dd2bb184ae6a68fcb5ecd8f8eb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5134,8 +5134,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  m_Color: {r: 0.95, g: 0.28, b: 0.28, a: 0.9}
+  m_Sprite: {fileID: 21300000, guid: 0d9db8d409c1d6ff9bea04d563d92aed, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5155,7 +5155,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.75, y: -7.2, z: 0}
-  m_LocalScale: {x: 17.9, y: 0.3, z: 1}
+  m_LocalScale: {x: 1.7480469, y: 0.7421875, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 667997735}
@@ -7538,10 +7538,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcadeAudioFeedback
   sfxSource: {fileID: 667997737}
-  catchClip: {fileID: 8300000, guid: 610274872efd89849a6425b33a38649b, type: 3}
-  hazardClip: {fileID: 0}
-  powerUpClip: {fileID: 0}
-  feverClip: {fileID: 0}
+  catchClip: {fileID: 8300000, guid: bf7664cc7195021c2acace0517023dd6, type: 3}
+  hazardClip: {fileID: 8300000, guid: 3c736dda225bf8b0a85f74956454edcd, type: 3}
+  powerUpClip: {fileID: 8300000, guid: 1391aa0c3a28af6b39ed370dee549aef, type: 3}
+  feverClip: {fileID: 8300000, guid: f8be5529330fe71528bc6c463cfb2e09, type: 3}
 --- !u!114 &1999005957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8456,7 +8456,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 10.24, y: 0.704}
   m_EdgeRadius: 0
 --- !u!224 &1374405421856768848
 RectTransform:
@@ -9300,7 +9300,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.20064896}
+  m_Offset: {x: 0, y: 0.25}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -9310,7 +9310,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 0.5987021}
+  m_Size: {x: 4.608, y: 1.408}
   m_EdgeRadius: 0
 --- !u!114 &5876301809052155718
 MonoBehaviour:
@@ -9327,8 +9327,8 @@ MonoBehaviour:
   m_speedPlayer: 35
   dragFollowSpeed: 28
   maxHorizontalSpeed: 55
-  minX: -9.8
-  maxX: 4.3
+  minX: -8.6
+  maxX: 3.2
   rigidbodyPlayer: {fileID: 3953898065483860766}
 --- !u!50 &6057339902307725357
 Rigidbody2D:

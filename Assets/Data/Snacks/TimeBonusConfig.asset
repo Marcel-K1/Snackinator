@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Zeit-Bonus
   prefab: {fileID: 1002827475742671941, guid: 8b8a0eb0c2bb77475a49e7badc23ac06, type: 3}
   itemType: 3
-  tintColor: {r: 1, g: 0.92, b: 0.25, a: 1}
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 25
   isHazard: 0
   timeDelta: 5

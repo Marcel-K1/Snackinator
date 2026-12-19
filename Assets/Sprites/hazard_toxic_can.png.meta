@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 3c94fda2044e25842aca9458177751d9
+guid: 9305c41a7964e1fadb497d3bb78cc6e6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8586100636906691028
-    second: terminator_sprite_0
+      213: -4369593453773355632
+    second: hazard_toxic_can_0
+  - first:
+      213: -8136445898017965967
+    second: hazard_toxic_can_1
+  - first:
+      213: -4059402726205719634
+    second: hazard_toxic_can_2
+  - first:
+      213: 8094543484222991782
+    second: hazard_toxic_can_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -56,7 +65,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -72,7 +83,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -139,13 +150,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: terminator_sprite_0
+      name: hazard_toxic_can_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1080
-        height: 1920
+        x: 122
+        y: 35
+        width: 248
+        height: 344
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +165,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c26eb6b36fa08d880800000000000000
-      internalID: -8586100636906691028
+      spriteID: 09587f6a7e51c53c0800000000000000
+      internalID: -4369593453773355632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hazard_toxic_can_1
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 368
+        width: 49
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17874728099851f80800000000000000
+      internalID: -8136445898017965967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hazard_toxic_can_2
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 357
+        width: 81
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab71486aba1aa7c0800000000000000
+      internalID: -4059402726205719634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hazard_toxic_can_3
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 339
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad60148968955070800000000000000
+      internalID: 8094543484222991782
       vertices: []
       indices: 
       edges: []
@@ -174,9 +251,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      terminator_sprite_0: -8586100636906691028
+      hazard_toxic_can_0: -4369593453773355632
+      hazard_toxic_can_1: -8136445898017965967
+      hazard_toxic_can_2: -4059402726205719634
+      hazard_toxic_can_3: 8094543484222991782
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
