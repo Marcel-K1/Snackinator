@@ -1,174 +1,238 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SnackShelfVisuals : MonoBehaviour
 {
-    [Header("Shelf Layout (World Space)")]
-    [SerializeField] private float[] columnXs = { -7.0f, -1.9f, 3.2f };
-    [Min(2)] [SerializeField] private int depthCount = 3;
-    [SerializeField] private Vector2 depthOffsetStep = new Vector2(0f, 0.52f);
-    [SerializeField] private float[] depthScales = { 0.82f, 0.64f, 0.48f };
-    [SerializeField] private float[] depthBrightness = { 0.95f, 0.66f, 0.42f };
-    [SerializeField] private int baseSortingOrder = -3;
-    [SerializeField] private float advanceDuration = 0.36f;
+    [Header("Shelf Columns (World X)")]
+    [SerializeField] private float[] columnXs = { -7.54f, -1.50f, 4.54f };
 
-    private class ColumnState
+    [Header("Advancing Snack Animation (Small Back -> Full Front)")]
+    [Min(0.2f)] [SerializeField] private float advanceDuration = 0.78f;
+    [Range(0.1f, 0.8f)] [SerializeField] private float startScaleFactor = 0.24f;
+    [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.88f);
+    [Range(0.1f, 1f)] [SerializeField] private float startBrightness = 0.34f;
+    [SerializeField] private int previewSortingOrder = 3;
+
+    private class AdvancingItem
     {
+        public int slotKey;
         public float x;
-        public float baseY;
-        public Transform[] slots;
-        public SpriteRenderer[] renderers;
-        public Vector3 baseItemScale;
-        public float advanceTimer; // > 0 means sliding forward from back to front
+        public float targetY;
+        public float elapsed;
+        public float duration;
+        public Vector3 targetScale;
+        public Color baseTint;
+        public GameObject obj;
+        public SpriteRenderer sr;
+        public SpriteRenderer glowSr;
+        public Color glowColor;
+        public Action<float, float> onComplete;
     }
 
-    private readonly Dictionary<SnackConfig, List<ColumnState>> shelfColumns = new Dictionary<SnackConfig, List<ColumnState>>();
+    private readonly List<AdvancingItem> activeItems = new List<AdvancingItem>();
+    private readonly HashSet<int> occupiedSlots = new HashSet<int>();
+    private readonly Stack<GameObject> previewPool = new Stack<GameObject>();
+    private Sprite glowSprite;
 
     public float[] ColumnXs => columnXs;
+    public int ActiveAdvanceCount => activeItems.Count;
 
-    public void InitializeShelves(List<SnackConfig> configs)
+    private void Awake()
     {
-        ClearExisting();
-        if (configs == null || columnXs == null || columnXs.Length == 0)
-        {
-            return;
-        }
-
-        int levels = Mathf.Clamp(depthCount, 2, 3);
-
-        for (int i = 0; i < configs.Count; i++)
-        {
-            SnackConfig cfg = configs[i];
-            if (cfg == null || cfg.prefab == null || cfg.itemType != SnackItemType.Regular || cfg.isHazard)
-            {
-                continue;
-            }
-
-            SpriteRenderer prefabSr = cfg.prefab.GetComponent<SpriteRenderer>();
-            if (prefabSr == null || prefabSr.sprite == null)
-            {
-                continue;
-            }
-
-            var cols = new List<ColumnState>(columnXs.Length);
-            Vector3 prefabScale = cfg.prefab.transform.localScale;
-            string sortingLayer = prefabSr.sortingLayerName;
-
-            for (int c = 0; c < columnXs.Length; c++)
-            {
-                var state = new ColumnState
-                {
-                    x = columnXs[c],
-                    baseY = cfg.spawnY,
-                    baseItemScale = prefabScale,
-                    slots = new Transform[levels],
-                    renderers = new SpriteRenderer[levels],
-                    advanceTimer = 0f
-                };
-
-                for (int d = 0; d < levels; d++)
-                {
-                    var slotObj = new GameObject($"Shelf_{cfg.snackId}_C{c}_D{d}");
-                    slotObj.transform.SetParent(transform, false);
-
-                    var sr = slotObj.AddComponent<SpriteRenderer>();
-                    sr.sprite = prefabSr.sprite;
-                    sr.sortingLayerName = sortingLayer;
-                    sr.sortingOrder = baseSortingOrder - d;
-
-                    state.slots[d] = slotObj.transform;
-                    state.renderers[d] = sr;
-                }
-
-                ApplyColumnTransforms(state, 1f, cfg.tintColor);
-                cols.Add(state);
-            }
-
-            shelfColumns[cfg] = cols;
-        }
+        // Load glow sprite fallback from existing bonus prefabs if needed later
     }
 
-    public bool TryPickColumnAndAdvance(SnackConfig cfg, out float spawnX)
+    public bool TryStartAdvance(SnackConfig config, Action<float, float> onComplete)
     {
-        spawnX = cfg != null ? Random.Range(cfg.minX, cfg.maxX) : 0f;
-        if (cfg == null || !shelfColumns.TryGetValue(cfg, out List<ColumnState> cols) || cols.Count == 0)
+        if (config == null || config.prefab == null || columnXs == null || columnXs.Length == 0)
         {
             return false;
         }
 
-        int colIdx = Random.Range(0, cols.Count);
-        ColumnState col = cols[colIdx];
-        spawnX = col.x;
-        col.advanceTimer = advanceDuration;
-        ApplyColumnTransforms(col, 0f, cfg.tintColor);
+        int shelfKey = Mathf.RoundToInt(config.spawnY * 10f);
+        var freeCols = new List<int>(columnXs.Length);
+        for (int i = 0; i < columnXs.Length; i++)
+        {
+            int key = shelfKey * 16 + i;
+            if (!occupiedSlots.Contains(key))
+            {
+                freeCols.Add(i);
+            }
+        }
+
+        if (freeCols.Count == 0)
+        {
+            return false;
+        }
+
+        int pickedCol = freeCols[UnityEngine.Random.Range(0, freeCols.Count)];
+        int slotKey = shelfKey * 16 + pickedCol;
+        float x = columnXs[pickedCol];
+        float targetY = config.spawnY;
+
+        SpriteRenderer prefabSr = config.prefab.GetComponent<SpriteRenderer>();
+        if (prefabSr == null || prefabSr.sprite == null)
+        {
+            return false;
+        }
+
+        GameObject go = GetPooledPreview();
+        var sr = go.GetComponent<SpriteRenderer>();
+        sr.sprite = prefabSr.sprite;
+        sr.sortingLayerName = prefabSr.sortingLayerName;
+        sr.sortingOrder = previewSortingOrder;
+
+        // Optional bonus glow preview matching real item aura!
+        Transform glowChild = go.transform.Find("PreviewGlow");
+        SpriteRenderer glowSr = null;
+        Color glowCol = Color.clear;
+        BonusItemGlow prefabGlow = config.prefab.GetComponentInChildren<BonusItemGlow>(true);
+        if (prefabGlow != null)
+        {
+            SpriteRenderer pgSr = prefabGlow.GetComponent<SpriteRenderer>();
+            if (glowChild == null)
+            {
+                var gc = new GameObject("PreviewGlow");
+                gc.transform.SetParent(go.transform, false);
+                glowChild = gc.transform;
+                glowChild.gameObject.AddComponent<SpriteRenderer>();
+            }
+            glowChild.gameObject.SetActive(true);
+            glowChild.localPosition = Vector3.zero;
+            glowChild.localScale = prefabGlow.transform.localScale;
+            glowSr = glowChild.GetComponent<SpriteRenderer>();
+            glowSr.sprite = pgSr != null ? pgSr.sprite : glowSprite;
+            glowSr.sortingLayerName = prefabSr.sortingLayerName;
+            glowSr.sortingOrder = previewSortingOrder - 1;
+            glowCol = prefabGlow.GlowColor;
+        }
+        else if (glowChild != null)
+        {
+            glowChild.gameObject.SetActive(false);
+        }
+
+        var item = new AdvancingItem
+        {
+            slotKey = slotKey,
+            x = x,
+            targetY = targetY,
+            elapsed = 0f,
+            duration = Mathf.Max(0.2f, advanceDuration),
+            targetScale = config.prefab.transform.localScale,
+            baseTint = config.tintColor,
+            obj = go,
+            sr = sr,
+            glowSr = glowSr,
+            glowColor = glowCol,
+            onComplete = onComplete
+        };
+
+        occupiedSlots.Add(slotKey);
+        activeItems.Add(item);
+        go.SetActive(true);
+        ApplyItemProgress(item, 0f);
         return true;
     }
 
     private void Update()
     {
-        if (shelfColumns.Count == 0)
+        if (activeItems.Count == 0)
         {
             return;
         }
 
         float dt = Time.deltaTime;
-        foreach (var kv in shelfColumns)
+        for (int i = activeItems.Count - 1; i >= 0; i--)
         {
-            SnackConfig cfg = kv.Key;
-            Color tint = cfg != null ? cfg.tintColor : Color.white;
-            List<ColumnState> cols = kv.Value;
-
-            for (int i = 0; i < cols.Count; i++)
+            AdvancingItem item = activeItems[i];
+            if (item == null || item.obj == null)
             {
-                ColumnState col = cols[i];
-                if (col.advanceTimer <= 0f)
-                {
-                    continue;
-                }
+                if (item != null) occupiedSlots.Remove(item.slotKey);
+                activeItems.RemoveAt(i);
+                continue;
+            }
 
-                col.advanceTimer = Mathf.Max(0f, col.advanceTimer - dt);
-                float t = 1f - (col.advanceTimer / Mathf.Max(0.01f, advanceDuration));
-                float eased = t * t * (3f - 2f * t); // SmoothStep
-                ApplyColumnTransforms(col, eased, tint);
+            item.elapsed += dt;
+            float rawT = Mathf.Clamp01(item.elapsed / item.duration);
+            // Smooth EaseOutCubic: smoothly emerges from the back toward the viewer!
+            float inv = 1f - rawT;
+            float eased = 1f - inv * inv * inv;
+            ApplyItemProgress(item, eased);
+
+            if (rawT >= 1f)
+            {
+                float fx = item.x;
+                float fy = item.targetY;
+                Action<float, float> cb = item.onComplete;
+
+                occupiedSlots.Remove(item.slotKey);
+                activeItems.RemoveAt(i);
+                ReturnToPool(item.obj);
+
+                cb?.Invoke(fx, fy);
             }
         }
     }
 
-    private void ApplyColumnTransforms(ColumnState col, float progress, Color baseTint)
+    private void ApplyItemProgress(AdvancingItem item, float eased)
     {
-        int levels = col.slots.Length;
-        for (int d = 0; d < levels; d++)
+        float posX = item.x + Mathf.Lerp(startOffset.x, 0f, eased);
+        float posY = item.targetY + Mathf.Lerp(startOffset.y, 0f, eased);
+        item.obj.transform.position = new Vector3(posX, posY, 0f);
+
+        float scaleF = Mathf.Lerp(startScaleFactor, 1f, eased);
+        item.obj.transform.localScale = item.targetScale * scaleF;
+
+        float br = Mathf.Lerp(startBrightness, 1f, eased);
+        float alpha = Mathf.Lerp(0.42f, 1f, eased);
+        item.sr.color = new Color(item.baseTint.r * br, item.baseTint.g * br, item.baseTint.b * br, alpha);
+
+        if (item.glowSr != null && item.glowSr.gameObject.activeSelf)
         {
-            // When progress=0, slot d starts at depth d+1 (back) and slides forward to depth d!
-            float depthF = Mathf.Lerp(d + 1, d, progress);
-
-            Vector3 targetPos = new Vector3(
-                col.x + depthOffsetStep.x * depthF,
-                col.baseY + depthOffsetStep.y * depthF,
-                0f);
-            col.slots[d].position = targetPos;
-
-            float s0 = depthScales[Mathf.Clamp(d, 0, depthScales.Length - 1)];
-            float s1 = depthScales[Mathf.Clamp(d + 1, 0, depthScales.Length - 1)];
-            float sc = Mathf.Lerp(s1, s0, progress);
-            col.slots[d].localScale = col.baseItemScale * sc;
-
-            float b0 = depthBrightness[Mathf.Clamp(d, 0, depthBrightness.Length - 1)];
-            float b1 = depthBrightness[Mathf.Clamp(d + 1, 0, depthBrightness.Length - 1)];
-            float br = Mathf.Lerp(b1, b0, progress);
-
-            // Fade in the rearmost replenishing snack smoothly
-            float alpha = (d == levels - 1) ? Mathf.Lerp(0.15f, 1f, progress) : 1f;
-            col.renderers[d].color = new Color(baseTint.r * br, baseTint.g * br, baseTint.b * br, alpha);
+            Color gc = item.glowColor;
+            gc.a = item.glowColor.a * Mathf.Lerp(0.25f, 0.95f, eased);
+            item.glowSr.color = gc;
         }
     }
 
-    private void ClearExisting()
+    public void CancelAll()
     {
-        for (int i = transform.childCount - 1; i >= 0; i--)
+        for (int i = activeItems.Count - 1; i >= 0; i--)
         {
-            Destroy(transform.GetChild(i).gameObject);
+            if (activeItems[i]?.obj != null)
+            {
+                ReturnToPool(activeItems[i].obj);
+            }
         }
-        shelfColumns.Clear();
+        activeItems.Clear();
+        occupiedSlots.Clear();
+    }
+
+    private GameObject GetPooledPreview()
+    {
+        while (previewPool.Count > 0)
+        {
+            GameObject pooled = previewPool.Pop();
+            if (pooled != null)
+            {
+                return pooled;
+            }
+        }
+
+        var go = new GameObject("AdvancingSnackPreview");
+        go.transform.SetParent(transform, false);
+        go.AddComponent<SpriteRenderer>();
+        return go;
+    }
+
+    private void ReturnToPool(GameObject go)
+    {
+        if (go == null)
+        {
+            return;
+        }
+        go.SetActive(false);
+        previewPool.Push(go);
     }
 }

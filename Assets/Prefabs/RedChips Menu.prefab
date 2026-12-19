@@ -182,3 +182,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::MenuFallingSnack
   visualPoints: 9
   groundThresholdY: -4
+  groundedLifetimeMin: 5.5
+  groundedLifetimeMax: 9
+  fadeOutDuration: 0.85

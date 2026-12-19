@@ -104,6 +104,11 @@ public class Snack : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            AutomaticMovement arm = other.GetComponentInParent<AutomaticMovement>();
+            if (arm != null && arm.IsReturning)
+            {
+                return;
+            }
             OnSnackCaught?.Invoke(this);
             gameObject.SetActive(false);
         }

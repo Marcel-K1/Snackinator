@@ -11,7 +11,7 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private Sprite sleepSprite;
 
     [Header("Movement & Idle")]
-    [SerializeField] private float baseY = -1.6f;
+    [SerializeField] private float baseY = -1.65f;
     [SerializeField] private float minX = -3.4f;
     [SerializeField] private float maxX = 3.4f;
     [SerializeField] private float moveSpeed = 3.6f;
@@ -20,16 +20,21 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private float walkBobFreq = 7.5f;
     [SerializeField] private float maxTiltDeg = 7.0f;
 
-    [Header("Mouth Catch & Chubbiness Cycle")]
-    [SerializeField] private float mouthOffsetY = 0.48f;
+    [Header("Mouth Catch & Slow Chubbiness Cycle")]
+    [SerializeField] private float mouthOffsetY = 0.56f;
     [SerializeField] private float minAirborneCatchY = -3.4f;
     [SerializeField] private float maxTargetLookaheadY = 9.5f;
     [SerializeField] private float catchRadiusX = 1.05f;
     [SerializeField] private float catchRadiusY = 0.85f;
-    [Min(1)] [SerializeField] private int catchesToSleep = 6;
-    [SerializeField] private float chubbyScaleXPerCatch = 0.095f;
-    [SerializeField] private float chubbyScaleYPerCatch = 0.020f;
-    [SerializeField] private float sittingOffsetY = -0.85f;
+    [Min(1)] [SerializeField] private int catchesToSleep = 10;
+    [SerializeField] private float chubbyScaleXPerCatch = 0.056f;
+    [SerializeField] private float chubbyScaleYPerCatch = 0.013f;
+    [SerializeField] private float chubbyGrowLerpSpeed = 2.6f;
+    [SerializeField] private float sittingOffsetY = -0.82f;
+
+    [Header("Sleep, Slim-Down & Auto-Wake Cycle")]
+    [Min(1f)] [SerializeField] private float minSleepDuration = 4.5f;
+    [Min(2f)] [SerializeField] private float maxSleepDuration = 13.5f;
 
     [Header("Facial Reactions")]
     [SerializeField] private float catchReactionDuration = 0.50f;
@@ -54,6 +59,10 @@ public class MenuRobotCatcher : MonoBehaviour
     private float currentChubbyFactor;
     private float currentSitBlend;
 
+    private float sleepElapsed;
+    private float activeSleepDuration;
+    private float chubbyAtSleepStart;
+
     private Camera mainCam;
     private Collider2D hitCollider;
     private bool pointerDownOnScreen;
@@ -65,6 +74,9 @@ public class MenuRobotCatcher : MonoBehaviour
     public bool IsSleeping { get; private set; }
     public int VisualCatchCount { get; private set; }
     public string CurrentExpression { get; private set; } = "Idle";
+    public float CurrentChubbyFactor => currentChubbyFactor;
+    public float SleepProgress => IsSleeping ? Mathf.Clamp01(sleepElapsed / Mathf.Max(0.5f, activeSleepDuration)) : 0f;
+    public float ActiveSleepDuration => activeSleepDuration;
 
     private void Awake()
     {
@@ -121,33 +133,44 @@ public class MenuRobotCatcher : MonoBehaviour
             popTimer = Mathf.Max(0f, popTimer - dt);
         }
 
-        // Smoothly grow chubby with each catch and smoothly sit down when asleep
-        float targetChubby = IsSleeping ? catchesToSleep : CurrentCatches;
-        currentChubbyFactor = Mathf.Lerp(currentChubbyFactor, targetChubby, Mathf.Clamp01(dt * 8f));
         float targetSit = IsSleeping ? 1f : 0f;
-        currentSitBlend = Mathf.Lerp(currentSitBlend, targetSit, Mathf.Clamp01(dt * 5.5f));
-
-        float chubbyX = 1f + currentChubbyFactor * chubbyScaleXPerCatch;
-        float chubbyY = 1f + currentChubbyFactor * chubbyScaleYPerCatch;
+        currentSitBlend = Mathf.Lerp(currentSitBlend, targetSit, Mathf.Clamp01(dt * 4.5f));
 
         if (IsSleeping)
         {
-            // Sit tiredly & breathe slowly
+            // Gradually slim back down while sleeping, then wake up automatically after random rest
+            sleepElapsed += dt;
+            float sleepProgress = Mathf.Clamp01(sleepElapsed / Mathf.Max(0.5f, activeSleepDuration));
+            currentChubbyFactor = Mathf.Lerp(chubbyAtSleepStart, 0f, Mathf.SmoothStep(0f, 1f, sleepProgress));
+
+            float chubbySleepX = 1f + currentChubbyFactor * chubbyScaleXPerCatch;
+            float chubbySleepY = 1f + currentChubbyFactor * chubbyScaleYPerCatch;
+
             velX = 0f;
-            float sleepBreathX = 1f + Mathf.Sin(idlePhase * 1.9f) * 0.032f;
-            float sleepBreathY = 1f - Mathf.Sin(idlePhase * 1.9f) * 0.028f;
+            float sleepBreathX = 1f + Mathf.Sin(idlePhase * 1.9f) * 0.028f;
+            float sleepBreathY = 1f - Mathf.Sin(idlePhase * 1.9f) * 0.024f;
             float sitY = baseY + sittingOffsetY * currentSitBlend + Mathf.Sin(idlePhase * 1.9f) * 0.03f;
 
             transform.position = new Vector3(transform.position.x, sitY, transform.position.z);
             transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Sin(idlePhase * 0.9f) * 2.2f);
             transform.localScale = new Vector3(
-                baseScale.x * chubbyX * sleepBreathX,
-                baseScale.y * chubbyY * sleepBreathY,
+                baseScale.x * chubbySleepX * sleepBreathX,
+                baseScale.y * chubbySleepY * sleepBreathY,
                 baseScale.z);
 
             ApplySpriteState("Sleep", sleepSprite != null ? sleepSprite : idleSprite);
+
+            if (sleepElapsed >= activeSleepDuration)
+            {
+                WakeUpAutomatically();
+            }
             return;
         }
+
+        // Gradually grow chubby with each catch while awake
+        currentChubbyFactor = Mathf.Lerp(currentChubbyFactor, CurrentCatches, Mathf.Clamp01(dt * chubbyGrowLerpSpeed));
+        float chubbyX = 1f + currentChubbyFactor * chubbyScaleXPerCatch;
+        float chubbyY = 1f + currentChubbyFactor * chubbyScaleYPerCatch;
 
         // Active mouth-catching chase
         MenuFallingSnack target = FindBestAirborneSnack();
@@ -174,8 +197,8 @@ public class MenuRobotCatcher : MonoBehaviour
         if (popTimer > 0f)
         {
             float t = popTimer / Mathf.Max(0.01f, catchPopDuration);
-            popSx = Mathf.Lerp(1f, 1.15f, t);
-            popSy = Mathf.Lerp(1f, 0.88f, t);
+            popSx = Mathf.Lerp(1f, 1.13f, t);
+            popSy = Mathf.Lerp(1f, 0.90f, t);
         }
 
         transform.localScale = new Vector3(
@@ -306,10 +329,7 @@ public class MenuRobotCatcher : MonoBehaviour
 
         if (CurrentCatches >= catchesToSleep)
         {
-            IsSleeping = true;
-            happyTimer = 0f;
-            missTimer = 0f;
-            ApplySpriteState("Sleep", sleepSprite != null ? sleepSprite : idleSprite);
+            EnterSleep();
         }
         else
         {
@@ -317,10 +337,42 @@ public class MenuRobotCatcher : MonoBehaviour
         }
     }
 
+    private void EnterSleep()
+    {
+        IsSleeping = true;
+        sleepElapsed = 0f;
+        activeSleepDuration = Random.Range(minSleepDuration, Mathf.Max(minSleepDuration, maxSleepDuration));
+        chubbyAtSleepStart = Mathf.Max(currentChubbyFactor, catchesToSleep * 0.85f);
+        happyTimer = 0f;
+        missTimer = 0f;
+        ApplySpriteState("Sleep", sleepSprite != null ? sleepSprite : idleSprite);
+    }
+
+    private void WakeUpAutomatically()
+    {
+        CurrentCatches = 0;
+        IsSleeping = false;
+        sleepElapsed = 0f;
+        currentChubbyFactor = 0f;
+        missTimer = 0f;
+        happyTimer = 0.48f;
+        popTimer = catchPopDuration;
+        ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
+
+        Vector3 fxPos = transform.position + Vector3.up * (mouthOffsetY + 0.65f);
+        FloatingTextPool.Instance?.SpawnAtWorld(fxPos, "WACH!", resetPopupColor, 1.05f);
+        if (CatchSunburstPool.Instance != null)
+        {
+            CatchSunburstPool.Instance.SpawnAt(fxPos, resetPopupColor, 0.95f);
+        }
+    }
+
     public void ResetRobotCycle()
     {
         CurrentCatches = 0;
         IsSleeping = false;
+        sleepElapsed = 0f;
+        currentChubbyFactor = 0f;
         missTimer = 0f;
         happyTimer = 0.42f;
         popTimer = catchPopDuration;
@@ -332,6 +384,15 @@ public class MenuRobotCatcher : MonoBehaviour
         {
             CatchSunburstPool.Instance.SpawnAt(fxPos, resetPopupColor, 1.05f);
         }
+    }
+
+    public void AdvanceSleepForTest(float seconds)
+    {
+        if (!IsSleeping)
+        {
+            return;
+        }
+        sleepElapsed += seconds;
     }
 
     private void HandleResetClickInput()

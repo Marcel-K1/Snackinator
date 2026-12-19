@@ -7,40 +7,56 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [Header("Audio Source")]
     [SerializeField] private AudioSource musicSource;
 
-    [Header("LED Strip Renderers")]
+    [Header("Segmented 80s LED Renderers (Left, Right, Top, Bottom)")]
     [SerializeField] private SpriteRenderer[] ledStrips;
+    [SerializeField] private int sideSegmentCount = 6;
 
-    [Header("Reactivity Tuning")]
-    [SerializeField] private float sensitivity = 12f;
-    [SerializeField] private float smoothAttack = 14f;
-    [SerializeField] private float smoothDecay = 5.5f;
-    [SerializeField] private float beatThresholdMultiplier = 1.32f;
-    [SerializeField] private float minBeatEnergy = 0.22f;
-    [SerializeField] private float beatCooldown = 0.28f;
-    [SerializeField] private float colorCycleSpeed = 0.16f;
-    [SerializeField] private float minAlpha = 0.35f;
-    [SerializeField] private float maxAlpha = 0.96f;
-    [SerializeField] private float widthPulseScale = 0.55f;
+    [Header("Reactivity & Beat Detection")]
+    [SerializeField] private float sensitivity = 15f;
+    [SerializeField] private float smoothAttack = 18f;
+    [SerializeField] private float smoothDecay = 6.2f;
+    [SerializeField] private float beatThresholdMultiplier = 1.26f;
+    [SerializeField] private float minBeatEnergy = 0.16f;
+    [SerializeField] private float beatCooldown = 0.24f;
+    [SerializeField] private float colorCycleSpeed = 0.28f;
+    [SerializeField] private float chaseSpeed = 2.6f;
 
-    [Header("Neon Palette")]
-    [SerializeField] private Color colorCyan = new Color(0.16f, 0.92f, 1f, 1f);
-    [SerializeField] private Color colorMagenta = new Color(1f, 0.28f, 0.78f, 1f);
-    [SerializeField] private Color colorGold = new Color(1f, 0.84f, 0.20f, 1f);
-    [SerializeField] private Color colorLime = new Color(0.28f, 1f, 0.56f, 1f);
+    [Header("80s Brightness & Pulse")]
+    [SerializeField] private float minAlpha = 0.72f;
+    [SerializeField] private float maxAlpha = 1.0f;
+    [SerializeField] private float widthPulseScale = 0.92f;
+    [SerializeField] private float beatFlashBoost = 0.55f;
 
-    private readonly float[] spectrum = new float[64];
+    [Header("Funky 80s Neon Palette")]
+    [SerializeField] private Color hotMagenta = new Color(1.00f, 0.09f, 0.78f, 1f);
+    [SerializeField] private Color electricCyan = new Color(0.00f, 0.96f, 1.00f, 1f);
+    [SerializeField] private Color laserViolet = new Color(0.65f, 0.22f, 1.00f, 1f);
+    [SerializeField] private Color acidYellow = new Color(1.00f, 0.91f, 0.12f, 1f);
+    [SerializeField] private Color synthLime = new Color(0.22f, 1.00f, 0.47f, 1f);
+
+    private readonly float[] spectrum = new float[128];
     private Vector3[] baseScales;
     private float smoothedBass;
     private float smoothedMid;
+    private float smoothedTreble;
     private float smoothedEnergy;
-    private float averageEnergy = 0.15f;
+    private float averageEnergy = 0.14f;
     private float beatTimer;
+    private float beatFlash;
     private float colorPhase;
+    private float chasePhase;
+    private float chaseDirection = 1f;
+    private float lastBeatTime = -10f;
+    private float estimatedTempoFactor = 1.0f;
 
     public float BassEnergy => smoothedBass;
     public float MidEnergy => smoothedMid;
+    public float TrebleEnergy => smoothedTreble;
     public float NormalizedEnergy => smoothedEnergy;
+    public float DominantPitchNorm { get; private set; }
+    public float RhythmTempoFactor => estimatedTempoFactor;
     public bool IsBeatPeak { get; private set; }
+    public bool HasLiveAudioSpectrum { get; private set; }
 
     private void Awake()
     {
@@ -83,6 +99,7 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     {
         float dt = Time.unscaledDeltaTime;
         beatTimer = Mathf.Max(0f, beatTimer - dt);
+        beatFlash = Mathf.Max(0f, beatFlash - dt * 5.2f);
         IsBeatPeak = false;
 
         float rawBass = 0f;
@@ -96,7 +113,7 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
         {
             musicSource.GetSpectrumData(spectrum, 0, FFTWindow.BlackmanHarris);
             float total = 0f;
-            for (int i = 0; i < 36; i++)
+            for (int i = 0; i < 64; i++)
             {
                 float v = spectrum[i];
                 total += v;
@@ -105,61 +122,76 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                     dominantVal = v;
                     dominantBin = i;
                 }
-                if (i <= 4) rawBass += v;
-                else if (i <= 16) rawMid += v;
+                if (i <= 5) rawBass += v;
+                else if (i <= 24) rawMid += v;
                 else rawTreble += v;
             }
-            hasLiveSpectrum = total > 0.0005f;
+            hasLiveSpectrum = total > 0.00025f;
         }
+        HasLiveAudioSpectrum = hasLiveSpectrum;
 
         if (hasLiveSpectrum)
         {
-            rawBass = Mathf.Clamp01((rawBass / 5f) * sensitivity * 1.4f);
-            rawMid = Mathf.Clamp01((rawMid / 12f) * sensitivity * 2.1f);
-            rawTreble = Mathf.Clamp01((rawTreble / 19f) * sensitivity * 3.0f);
+            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.55f);
+            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.55f);
+            rawTreble = Mathf.Clamp01((rawTreble / 39f) * sensitivity * 3.85f);
+            DominantPitchNorm = Mathf.Clamp01(dominantBin / 48f);
         }
         else
         {
-            // Subtle breathing ambient pulse when audio is muted/silent in editor/background
+            // Energetic 80s synthwave fallback when muted/headless
             float t = Time.unscaledTime;
-            rawBass = 0.25f + 0.22f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.2f)), 3f);
-            rawMid = 0.20f + 0.16f * Mathf.Abs(Mathf.Sin(t * 1.5f + 0.7f));
-            rawTreble = 0.14f + 0.12f * Mathf.Abs(Mathf.Sin(t * 3.1f + 1.2f));
-            dominantBin = Mathf.RoundToInt(18f + 10f * Mathf.Sin(t * 0.5f));
+            rawBass = 0.35f + 0.45f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.65f)), 4f);
+            rawMid = 0.28f + 0.35f * Mathf.Abs(Mathf.Sin(t * 1.85f + 0.6f));
+            rawTreble = 0.24f + 0.30f * Mathf.Abs(Mathf.Sin(t * 4.2f + 1.1f));
+            DominantPitchNorm = 0.5f + 0.4f * Mathf.Sin(t * 0.7f);
         }
 
         float bassRate = rawBass > smoothedBass ? smoothAttack : smoothDecay;
         float midRate = rawMid > smoothedMid ? smoothAttack : smoothDecay;
+        float trebleRate = rawTreble > smoothedTreble ? smoothAttack : smoothDecay;
         smoothedBass = Mathf.Lerp(smoothedBass, rawBass, Mathf.Clamp01(dt * bassRate));
         smoothedMid = Mathf.Lerp(smoothedMid, rawMid, Mathf.Clamp01(dt * midRate));
+        smoothedTreble = Mathf.Lerp(smoothedTreble, rawTreble, Mathf.Clamp01(dt * trebleRate));
 
-        float combined = Mathf.Clamp01(smoothedBass * 0.55f + smoothedMid * 0.30f + rawTreble * 0.15f);
+        float combined = Mathf.Clamp01(smoothedBass * 0.50f + smoothedMid * 0.32f + smoothedTreble * 0.18f);
         float energyRate = combined > smoothedEnergy ? smoothAttack : smoothDecay;
         smoothedEnergy = Mathf.Lerp(smoothedEnergy, combined, Mathf.Clamp01(dt * energyRate));
 
-        averageEnergy = Mathf.Lerp(averageEnergy, smoothedEnergy, Mathf.Clamp01(dt * 1.2f));
+        averageEnergy = Mathf.Lerp(averageEnergy, smoothedEnergy, Mathf.Clamp01(dt * 1.4f));
         if (beatTimer <= 0f && smoothedBass > minBeatEnergy && smoothedBass > averageEnergy * beatThresholdMultiplier)
         {
             IsBeatPeak = true;
             beatTimer = beatCooldown;
+            beatFlash = 1.0f;
+
+            float now = Time.unscaledTime;
+            float deltaBeat = now - lastBeatTime;
+            if (deltaBeat >= 0.25f && deltaBeat <= 1.25f)
+            {
+                float bpm = 60f / deltaBeat;
+                float targetTempo = Mathf.Clamp(bpm / 118f, 0.85f, 1.45f);
+                estimatedTempoFactor = Mathf.Lerp(estimatedTempoFactor, targetTempo, 0.32f);
+            }
+            lastBeatTime = now;
+
+            // Funky reversal of chase wave on strong kicks!
+            if (smoothedBass > 0.58f && Random.value < 0.45f)
+            {
+                chaseDirection = -chaseDirection;
+            }
         }
 
-        float pitchShift = Mathf.Clamp01(dominantBin / 35f);
-        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedMid * 0.18f)) % 1f;
-        float hueCursor = (colorPhase + pitchShift * 0.22f) % 1f;
+        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedMid * 0.42f + smoothedTreble * 0.18f)) % 1f;
+        chasePhase += dt * chaseDirection * (chaseSpeed + smoothedBass * 3.8f);
 
-        Color baseColor = EvaluateNeonPalette(hueCursor);
-        Color accentColor = EvaluateNeonPalette((hueCursor + 0.33f) % 1f);
-
-        float alpha = Mathf.Lerp(minAlpha, maxAlpha, smoothedEnergy);
-        float pulseWidth = 1f + smoothedBass * widthPulseScale;
-
-        if (ledStrips == null)
+        if (ledStrips == null || ledStrips.Length == 0)
         {
             return;
         }
 
-        for (int i = 0; i < ledStrips.Length; i++)
+        int totalSegs = ledStrips.Length;
+        for (int i = 0; i < totalSegs; i++)
         {
             SpriteRenderer sr = ledStrips[i];
             if (sr == null)
@@ -167,33 +199,50 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 continue;
             }
 
-            Color c = (i % 2 == 0) ? baseColor : accentColor;
-            c = Color.Lerp(c, Color.white, IsBeatPeak ? 0.38f : smoothedBass * 0.18f);
-            c.a = alpha;
-            sr.color = c;
+            float segNorm = i / (float)Mathf.Max(1, totalSegs);
+            // Traveling funky 80s neon rainbow wave + pitch offset
+            float wave = 0.5f + 0.5f * Mathf.Sin((segNorm * Mathf.PI * 4f) + chasePhase);
+            float hue = Mathf.Repeat(colorPhase + segNorm * 0.85f + DominantPitchNorm * 0.28f, 1f);
+            Color neon = Evaluate80sPalette(hue);
+
+            // Side VU-meter effect: lower segments react strongly to bass, upper segments to mid/treble
+            float vuBoost = 1f;
+            if (sideSegmentCount > 0 && i < sideSegmentCount * 2)
+            {
+                int localIdx = i % sideSegmentCount;
+                float heightFrac = localIdx / (float)Mathf.Max(1, sideSegmentCount - 1);
+                float level = Mathf.Clamp01(smoothedBass * 1.15f + smoothedMid * 0.45f);
+                vuBoost = heightFrac <= level + 0.18f ? 1.25f : 0.70f;
+            }
+
+            float whiteFlash = Mathf.Clamp01(beatFlash * beatFlashBoost + wave * 0.18f + smoothedTreble * 0.16f);
+            Color finalCol = Color.Lerp(neon, Color.white, whiteFlash);
+            finalCol.a = Mathf.Clamp01(Mathf.Lerp(minAlpha, maxAlpha, Mathf.Clamp01(smoothedEnergy * 0.7f + wave * 0.5f) * vuBoost));
+            sr.color = finalCol;
 
             if (baseScales != null && i < baseScales.Length)
             {
                 Vector3 bs = baseScales[i];
-                // Always pulse the thinner axis (glow thickness)
+                float pulse = 1f + (smoothedBass * 0.65f + wave * 0.22f + beatFlash * 0.38f) * widthPulseScale;
                 if (bs.x <= bs.y)
                 {
-                    sr.transform.localScale = new Vector3(bs.x * pulseWidth, bs.y, bs.z);
+                    sr.transform.localScale = new Vector3(bs.x * pulse, bs.y, bs.z);
                 }
                 else
                 {
-                    sr.transform.localScale = new Vector3(bs.x, bs.y * pulseWidth, bs.z);
+                    sr.transform.localScale = new Vector3(bs.x, bs.y * pulse, bs.z);
                 }
             }
         }
     }
 
-    private Color EvaluateNeonPalette(float t)
+    private Color Evaluate80sPalette(float t)
     {
-        float seg = t * 4f;
-        if (seg < 1f) return Color.Lerp(colorCyan, colorMagenta, seg);
-        if (seg < 2f) return Color.Lerp(colorMagenta, colorGold, seg - 1f);
-        if (seg < 3f) return Color.Lerp(colorGold, colorLime, seg - 2f);
-        return Color.Lerp(colorLime, colorCyan, seg - 3f);
+        float seg = t * 5f;
+        if (seg < 1f) return Color.Lerp(hotMagenta, electricCyan, seg);
+        if (seg < 2f) return Color.Lerp(electricCyan, acidYellow, seg - 1f);
+        if (seg < 3f) return Color.Lerp(acidYellow, synthLime, seg - 2f);
+        if (seg < 4f) return Color.Lerp(synthLime, laserViolet, seg - 3f);
+        return Color.Lerp(laserViolet, hotMagenta, seg - 4f);
     }
 }

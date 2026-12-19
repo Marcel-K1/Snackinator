@@ -11,6 +11,7 @@ public class PowerUpController : MonoBehaviour
     [SerializeField] private float magnetPullSpeed = 24f;
 
     private float magnetTimeRemaining;
+    private AutomaticMovement armMovement;
 
     public bool IsMagnetActive => magnetTimeRemaining > 0f;
     public float MagnetTimeRemaining => magnetTimeRemaining;
@@ -25,6 +26,10 @@ public class PowerUpController : MonoBehaviour
             {
                 playerTransform = pm.transform;
             }
+        }
+        if (playerTransform != null)
+        {
+            armMovement = playerTransform.GetComponentInParent<AutomaticMovement>();
         }
     }
 
@@ -62,6 +67,10 @@ public class PowerUpController : MonoBehaviour
     private void FixedUpdate()
     {
         if (!IsMagnetActive || !GameManager.IsRoundActive || playerTransform == null)
+        {
+            return;
+        }
+        if (armMovement != null && armMovement.IsReturning)
         {
             return;
         }

@@ -15,8 +15,8 @@ public class TimerController : MonoBehaviour
 
     [Header("Round Settings & Gradual Arm Ramp")]
     [SerializeField] private float roundDuration = 60f;
-    [SerializeField] private float armStartSpeedMultiplier = 0.85f;
-    [SerializeField] private float armEndSpeedMultiplier = 1.38f;
+    [SerializeField] private float armStartSpeedMultiplier = 1.06f;
+    [SerializeField] private float armEndSpeedMultiplier = 1.48f;
     [SerializeField] private AnimationCurve armSpeedRampCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     private bool timerGoing;

@@ -12,9 +12,11 @@ public class SnackSpawner : MonoBehaviour
     [SerializeField] private Transform poolContainer;
     [SerializeField] private SnackShelfVisuals shelfVisuals;
 
-    [Header("Music-Balanced Spawning")]
-    [Range(0f, 1f)] [SerializeField] private float musicInfluence = 0.42f;
-    [Min(0f)] [SerializeField] private float beatNudgeWindow = 0.24f;
+    [Header("Music-Driven Spawning (Controlled Variance)")]
+    [Range(0f, 1f)] [SerializeField] private float musicInfluence = 0.62f;
+    [Min(0f)] [SerializeField] private float beatNudgeWindow = 0.34f;
+    [Range(0f, 1f)] [SerializeField] private float beatSpawnBoostChance = 0.28f;
+    [Min(0.1f)] [SerializeField] private float minGlobalSpawnGap = 0.32f;
 
     [Header("Bonus / Special Item Rates (Inspector)")]
     [Min(1f)] [SerializeField] private float normalBonusIntervalMultiplier = 2.6f;
@@ -28,6 +30,7 @@ public class SnackSpawner : MonoBehaviour
     private readonly List<SnackConfig> bonusConfigs = new List<SnackConfig>();
     private readonly List<Coroutine> activeRoutines = new List<Coroutine>();
     private bool spawningEnabled = true;
+    private float lastGlobalSpawnTime = -10f;
 
     public List<SnackConfig> SnackConfigs => snackConfigs;
 
@@ -61,7 +64,6 @@ public class SnackSpawner : MonoBehaviour
         {
             shelfVisuals = FindAnyObjectByType<SnackShelfVisuals>();
         }
-        shelfVisuals?.InitializeShelves(snackConfigs);
 
         bool tutorialMode = BonusTutorialManager.IsTutorialEnabled;
 
@@ -124,20 +126,22 @@ public class SnackSpawner : MonoBehaviour
         {
             float remaining = Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
 
-            // Blend independent random interval with gentle music energy & beat nudge
+            // Blend controlled randomness with live music energy, estimated BPM tempo & beat peaks!
             while (remaining > 0f && spawningEnabled)
             {
                 float paceMultiplier = 1f;
                 bool beatPeak = false;
 
-                if (MusicReactiveVendingLEDs.Instance != null && musicInfluence > 0.001f)
+                MusicReactiveVendingLEDs leds = MusicReactiveVendingLEDs.Instance;
+                if (leds != null && musicInfluence > 0.001f)
                 {
-                    float energy = MusicReactiveVendingLEDs.Instance.NormalizedEnergy;
-                    paceMultiplier = Mathf.Clamp(1f + musicInfluence * (energy - 0.30f), 0.78f, 1.38f);
-                    beatPeak = MusicReactiveVendingLEDs.Instance.IsBeatPeak;
+                    float energyFactor = 1f + musicInfluence * (leds.NormalizedEnergy - 0.25f) * 1.1f;
+                    float tempoFactor = Mathf.Lerp(1f, leds.RhythmTempoFactor, musicInfluence);
+                    paceMultiplier = Mathf.Clamp(energyFactor * tempoFactor, 0.78f, 1.65f);
+                    beatPeak = leds.IsBeatPeak;
                 }
 
-                if (beatPeak && remaining <= beatNudgeWindow)
+                if (beatPeak && (remaining <= beatNudgeWindow || Random.value < beatSpawnBoostChance * musicInfluence))
                 {
                     break;
                 }
@@ -150,6 +154,11 @@ public class SnackSpawner : MonoBehaviour
             {
                 yield return null;
                 continue;
+            }
+
+            if (Time.time - lastGlobalSpawnTime < minGlobalSpawnGap)
+            {
+                yield return new WaitForSeconds(minGlobalSpawnGap * 0.5f);
             }
 
             SpawnFromConfig(config);
@@ -247,12 +256,47 @@ public class SnackSpawner : MonoBehaviour
 
     public void SpawnFromConfig(SnackConfig config)
     {
-        if (config == null || !pools.TryGetValue(config, out List<GameObject> list))
+        if (config == null || !pools.ContainsKey(config))
         {
             return;
         }
 
         if (arm != null && arm.position.y >= config.spawnY)
+        {
+            return;
+        }
+
+        lastGlobalSpawnTime = Time.time;
+
+        // Animate snack advancing small->large in the exact column before dropping!
+        if (config.itemType == SnackItemType.Regular && !config.isHazard && shelfVisuals != null)
+        {
+            bool started = shelfVisuals.TryStartAdvance(config, (dropX, dropY) => ReleasePooledSnackAt(config, dropX, dropY));
+            if (started)
+            {
+                return;
+            }
+        }
+
+        ReleasePooledSnackAt(config, Random.Range(config.minX, config.maxX), config.spawnY);
+    }
+
+    public void SpawnImmediateForTest(SnackConfig config, float x, float y)
+    {
+        ReleasePooledSnackAt(config, x, y);
+    }
+
+    private void ReleasePooledSnackAt(SnackConfig config, float x, float y)
+    {
+        if (!spawningEnabled || !GameManager.IsRoundActive)
+        {
+            return;
+        }
+        if (config == null || !pools.TryGetValue(config, out List<GameObject> list))
+        {
+            return;
+        }
+        if (arm != null && arm.position.y >= y)
         {
             return;
         }
@@ -263,13 +307,7 @@ public class SnackSpawner : MonoBehaviour
             return;
         }
 
-        float x = Random.Range(config.minX, config.maxX);
-        if (config.itemType == SnackItemType.Regular && !config.isHazard && shelfVisuals != null)
-        {
-            shelfVisuals.TryPickColumnAndAdvance(config, out x);
-        }
-
-        obj.transform.position = new Vector3(x, config.spawnY, 0f);
+        obj.transform.position = new Vector3(x, y, 0f);
         obj.transform.rotation = Quaternion.identity;
 
         if (obj.TryGetComponent(out Snack snack))
@@ -283,6 +321,8 @@ public class SnackSpawner : MonoBehaviour
     public void ResetAndStopAll()
     {
         spawningEnabled = false;
+        shelfVisuals?.CancelAll();
+
         foreach (Coroutine routine in activeRoutines)
         {
             if (routine != null)
