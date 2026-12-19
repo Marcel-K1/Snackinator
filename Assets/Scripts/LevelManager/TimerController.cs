@@ -13,11 +13,11 @@ public class TimerController : MonoBehaviour
     [SerializeField] public AutomaticMovement speedControlArm;
     [SerializeField] public PlayerMovement speedControlPlayer;
 
-    [Header("Round Settings")]
+    [Header("Round Settings & Gradual Arm Ramp")]
     [SerializeField] private float roundDuration = 60f;
-    [SerializeField] private float armMultiplierPhase1 = 1.0f;
-    [SerializeField] private float armMultiplierPhase2 = 1.22f;
-    [SerializeField] private float armMultiplierPhase3 = 1.45f;
+    [SerializeField] private float armStartSpeedMultiplier = 0.85f;
+    [SerializeField] private float armEndSpeedMultiplier = 1.38f;
+    [SerializeField] private AnimationCurve armSpeedRampCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     private bool timerGoing;
     private float roundTime;
@@ -44,7 +44,7 @@ public class TimerController : MonoBehaviour
 
         if (speedControlArm != null)
         {
-            speedControlArm.SpeedMultiplier = armMultiplierPhase1;
+            speedControlArm.SpeedMultiplier = armStartSpeedMultiplier;
         }
 
         timerRoutine = StartCoroutine(UpdateTimer());
@@ -98,21 +98,11 @@ public class TimerController : MonoBehaviour
                 yield break;
             }
 
-            float ratio = roundTime / Mathf.Max(1f, roundDuration);
             if (speedControlArm != null)
             {
-                if (ratio < 0.35f)
-                {
-                    speedControlArm.SpeedMultiplier = armMultiplierPhase3;
-                }
-                else if (ratio < 0.65f)
-                {
-                    speedControlArm.SpeedMultiplier = armMultiplierPhase2;
-                }
-                else
-                {
-                    speedControlArm.SpeedMultiplier = armMultiplierPhase1;
-                }
+                float progress = Mathf.Clamp01(1f - (roundTime / Mathf.Max(1f, roundDuration)));
+                float eased = armSpeedRampCurve != null ? armSpeedRampCurve.Evaluate(progress) : progress;
+                speedControlArm.SpeedMultiplier = Mathf.Lerp(armStartSpeedMultiplier, armEndSpeedMultiplier, eased);
             }
 
             int sec = Mathf.CeilToInt(roundTime);

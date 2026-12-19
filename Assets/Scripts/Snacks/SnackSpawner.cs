@@ -10,10 +10,15 @@ public class SnackSpawner : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform arm;
     [SerializeField] private Transform poolContainer;
+    [SerializeField] private SnackShelfVisuals shelfVisuals;
+
+    [Header("Music-Balanced Spawning")]
+    [Range(0f, 1f)] [SerializeField] private float musicInfluence = 0.42f;
+    [Min(0f)] [SerializeField] private float beatNudgeWindow = 0.24f;
 
     [Header("Bonus / Special Item Rates (Inspector)")]
-    [Min(1f)] [SerializeField] private float normalBonusIntervalMultiplier = 2.2f;
-    [Range(0.05f, 1f)] [SerializeField] private float normalBonusSpawnChance = 0.45f;
+    [Min(1f)] [SerializeField] private float normalBonusIntervalMultiplier = 2.6f;
+    [Range(0.05f, 1f)] [SerializeField] private float normalBonusSpawnChance = 0.36f;
     [Min(1)] [SerializeField] private int normalMaxSimultaneousBonus = 1;
     [Min(1f)] [SerializeField] private float tutorialBonusMinInterval = 4.0f;
     [Min(1.5f)] [SerializeField] private float tutorialBonusMaxInterval = 7.2f;
@@ -51,6 +56,12 @@ public class SnackSpawner : MonoBehaviour
         {
             return;
         }
+
+        if (shelfVisuals == null)
+        {
+            shelfVisuals = FindAnyObjectByType<SnackShelfVisuals>();
+        }
+        shelfVisuals?.InitializeShelves(snackConfigs);
 
         bool tutorialMode = BonusTutorialManager.IsTutorialEnabled;
 
@@ -111,11 +122,33 @@ public class SnackSpawner : MonoBehaviour
 
         while (spawningEnabled)
         {
-            float wait = Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
-            yield return new WaitForSeconds(wait);
+            float remaining = Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
+
+            // Blend independent random interval with gentle music energy & beat nudge
+            while (remaining > 0f && spawningEnabled)
+            {
+                float paceMultiplier = 1f;
+                bool beatPeak = false;
+
+                if (MusicReactiveVendingLEDs.Instance != null && musicInfluence > 0.001f)
+                {
+                    float energy = MusicReactiveVendingLEDs.Instance.NormalizedEnergy;
+                    paceMultiplier = Mathf.Clamp(1f + musicInfluence * (energy - 0.30f), 0.78f, 1.38f);
+                    beatPeak = MusicReactiveVendingLEDs.Instance.IsBeatPeak;
+                }
+
+                if (beatPeak && remaining <= beatNudgeWindow)
+                {
+                    break;
+                }
+
+                remaining -= Time.deltaTime * paceMultiplier;
+                yield return null;
+            }
 
             if (!spawningEnabled || !GameManager.IsRoundActive)
             {
+                yield return null;
                 continue;
             }
 
@@ -181,7 +214,6 @@ public class SnackSpawner : MonoBehaviour
             return null;
         }
 
-        // Prioritize bonus item types the player hasn't had explained yet!
         var unexplained = new List<SnackConfig>();
         for (int i = 0; i < bonusConfigs.Count; i++)
         {
@@ -232,6 +264,11 @@ public class SnackSpawner : MonoBehaviour
         }
 
         float x = Random.Range(config.minX, config.maxX);
+        if (config.itemType == SnackItemType.Regular && !config.isHazard && shelfVisuals != null)
+        {
+            shelfVisuals.TryPickColumnAndAdvance(config, out x);
+        }
+
         obj.transform.position = new Vector3(x, config.spawnY, 0f);
         obj.transform.rotation = Quaternion.identity;
 
