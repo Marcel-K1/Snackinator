@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -7,23 +8,25 @@ public class ShopAndMetaUI : MonoBehaviour
 {
     [Header("MainMenu Compact Header")]
     [SerializeField] private TextMeshProUGUI coinsText;
-    [SerializeField] private TextMeshProUGUI missionText;
     [SerializeField] private TextMeshProUGUI highscoreBadgeText;
-    [SerializeField] private TextMeshProUGUI highscoreExplainerText;
-    [SerializeField] private Toggle tutorialToggle;
 
-    [Header("Shop Panel")]
+    [Header("Shop Panel (Only Working Content!)")]
     [SerializeField] private GameObject shopPanel;
     [SerializeField] private TextMeshProUGUI shopCoinsText;
+    [SerializeField] private TextMeshProUGUI shopMissionText;
     [SerializeField] private TextMeshProUGUI plateUpgradeText;
     [SerializeField] private Button plateUpgradeButton;
     [SerializeField] private TextMeshProUGUI magnetUpgradeText;
     [SerializeField] private Button magnetUpgradeButton;
-    [SerializeField] private TextMeshProUGUI topScoresText;
 
     [Header("Skins (4 Buttons)")]
     [SerializeField] private Button[] skinButtons;
     [SerializeField] private TextMeshProUGUI[] skinButtonLabels;
+
+    [Header("Leaderboard Panel (Local Named Top 5)")]
+    [SerializeField] private GameObject leaderboardPanel;
+    [SerializeField] private TextMeshProUGUI leaderboardText;
+    [SerializeField] private TextMeshProUGUI leaderboardStatsText;
 
     private void Start()
     {
@@ -31,20 +34,19 @@ public class ShopAndMetaUI : MonoBehaviour
         {
             shopPanel.SetActive(false);
         }
-        if (tutorialToggle != null)
+        if (leaderboardPanel != null)
         {
-            tutorialToggle.SetIsOnWithoutNotify(BonusTutorialManager.IsTutorialEnabled);
+            leaderboardPanel.SetActive(false);
         }
         RefreshAll();
     }
 
-    public void SetTutorialEnabled(bool enabled)
-    {
-        BonusTutorialManager.IsTutorialEnabled = enabled;
-    }
-
     public void OpenShop()
     {
+        if (leaderboardPanel != null)
+        {
+            leaderboardPanel.SetActive(false);
+        }
         if (shopPanel != null)
         {
             shopPanel.SetActive(true);
@@ -57,6 +59,28 @@ public class ShopAndMetaUI : MonoBehaviour
         if (shopPanel != null)
         {
             shopPanel.SetActive(false);
+        }
+        RefreshAll();
+    }
+
+    public void OpenLeaderboard()
+    {
+        if (shopPanel != null)
+        {
+            shopPanel.SetActive(false);
+        }
+        if (leaderboardPanel != null)
+        {
+            leaderboardPanel.SetActive(true);
+        }
+        RefreshAll();
+    }
+
+    public void CloseLeaderboard()
+    {
+        if (leaderboardPanel != null)
+        {
+            leaderboardPanel.SetActive(false);
         }
         RefreshAll();
     }
@@ -97,13 +121,9 @@ public class ShopAndMetaUI : MonoBehaviour
         {
             highscoreBadgeText.text = $"REKORD: {highScore}";
         }
-        if (highscoreExplainerText != null)
+        if (shopMissionText != null)
         {
-            highscoreExplainerText.text = string.Empty;
-        }
-        if (missionText != null)
-        {
-            missionText.text = $"ZIEL: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
+            shopMissionText.text = $"AKTIVE MISSION: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
         }
 
         int plateCost = ProgressionManager.GetNextPlateUpgradeCost();
@@ -148,7 +168,7 @@ public class ShopAndMetaUI : MonoBehaviour
                 }
                 else
                 {
-                    skinButtonLabels[i].text = $"{skin.displayName}\n{skin.cost} COINS";
+                    skinButtonLabels[i].text = $"{skin.displayName}\n{skin.cost} C";
                 }
             }
 
@@ -158,21 +178,29 @@ public class ShopAndMetaUI : MonoBehaviour
             }
         }
 
-        if (topScoresText != null)
+        if (leaderboardText != null)
         {
+            List<LeaderboardEntry> entries = ProgressionManager.GetLeaderboard();
             var sb = new StringBuilder();
-            if (d.topScores == null || d.topScores.Count == 0)
+            if (entries.Count == 0)
             {
-                sb.Append("Noch keine Runs gespeichert.");
+                sb.Append("Noch keine Einträge gespeichert.\nSpiele eine Runde und trage deinen Namen ein!");
             }
             else
             {
-                for (int i = 0; i < d.topScores.Count; i++)
+                for (int i = 0; i < entries.Count; i++)
                 {
-                    sb.AppendLine($"#{i + 1}   {d.topScores[i]} Pkt");
+                    LeaderboardEntry e = entries[i];
+                    string colorHex = i == 0 ? "#FFD23F" : (i == 1 ? "#7DF2FF" : "#E8F0FF");
+                    sb.AppendLine($"<color={colorHex}>#{i + 1}   {e.playerName.ToUpperInvariant()}</color>   —   <b>{e.score} PKT</b>");
                 }
             }
-            topScoresText.text = sb.ToString().TrimEnd();
+            leaderboardText.text = sb.ToString().TrimEnd();
+        }
+
+        if (leaderboardStatsText != null)
+        {
+            leaderboardStatsText.text = $"RUNS: {d.totalRuns}   |   SNACKS GEFANGEN: {d.totalSnacksCaught}";
         }
     }
 }

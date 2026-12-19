@@ -1,40 +1,104 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class MenuRobotCatcher : MonoBehaviour
 {
+    [Header("Robot States & Sprites")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite idleSprite;
+    [SerializeField] private Sprite happySprite;
+    [SerializeField] private Sprite missSprite;
+    [SerializeField] private Sprite sleepSprite;
+
     [Header("Movement & Idle")]
     [SerializeField] private float baseY = -1.6f;
     [SerializeField] private float minX = -3.4f;
     [SerializeField] private float maxX = 3.4f;
-    [SerializeField] private float moveSpeed = 3.8f;
-    [SerializeField] private float smoothTime = 0.22f;
+    [SerializeField] private float moveSpeed = 3.6f;
+    [SerializeField] private float smoothTime = 0.25f;
     [SerializeField] private float walkBobAmplitude = 0.08f;
     [SerializeField] private float walkBobFreq = 7.5f;
-    [SerializeField] private float maxTiltDeg = 6.5f;
+    [SerializeField] private float maxTiltDeg = 7.0f;
 
-    [Header("Airborne-Only Catch Detection")]
-    [SerializeField] private float trayOffsetY = -0.35f;
+    [Header("Mouth Catch & Chubbiness Cycle")]
+    [SerializeField] private float mouthOffsetY = 0.48f;
     [SerializeField] private float minAirborneCatchY = -3.4f;
-    [SerializeField] private float maxTargetLookaheadY = 9.0f;
-    [SerializeField] private float catchRadiusX = 1.25f;
-    [SerializeField] private float catchRadiusY = 0.90f;
+    [SerializeField] private float maxTargetLookaheadY = 9.5f;
+    [SerializeField] private float catchRadiusX = 1.05f;
+    [SerializeField] private float catchRadiusY = 0.85f;
+    [Min(1)] [SerializeField] private int catchesToSleep = 6;
+    [SerializeField] private float chubbyScaleXPerCatch = 0.095f;
+    [SerializeField] private float chubbyScaleYPerCatch = 0.020f;
+    [SerializeField] private float sittingOffsetY = -0.85f;
+
+    [Header("Facial Reactions")]
+    [SerializeField] private float catchReactionDuration = 0.50f;
+    [SerializeField] private float missReactionDuration = 0.65f;
+    [SerializeField] private float catchPopDuration = 0.22f;
+
+    [Header("Click / Tap Reset")]
+    [SerializeField] private float resetClickMaxDragPx = 18f;
+    [SerializeField] private float clickHitPadding = 0.45f;
+    [SerializeField] private GameObject[] blockingPanels;
 
     [Header("Visual Juice (No Highscore Change!)")]
-    [SerializeField] private float catchPopDuration = 0.20f;
     [SerializeField] private Color popupColor = new Color(1f, 0.88f, 0.24f, 1f);
+    [SerializeField] private Color resetPopupColor = new Color(0.32f, 0.96f, 1f, 1f);
 
     private Vector3 baseScale = Vector3.one;
     private float velX;
     private float popTimer;
+    private float happyTimer;
+    private float missTimer;
     private float idlePhase;
+    private float currentChubbyFactor;
+    private float currentSitBlend;
 
+    private Camera mainCam;
+    private Collider2D hitCollider;
+    private bool pointerDownOnScreen;
+    private int activeFingerId = -1;
+    private Vector2 pointerDownScreenPos;
+
+    public int CurrentCatches { get; private set; }
+    public int CatchesToSleep => catchesToSleep;
+    public bool IsSleeping { get; private set; }
     public int VisualCatchCount { get; private set; }
+    public string CurrentExpression { get; private set; } = "Idle";
 
     private void Awake()
     {
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+        hitCollider = GetComponent<Collider2D>();
+        mainCam = Camera.main;
+
         baseScale = transform.localScale;
         Vector3 p = transform.position;
         transform.position = new Vector3(p.x, baseY, p.z);
+
+        ApplySpriteState("Idle", idleSprite);
+    }
+
+    private void OnEnable()
+    {
+        MenuFallingSnack.OnSnackMissedGround += HandleSnackMissedGround;
+    }
+
+    private void OnDisable()
+    {
+        MenuFallingSnack.OnSnackMissedGround -= HandleSnackMissedGround;
+    }
+
+    private void HandleSnackMissedGround(MenuFallingSnack snack)
+    {
+        if (IsSleeping || happyTimer > 0.05f)
+        {
+            return;
+        }
+        missTimer = missReactionDuration;
     }
 
     private void Update()
@@ -42,34 +106,106 @@ public class MenuRobotCatcher : MonoBehaviour
         float dt = Time.deltaTime;
         idlePhase += dt;
 
-        MenuFallingSnack target = FindBestAirborneSnack();
-        float desiredX = target != null
-            ? Mathf.Clamp(target.transform.position.x, minX, maxX)
-            : Mathf.Sin(idlePhase * 0.7f) * 0.9f;
+        HandleResetClickInput();
 
-        float newX = Mathf.SmoothDamp(transform.position.x, desiredX, ref velX, smoothTime, moveSpeed, dt);
-        float moveFactor = Mathf.Clamp01(Mathf.Abs(velX) / Mathf.Max(0.1f, moveSpeed));
-        float bobY = Mathf.Sin(idlePhase * walkBobFreq) * walkBobAmplitude * moveFactor + Mathf.Sin(idlePhase * 1.8f) * 0.03f;
-
-        transform.position = new Vector3(newX, baseY + bobY, transform.position.z);
-
-        float tilt = Mathf.Clamp(-velX * 1.6f, -maxTiltDeg, maxTiltDeg);
-        transform.rotation = Quaternion.Euler(0f, 0f, tilt);
-
+        if (happyTimer > 0f)
+        {
+            happyTimer = Mathf.Max(0f, happyTimer - dt);
+        }
+        if (missTimer > 0f)
+        {
+            missTimer = Mathf.Max(0f, missTimer - dt);
+        }
         if (popTimer > 0f)
         {
             popTimer = Mathf.Max(0f, popTimer - dt);
+        }
+
+        // Smoothly grow chubby with each catch and smoothly sit down when asleep
+        float targetChubby = IsSleeping ? catchesToSleep : CurrentCatches;
+        currentChubbyFactor = Mathf.Lerp(currentChubbyFactor, targetChubby, Mathf.Clamp01(dt * 8f));
+        float targetSit = IsSleeping ? 1f : 0f;
+        currentSitBlend = Mathf.Lerp(currentSitBlend, targetSit, Mathf.Clamp01(dt * 5.5f));
+
+        float chubbyX = 1f + currentChubbyFactor * chubbyScaleXPerCatch;
+        float chubbyY = 1f + currentChubbyFactor * chubbyScaleYPerCatch;
+
+        if (IsSleeping)
+        {
+            // Sit tiredly & breathe slowly
+            velX = 0f;
+            float sleepBreathX = 1f + Mathf.Sin(idlePhase * 1.9f) * 0.032f;
+            float sleepBreathY = 1f - Mathf.Sin(idlePhase * 1.9f) * 0.028f;
+            float sitY = baseY + sittingOffsetY * currentSitBlend + Mathf.Sin(idlePhase * 1.9f) * 0.03f;
+
+            transform.position = new Vector3(transform.position.x, sitY, transform.position.z);
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Sin(idlePhase * 0.9f) * 2.2f);
+            transform.localScale = new Vector3(
+                baseScale.x * chubbyX * sleepBreathX,
+                baseScale.y * chubbyY * sleepBreathY,
+                baseScale.z);
+
+            ApplySpriteState("Sleep", sleepSprite != null ? sleepSprite : idleSprite);
+            return;
+        }
+
+        // Active mouth-catching chase
+        MenuFallingSnack target = FindBestAirborneSnack();
+        float desiredX = target != null
+            ? Mathf.Clamp(target.transform.position.x, minX, maxX)
+            : Mathf.Sin(idlePhase * 0.8f) * 1.0f;
+
+        float newX = Mathf.SmoothDamp(transform.position.x, desiredX, ref velX, smoothTime, moveSpeed, dt);
+        float moveFactor = Mathf.Clamp01(Mathf.Abs(velX) / Mathf.Max(0.1f, moveSpeed));
+        float bobY = Mathf.Sin(idlePhase * walkBobFreq) * walkBobAmplitude * moveFactor + Mathf.Sin(idlePhase * 2.0f) * 0.035f;
+        float posY = baseY + sittingOffsetY * currentSitBlend + bobY;
+
+        transform.position = new Vector3(newX, posY, transform.position.z);
+
+        float tilt = Mathf.Clamp(-velX * 1.85f, -maxTiltDeg, maxTiltDeg);
+        if (missTimer > 0f)
+        {
+            tilt += Mathf.Sin(idlePhase * 28f) * 4.2f * (missTimer / Mathf.Max(0.05f, missReactionDuration));
+        }
+        transform.rotation = Quaternion.Euler(0f, 0f, tilt);
+
+        float popSx = 1f;
+        float popSy = 1f;
+        if (popTimer > 0f)
+        {
             float t = popTimer / Mathf.Max(0.01f, catchPopDuration);
-            float sx = Mathf.Lerp(1f, 1.14f, t);
-            float sy = Mathf.Lerp(1f, 0.90f, t);
-            transform.localScale = new Vector3(baseScale.x * sx, baseScale.y * sy, baseScale.z);
+            popSx = Mathf.Lerp(1f, 1.15f, t);
+            popSy = Mathf.Lerp(1f, 0.88f, t);
+        }
+
+        transform.localScale = new Vector3(
+            baseScale.x * chubbyX * popSx,
+            baseScale.y * chubbyY * popSy,
+            baseScale.z);
+
+        if (happyTimer > 0f)
+        {
+            ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
+        }
+        else if (missTimer > 0f)
+        {
+            ApplySpriteState("Miss", missSprite != null ? missSprite : idleSprite);
         }
         else
         {
-            transform.localScale = baseScale;
+            ApplySpriteState("Idle", idleSprite);
         }
 
-        CheckAirborneCatches();
+        CheckMouthCatches();
+    }
+
+    private void ApplySpriteState(string stateName, Sprite spr)
+    {
+        CurrentExpression = stateName;
+        if (spriteRenderer != null && spr != null && spriteRenderer.sprite != spr)
+        {
+            spriteRenderer.sprite = spr;
+        }
     }
 
     private MenuFallingSnack FindBestAirborneSnack()
@@ -102,9 +238,10 @@ public class MenuRobotCatcher : MonoBehaviour
         return best;
     }
 
-    private void CheckAirborneCatches()
+    private void CheckMouthCatches()
     {
-        Vector2 trayCenter = new Vector2(transform.position.x, transform.position.y + trayOffsetY);
+        float scaledMouthY = mouthOffsetY * (1f + currentChubbyFactor * chubbyScaleYPerCatch);
+        Vector2 mouthCenter = new Vector2(transform.position.x, transform.position.y + scaledMouthY);
         var snacks = MenuRainSpawner.ActiveSnacks;
 
         for (int i = snacks.Count - 1; i >= 0; i--)
@@ -121,17 +258,21 @@ public class MenuRobotCatcher : MonoBehaviour
                 continue;
             }
 
-            if (Mathf.Abs(pos.x - trayCenter.x) <= catchRadiusX &&
-                Mathf.Abs(pos.y - trayCenter.y) <= catchRadiusY)
+            if (Mathf.Abs(pos.x - mouthCenter.x) <= catchRadiusX &&
+                Mathf.Abs(pos.y - mouthCenter.y) <= catchRadiusY)
             {
                 PerformVisualCatch(s);
+                if (IsSleeping)
+                {
+                    break;
+                }
             }
         }
     }
 
     public void PerformVisualCatch(MenuFallingSnack snack)
     {
-        if (snack == null || snack.HasTouchedGround)
+        if (snack == null || snack.HasTouchedGround || IsSleeping)
         {
             return;
         }
@@ -140,14 +281,182 @@ public class MenuRobotCatcher : MonoBehaviour
         int pts = snack.VisualPoints;
         snack.MarkCaughtAndRecycle();
 
+        RegisterVisualCatch(fxPos, pts);
+    }
+
+    public void RegisterVisualCatch(Vector3 fxPos, int pts)
+    {
+        if (IsSleeping)
+        {
+            return;
+        }
+
         VisualCatchCount++;
+        CurrentCatches++;
+        missTimer = 0f;
+        happyTimer = catchReactionDuration;
         popTimer = catchPopDuration;
 
         // Purely visual feedback — NEVER touches HighScore, ScoreData, or PlayerPrefs!
-        FloatingTextPool.Instance?.SpawnAtWorld(fxPos, $"+{pts}", popupColor, 1.05f);
+        FloatingTextPool.Instance?.SpawnAtWorld(fxPos, $"+{pts}", popupColor, 1.08f);
         if (CatchSunburstPool.Instance != null)
         {
-            CatchSunburstPool.Instance.SpawnAt(fxPos, CatchSunburstPool.Instance.RegularColor, 0.9f);
+            CatchSunburstPool.Instance.SpawnAt(fxPos, CatchSunburstPool.Instance.RegularColor, 0.92f);
         }
+
+        if (CurrentCatches >= catchesToSleep)
+        {
+            IsSleeping = true;
+            happyTimer = 0f;
+            missTimer = 0f;
+            ApplySpriteState("Sleep", sleepSprite != null ? sleepSprite : idleSprite);
+        }
+        else
+        {
+            ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
+        }
+    }
+
+    public void ResetRobotCycle()
+    {
+        CurrentCatches = 0;
+        IsSleeping = false;
+        missTimer = 0f;
+        happyTimer = 0.42f;
+        popTimer = catchPopDuration;
+        ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
+
+        Vector3 fxPos = transform.position + Vector3.up * (mouthOffsetY + 0.6f);
+        FloatingTextPool.Instance?.SpawnAtWorld(fxPos, "FIT!", resetPopupColor, 1.15f);
+        if (CatchSunburstPool.Instance != null)
+        {
+            CatchSunburstPool.Instance.SpawnAt(fxPos, resetPopupColor, 1.05f);
+        }
+    }
+
+    private void HandleResetClickInput()
+    {
+        if (IsBlockedByPanel())
+        {
+            pointerDownOnScreen = false;
+            activeFingerId = -1;
+            return;
+        }
+
+        if (mainCam == null)
+        {
+            mainCam = Camera.main;
+            if (mainCam == null)
+            {
+                return;
+            }
+        }
+
+        if (Input.touchCount > 0)
+        {
+            Touch t = Input.GetTouch(0);
+            if (t.phase == TouchPhase.Began)
+            {
+                if (!IsOverUI(t.fingerId))
+                {
+                    pointerDownOnScreen = true;
+                    activeFingerId = t.fingerId;
+                    pointerDownScreenPos = t.position;
+                }
+            }
+            else if (pointerDownOnScreen && t.fingerId == activeFingerId && t.phase == TouchPhase.Ended)
+            {
+                if ((t.position - pointerDownScreenPos).sqrMagnitude <= resetClickMaxDragPx * resetClickMaxDragPx)
+                {
+                    TryResetAtScreenPoint(t.position);
+                }
+                pointerDownOnScreen = false;
+                activeFingerId = -1;
+            }
+            else if (t.phase == TouchPhase.Canceled)
+            {
+                pointerDownOnScreen = false;
+                activeFingerId = -1;
+            }
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (!IsOverUI(-1))
+            {
+                pointerDownOnScreen = true;
+                pointerDownScreenPos = Input.mousePosition;
+            }
+            else
+            {
+                pointerDownOnScreen = false;
+            }
+        }
+        else if (pointerDownOnScreen && Input.GetMouseButtonUp(0))
+        {
+            Vector2 upPos = Input.mousePosition;
+            if ((upPos - pointerDownScreenPos).sqrMagnitude <= resetClickMaxDragPx * resetClickMaxDragPx)
+            {
+                TryResetAtScreenPoint(upPos);
+            }
+            pointerDownOnScreen = false;
+        }
+    }
+
+    private bool TryResetAtScreenPoint(Vector2 screenPos)
+    {
+        float zDist = Mathf.Abs(mainCam.transform.position.z);
+        Vector2 worldPt = mainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, zDist));
+
+        if (hitCollider != null)
+        {
+            Bounds b = hitCollider.bounds;
+            b.Expand(clickHitPadding);
+            if (b.Contains(new Vector3(worldPt.x, worldPt.y, b.center.z)))
+            {
+                ResetRobotCycle();
+                return true;
+            }
+        }
+        else if (spriteRenderer != null)
+        {
+            Bounds b = spriteRenderer.bounds;
+            b.Expand(clickHitPadding);
+            if (b.Contains(new Vector3(worldPt.x, worldPt.y, b.center.z)))
+            {
+                ResetRobotCycle();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsBlockedByPanel()
+    {
+        if (blockingPanels == null)
+        {
+            return false;
+        }
+        for (int i = 0; i < blockingPanels.Length; i++)
+        {
+            if (blockingPanels[i] != null && blockingPanels[i].activeInHierarchy)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static bool IsOverUI(int fingerId)
+    {
+        if (EventSystem.current == null)
+        {
+            return false;
+        }
+        return fingerId >= 0
+            ? EventSystem.current.IsPointerOverGameObject(fingerId)
+            : EventSystem.current.IsPointerOverGameObject();
     }
 }

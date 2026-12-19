@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class MenuFallingSnack : MonoBehaviour
 {
+    public static event Action<MenuFallingSnack> OnSnackMissedGround;
+
     [SerializeField] private int visualPoints = 10;
+    [SerializeField] private float groundThresholdY = -4.0f;
 
     private Rigidbody2D rb;
     private MenuRainSpawner owner;
@@ -31,6 +35,15 @@ public class MenuFallingSnack : MonoBehaviour
         spawnTimestamp = Time.unscaledTime;
     }
 
+    public void ConfigureDropPhysics(float customGravityScale)
+    {
+        Rigidbody2D body = Body;
+        if (body != null)
+        {
+            body.gravityScale = Mathf.Max(0.1f, customGravityScale);
+        }
+    }
+
     public void MarkCaughtAndRecycle()
     {
         HasTouchedGround = true;
@@ -56,15 +69,15 @@ public class MenuFallingSnack : MonoBehaviour
             return;
         }
 
-        if (collision.gameObject.name.Contains("Bounds") && transform.position.y < -4.0f)
+        if (collision.gameObject.name.Contains("Bounds") && transform.position.y < groundThresholdY)
         {
-            HasTouchedGround = true;
+            MarkMissedGround();
             return;
         }
 
         if (collision.gameObject.TryGetComponent(out MenuFallingSnack other) && other.HasTouchedGround)
         {
-            HasTouchedGround = true;
+            MarkMissedGround();
         }
     }
 
@@ -75,9 +88,19 @@ public class MenuFallingSnack : MonoBehaviour
             return;
         }
 
-        if (collision.gameObject.name.Contains("Bounds") && transform.position.y < -4.0f)
+        if (collision.gameObject.name.Contains("Bounds") && transform.position.y < groundThresholdY)
         {
-            HasTouchedGround = true;
+            MarkMissedGround();
         }
+    }
+
+    private void MarkMissedGround()
+    {
+        if (HasTouchedGround)
+        {
+            return;
+        }
+        HasTouchedGround = true;
+        OnSnackMissedGround?.Invoke(this);
     }
 }

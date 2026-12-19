@@ -91,4 +91,45 @@ public class ProgressionManagerTests
         ProgressionManager.Load();
         Assert.IsTrue(ProgressionManager.Data.tutorialSeen);
     }
+
+    [Test]
+    public void SaveNamedScore_SortsDescendingTrimsTop5AndNormalizesNames()
+    {
+        ProgressionManager.SaveNamedScore("  Alice  ", 320);
+        ProgressionManager.SaveNamedScore("", 540); // -> "Gast"
+        ProgressionManager.SaveNamedScore("VeryLongPlayerNameBeyond14", 410);
+        ProgressionManager.SaveNamedScore("Ben", 150);
+        ProgressionManager.SaveNamedScore("Clara", 280);
+        ProgressionManager.SaveNamedScore("Max", 100); // dropped
+
+        var lb = ProgressionManager.GetLeaderboard();
+        Assert.AreEqual(5, lb.Count);
+        Assert.AreEqual("Gast", lb[0].playerName);
+        Assert.AreEqual(540, lb[0].score);
+        Assert.AreEqual(14, lb[1].playerName.Length);
+        Assert.AreEqual(410, lb[1].score);
+        Assert.AreEqual("Alice", lb[2].playerName);
+        Assert.AreEqual(320, lb[2].score);
+        Assert.AreEqual("Clara", lb[3].playerName);
+        Assert.AreEqual(280, lb[3].score);
+        Assert.AreEqual("Ben", lb[4].playerName);
+        Assert.AreEqual(150, lb[4].score);
+        Assert.AreEqual(new[] { 540, 410, 320, 280, 150 }, ProgressionManager.Data.topScores.ToArray());
+    }
+
+    [Test]
+    public void QualifiesForLeaderboard_ChecksEmptyAndFullStates()
+    {
+        Assert.IsFalse(ProgressionManager.QualifiesForLeaderboard(0));
+        Assert.IsTrue(ProgressionManager.QualifiesForLeaderboard(50));
+
+        for (int i = 1; i <= 5; i++)
+        {
+            ProgressionManager.SaveNamedScore($"P{i}", i * 100);
+        }
+
+        Assert.IsFalse(ProgressionManager.QualifiesForLeaderboard(99));
+        Assert.IsTrue(ProgressionManager.QualifiesForLeaderboard(100));
+        Assert.IsTrue(ProgressionManager.QualifiesForLeaderboard(600));
+    }
 }

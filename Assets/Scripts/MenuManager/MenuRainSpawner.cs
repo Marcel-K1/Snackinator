@@ -11,23 +11,25 @@ public class MenuRainSpawner : MonoBehaviour
     [SerializeField] private GameObject[] menuSnackPrefabs;
 
     [Header("Spawn-Bereich (World Space)")]
-    [SerializeField] private float minX = -4.2f;
-    [SerializeField] private float maxX = 4.2f;
+    [SerializeField] private float minX = -4.3f;
+    [SerializeField] private float maxX = 4.3f;
     [SerializeField] private float spawnY = 10.6f;
     [SerializeField] private float recycleBelowY = -13.0f;
 
-    [Header("Pooling & unregelmäßige Intervalle")]
-    [Min(1)] [SerializeField] private int maxSnacks = 24;
-    [Min(0.15f)] [SerializeField] private float minSpawnInterval = 0.65f;
-    [Min(0.2f)] [SerializeField] private float maxSpawnInterval = 1.90f;
+    [Header("Pooling & stark variierende Intervalle")]
+    [Min(1)] [SerializeField] private int maxSnacks = 26;
+    [Min(0.15f)] [SerializeField] private float minSpawnInterval = 0.45f;
+    [Min(0.25f)] [SerializeField] private float maxSpawnInterval = 2.55f;
     [SerializeField] private int initialBurstCount = 0;
-    [SerializeField] private float maxStackRecycleAge = 24f;
+    [SerializeField] private float maxStackRecycleAge = 22f;
 
-    [Header("Physik (langsames Fallen & Stapeln)")]
-    [SerializeField] private float gravityScale = 0.36f;
-    [SerializeField] private float linearDamping = 0.42f;
-    [SerializeField] private float angularDamping = 0.55f;
-    [SerializeField] private float initialSpinRange = 32f;
+    [Header("Variierende Fallgeschwindigkeiten (Physik)")]
+    [Min(0.1f)] [SerializeField] private float minGravityScale = 0.24f;
+    [Min(0.15f)] [SerializeField] private float maxGravityScale = 0.88f;
+    [SerializeField] private float initialHorizontalDrift = 0.75f;
+    [SerializeField] private float linearDamping = 0.36f;
+    [SerializeField] private float angularDamping = 0.50f;
+    [SerializeField] private float initialSpinRange = 48f;
 
     private readonly List<GameObject> pool = new List<GameObject>();
     private readonly List<Rigidbody2D> poolBodies = new List<Rigidbody2D>();
@@ -72,7 +74,7 @@ public class MenuRainSpawner : MonoBehaviour
             if (rb != null)
             {
                 rb.bodyType = RigidbodyType2D.Dynamic;
-                rb.gravityScale = gravityScale;
+                rb.gravityScale = Random.Range(minGravityScale, Mathf.Max(minGravityScale, maxGravityScale));
                 rb.linearDamping = linearDamping;
                 rb.angularDamping = angularDamping;
                 rb.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -106,7 +108,17 @@ public class MenuRainSpawner : MonoBehaviour
                 RecycleOldestGroundedSnack();
             }
 
-            float wait = Random.Range(minSpawnInterval, Mathf.Max(minSpawnInterval, maxSpawnInterval));
+            // Strongly varied intervals: occasional quick flurry vs calm pause
+            float wait;
+            if (Random.value < 0.28f)
+            {
+                wait = Random.Range(minSpawnInterval, Mathf.Lerp(minSpawnInterval, maxSpawnInterval, 0.30f));
+            }
+            else
+            {
+                wait = Random.Range(minSpawnInterval, Mathf.Max(minSpawnInterval, maxSpawnInterval));
+            }
+
             yield return new WaitForSeconds(wait);
         }
     }
@@ -210,16 +222,22 @@ public class MenuRainSpawner : MonoBehaviour
     private void PlaceAtTop(GameObject obj, Rigidbody2D rb, MenuFallingSnack mfs, float y)
     {
         obj.transform.position = new Vector3(Random.Range(minX, maxX), y, 0f);
-        obj.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(-35f, 35f));
+        obj.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(-42f, 42f));
+
+        float customGravity = Random.Range(minGravityScale, Mathf.Max(minGravityScale, maxGravityScale));
 
         if (mfs != null)
         {
             mfs.ResetForDrop();
+            mfs.ConfigureDropPhysics(customGravity);
         }
 
         if (rb != null)
         {
-            rb.linearVelocity = new Vector2(Random.Range(-0.35f, 0.35f), Random.Range(-0.6f, -0.15f));
+            rb.gravityScale = customGravity;
+            rb.linearVelocity = new Vector2(
+                Random.Range(-initialHorizontalDrift, initialHorizontalDrift),
+                Random.Range(-1.2f, -0.1f));
             rb.angularVelocity = Random.Range(-initialSpinRange, initialSpinRange);
             rb.WakeUp();
         }

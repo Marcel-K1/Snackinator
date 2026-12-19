@@ -36,6 +36,18 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
+    public void StartNormalGame()
+    {
+        BonusTutorialManager.IsTutorialEnabled = false;
+        LoadScene("Game");
+    }
+
+    public void StartTutorialGame()
+    {
+        BonusTutorialManager.IsTutorialEnabled = true;
+        LoadScene("Game");
+    }
+
     public void QuitGame()
     {
 #if UNITY_EDITOR

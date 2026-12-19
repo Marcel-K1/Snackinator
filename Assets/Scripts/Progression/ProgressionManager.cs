@@ -3,6 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
+public class LeaderboardEntry
+{
+    public string playerName = "Gast";
+    public int score = 0;
+
+    public LeaderboardEntry() { }
+
+    public LeaderboardEntry(string playerName, int score)
+    {
+        this.playerName = playerName;
+        this.score = score;
+    }
+}
+
+[Serializable]
 public class ProgressionSaveData
 {
     public int coins = 0;
@@ -11,6 +26,7 @@ public class ProgressionSaveData
     public int selectedSkinIndex = 0;
     public List<int> unlockedSkins = new List<int> { 0 };
     public List<int> topScores = new List<int>();
+    public List<LeaderboardEntry> leaderboard = new List<LeaderboardEntry>();
     public int totalRuns = 0;
     public int totalSnacksCaught = 0;
     public bool tutorialSeen = false;
@@ -115,6 +131,100 @@ public static class ProgressionManager
         if (cachedData.topScores == null)
         {
             cachedData.topScores = new List<int>();
+        }
+        if (cachedData.leaderboard == null)
+        {
+            cachedData.leaderboard = new List<LeaderboardEntry>();
+        }
+        if (cachedData.leaderboard.Count == 0 && cachedData.topScores.Count > 0)
+        {
+            string fallbackName = NormalizePlayerName(PlayerPrefs.GetString("Player", "Spieler"));
+            for (int i = 0; i < cachedData.topScores.Count; i++)
+            {
+                if (cachedData.topScores[i] > 0)
+                {
+                    cachedData.leaderboard.Add(new LeaderboardEntry(fallbackName, cachedData.topScores[i]));
+                }
+            }
+            SortAndTrimLeaderboard(cachedData);
+        }
+    }
+
+    public static string NormalizePlayerName(string rawName)
+    {
+        if (string.IsNullOrWhiteSpace(rawName))
+        {
+            return "Gast";
+        }
+        string trimmed = rawName.Trim();
+        return trimmed.Length > 14 ? trimmed.Substring(0, 14) : trimmed;
+    }
+
+    public static List<LeaderboardEntry> GetLeaderboard()
+    {
+        if (Data.leaderboard == null)
+        {
+            Data.leaderboard = new List<LeaderboardEntry>();
+        }
+        return new List<LeaderboardEntry>(Data.leaderboard);
+    }
+
+    public static bool QualifiesForLeaderboard(int score)
+    {
+        if (score <= 0)
+        {
+            return false;
+        }
+        List<LeaderboardEntry> list = Data.leaderboard;
+        if (list == null || list.Count < 5)
+        {
+            return true;
+        }
+        return score >= list[list.Count - 1].score;
+    }
+
+    public static void SaveNamedScore(string playerName, int score)
+    {
+        ProgressionSaveData d = Data;
+        string cleanName = NormalizePlayerName(playerName);
+        int clampedScore = Mathf.Max(0, score);
+
+        if (activeSaveKey == DefaultSaveKey)
+        {
+            PlayerPrefs.SetString("Player", cleanName);
+            float currentHigh = PlayerPrefs.GetFloat(GameManager.HighScoreKey, 0f);
+            if (clampedScore >= currentHigh && clampedScore > 0)
+            {
+                PlayerPrefs.SetFloat(GameManager.HighScoreKey, clampedScore);
+            }
+        }
+
+        if (clampedScore > 0)
+        {
+            if (d.leaderboard == null)
+            {
+                d.leaderboard = new List<LeaderboardEntry>();
+            }
+            d.leaderboard.Add(new LeaderboardEntry(cleanName, clampedScore));
+            SortAndTrimLeaderboard(d);
+
+            // Keep legacy topScores list mirrored
+            d.topScores.Clear();
+            for (int i = 0; i < d.leaderboard.Count; i++)
+            {
+                d.topScores.Add(d.leaderboard[i].score);
+            }
+        }
+
+        Save();
+    }
+
+    private static void SortAndTrimLeaderboard(ProgressionSaveData d)
+    {
+        d.leaderboard.Sort((a, b) => b.score.CompareTo(a.score));
+        if (d.leaderboard.Count > 5)
+        {
+            d.leaderboard.RemoveRange(5, d.leaderboard.Count - 5);
         }
     }
 

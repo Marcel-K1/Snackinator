@@ -83,7 +83,10 @@ public class GameManager : MonoBehaviour
         ComboSystem.Instance?.SaveComboStats();
         ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit);
 
+        int roundedFinal = Mathf.Max(0, Mathf.RoundToInt(finalScore));
         PlayerPrefs.SetFloat(LastScoreKey, finalScore);
+        PlayerPrefs.SetInt("LastRunQualifiesLeaderboard", ProgressionManager.QualifiesForLeaderboard(roundedFinal) ? 1 : 0);
+        PlayerPrefs.SetInt("LastRunNameSaved", 0);
 
         if (finalScore >= highScore)
         {
