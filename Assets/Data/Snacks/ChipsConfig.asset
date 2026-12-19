@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182b9af227c681e67b35e6b2f87491f5, type: 3}
+  m_Name: ChipsConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SnackConfig
+  snackId: chips
+  displayName: Chips
+  prefab: {fileID: 655383377941876472, guid: 042c6278ef71ec1439e491a0be460e88, type: 3}
+  points: 9
+  isHazard: 0
+  timeDelta: 0
+  poolSize: 4
+  spawnY: 6.9
+  minX: -10.5
+  maxX: 4.9
+  startDelay: 2
+  minSpawnInterval: 2
+  maxSpawnInterval: 4.2
+  hoverDelay: 0.25
+  gravityScale: 3
