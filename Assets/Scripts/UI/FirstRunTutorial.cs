@@ -1,13 +1,12 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class FirstRunTutorial : MonoBehaviour
 {
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TextMeshProUGUI hintText;
-    [SerializeField] private float displayDuration = 3.6f;
-    [SerializeField] private float fadeDuration = 0.45f;
+    [SerializeField] private float displayDuration = 3.2f;
+    [SerializeField] private float fadeDuration = 0.4f;
 
     private float timer;
     private bool fading;
@@ -21,13 +20,13 @@ public class FirstRunTutorial : MonoBehaviour
         }
         if (hintText != null)
         {
-            hintText.text = "ZIEHE ZUM FANGEN  •  WEICHE GRÜNEN GEFAHREN AUS!";
+            hintText.text = "ZIEHE ZUM FANGEN  •  BONUS-ITEMS WERDEN ERKLÄRT!";
         }
     }
 
     private void Start()
     {
-        if (ProgressionManager.Data.tutorialSeen)
+        if (!BonusTutorialManager.IsTutorialEnabled)
         {
             gameObject.SetActive(false);
             return;
@@ -54,7 +53,6 @@ public class FirstRunTutorial : MonoBehaviour
             {
                 fading = true;
                 timer = fadeDuration;
-                ProgressionManager.MarkTutorialSeen();
             }
         }
         else

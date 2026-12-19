@@ -15,15 +15,18 @@ MonoBehaviour:
   snackId: chips
   displayName: Chips
   prefab: {fileID: 655383377941876472, guid: 042c6278ef71ec1439e491a0be460e88, type: 3}
+  itemType: 0
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 9
   isHazard: 0
   timeDelta: 0
+  effectDuration: 6
   poolSize: 4
-  spawnY: 6.9
-  minX: -10.5
-  maxX: 4.9
+  spawnY: 5.4
+  minX: -7.6
+  maxX: 3.6
   startDelay: 2
   minSpawnInterval: 2
-  maxSpawnInterval: 4.2
+  maxSpawnInterval: 3.9
   hoverDelay: 0.25
   gravityScale: 3

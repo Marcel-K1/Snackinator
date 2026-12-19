@@ -15,15 +15,18 @@ MonoBehaviour:
   snackId: candy
   displayName: Candy
   prefab: {fileID: 1002827475742671941, guid: d4b7ec4ba79012b4a970f4d40b4dc517, type: 3}
+  itemType: 0
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 15
   isHazard: 0
   timeDelta: 0
+  effectDuration: 6
   poolSize: 4
-  spawnY: -3.4
-  minX: -10.5
-  maxX: 4.9
+  spawnY: -3.8
+  minX: -7.6
+  maxX: 3.6
   startDelay: 1.2
-  minSpawnInterval: 1.6
-  maxSpawnInterval: 3.2
+  minSpawnInterval: 1.7
+  maxSpawnInterval: 3.3
   hoverDelay: 0.25
   gravityScale: 3

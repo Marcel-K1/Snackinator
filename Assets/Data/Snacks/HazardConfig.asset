@@ -21,12 +21,12 @@ MonoBehaviour:
   isHazard: 1
   timeDelta: -3
   effectDuration: 0
-  poolSize: 3
-  spawnY: 14.2
-  minX: -10.5
-  maxX: 4.9
-  startDelay: 5.5
-  minSpawnInterval: 4.5
-  maxSpawnInterval: 8
+  poolSize: 2
+  spawnY: 12.6
+  minX: -7.6
+  maxX: 3.6
+  startDelay: 8
+  minSpawnInterval: 8.5
+  maxSpawnInterval: 14
   hoverDelay: 0.25
   gravityScale: 2.6

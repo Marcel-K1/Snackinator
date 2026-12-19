@@ -15,15 +15,18 @@ MonoBehaviour:
   snackId: soda
   displayName: Blue Soda
   prefab: {fileID: 8868212904135818119, guid: adcb880ec6cf176498fd684b21c86cd6, type: 3}
+  itemType: 0
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 5
   isHazard: 0
   timeDelta: 0
+  effectDuration: 6
   poolSize: 4
-  spawnY: 16.5
-  minX: -10.5
-  maxX: 4.9
-  startDelay: 1
-  minSpawnInterval: 1.5
-  maxSpawnInterval: 3.5
+  spawnY: 14.8
+  minX: -7.6
+  maxX: 3.6
+  startDelay: 0.8
+  minSpawnInterval: 1.4
+  maxSpawnInterval: 3
   hoverDelay: 0.25
   gravityScale: 3

@@ -15,15 +15,18 @@ MonoBehaviour:
   snackId: nuts
   displayName: Nuts
   prefab: {fileID: 2462135469760121386, guid: 6f1b2007829900640a596b55225c7126, type: 3}
+  itemType: 0
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
   points: 10
   isHazard: 0
   timeDelta: 0
+  effectDuration: 6
   poolSize: 4
-  spawnY: 1.8
-  minX: -10.5
-  maxX: 4.9
-  startDelay: 2.5
+  spawnY: 0.6
+  minX: -7.6
+  maxX: 3.6
+  startDelay: 2.6
   minSpawnInterval: 1.8
-  maxSpawnInterval: 3.8
+  maxSpawnInterval: 3.6
   hoverDelay: 0.25
   gravityScale: 3

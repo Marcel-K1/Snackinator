@@ -8,6 +8,11 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        if (BonusTutorialManager.Instance != null && BonusTutorialManager.Instance.IsPanelOpen)
+        {
+            return;
+        }
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (GameIsPaused)

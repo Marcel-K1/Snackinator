@@ -5,11 +5,12 @@ using UnityEngine.UI;
 
 public class ShopAndMetaUI : MonoBehaviour
 {
-    [Header("MainMenu Meta Header & Highscore Explainer")]
+    [Header("MainMenu Compact Header")]
     [SerializeField] private TextMeshProUGUI coinsText;
     [SerializeField] private TextMeshProUGUI missionText;
     [SerializeField] private TextMeshProUGUI highscoreBadgeText;
     [SerializeField] private TextMeshProUGUI highscoreExplainerText;
+    [SerializeField] private Toggle tutorialToggle;
 
     [Header("Shop Panel")]
     [SerializeField] private GameObject shopPanel;
@@ -30,7 +31,16 @@ public class ShopAndMetaUI : MonoBehaviour
         {
             shopPanel.SetActive(false);
         }
+        if (tutorialToggle != null)
+        {
+            tutorialToggle.SetIsOnWithoutNotify(BonusTutorialManager.IsTutorialEnabled);
+        }
         RefreshAll();
+    }
+
+    public void SetTutorialEnabled(bool enabled)
+    {
+        BonusTutorialManager.IsTutorialEnabled = enabled;
     }
 
     public void OpenShop()
@@ -85,17 +95,15 @@ public class ShopAndMetaUI : MonoBehaviour
         }
         if (highscoreBadgeText != null)
         {
-            highscoreBadgeText.text = $"REKORD: {highScore} PKT";
+            highscoreBadgeText.text = $"REKORD: {highScore}";
         }
         if (highscoreExplainerText != null)
         {
-            highscoreExplainerText.text = highScore > 300
-                ? $"Stark! Knacke deinen Rekord von {highScore} Pkt – fange Snacks für Combos & weiche grünen Dosen aus!"
-                : "Schlage 300 Pkt in 60s: Snacks fangen, Combos halten & grünen Dosen ausweichen!";
+            highscoreExplainerText.text = string.Empty;
         }
         if (missionText != null)
         {
-            missionText.text = $"MISSION: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
+            missionText.text = $"ZIEL: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
         }
 
         int plateCost = ProgressionManager.GetNextPlateUpgradeCost();

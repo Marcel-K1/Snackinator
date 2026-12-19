@@ -11,19 +11,16 @@ public class SnackSpawner : MonoBehaviour
     [SerializeField] private Transform arm;
     [SerializeField] private Transform poolContainer;
 
-    [Header("Legacy Single-Snack Fallback")]
-    [SerializeField] private GameObject snackPrefab;
-    [SerializeField] private int poolSize = 4;
-    [SerializeField] private Transform spawnZone;
-    [SerializeField] private float minX = -10.5f;
-    [SerializeField] private float maxX = 4.9f;
-    [SerializeField] private float spawnY = 16.5f;
-    [SerializeField] private float startVerzoegerung = 1f;
-    [SerializeField] private float minSpawnZeit = 1.2f;
-    [SerializeField] private float maxSpawnZeit = 3.2f;
+    [Header("Bonus / Special Item Rates (Inspector)")]
+    [Min(1f)] [SerializeField] private float normalBonusIntervalMultiplier = 2.2f;
+    [Range(0.05f, 1f)] [SerializeField] private float normalBonusSpawnChance = 0.45f;
+    [Min(1)] [SerializeField] private int normalMaxSimultaneousBonus = 1;
+    [Min(1f)] [SerializeField] private float tutorialBonusMinInterval = 4.0f;
+    [Min(1.5f)] [SerializeField] private float tutorialBonusMaxInterval = 7.2f;
+    [SerializeField] private bool tutorialSingleBonusAtATime = true;
 
     private readonly Dictionary<SnackConfig, List<GameObject>> pools = new Dictionary<SnackConfig, List<GameObject>>();
-    private readonly List<GameObject> legacyPool = new List<GameObject>();
+    private readonly List<SnackConfig> bonusConfigs = new List<SnackConfig>();
     private readonly List<Coroutine> activeRoutines = new List<Coroutine>();
     private bool spawningEnabled = true;
 
@@ -33,7 +30,7 @@ public class SnackSpawner : MonoBehaviour
     {
         get
         {
-            int total = legacyPool.Count;
+            int total = 0;
             foreach (var kv in pools)
             {
                 total += kv.Value.Count;
@@ -50,28 +47,39 @@ public class SnackSpawner : MonoBehaviour
             poolContainer = containerObj.transform;
         }
 
-        if (snackConfigs != null && snackConfigs.Count > 0)
+        if (snackConfigs == null || snackConfigs.Count == 0)
         {
-            foreach (SnackConfig config in snackConfigs)
-            {
-                if (config == null || config.prefab == null)
-                {
-                    continue;
-                }
+            return;
+        }
 
-                BuildPool(config);
-                activeRoutines.Add(StartCoroutine(ConfigSpawnRoutine(config)));
+        bool tutorialMode = BonusTutorialManager.IsTutorialEnabled;
+
+        foreach (SnackConfig config in snackConfigs)
+        {
+            if (config == null || config.prefab == null)
+            {
+                continue;
+            }
+
+            BuildPool(config);
+
+            if (config.itemType == SnackItemType.Regular && !config.isHazard)
+            {
+                activeRoutines.Add(StartCoroutine(RegularSpawnRoutine(config)));
+            }
+            else
+            {
+                bonusConfigs.Add(config);
+                if (!tutorialMode)
+                {
+                    activeRoutines.Add(StartCoroutine(NormalBonusSpawnRoutine(config)));
+                }
             }
         }
-        else if (snackPrefab != null)
+
+        if (tutorialMode && bonusConfigs.Count > 0)
         {
-            for (int i = 0; i < poolSize; i++)
-            {
-                GameObject obj = Instantiate(snackPrefab, poolContainer);
-                obj.SetActive(false);
-                legacyPool.Add(obj);
-            }
-            activeRoutines.Add(StartCoroutine(LegacySpawnRoutine()));
+            activeRoutines.Add(StartCoroutine(TutorialBonusDispatcherRoutine()));
         }
     }
 
@@ -94,7 +102,7 @@ public class SnackSpawner : MonoBehaviour
         pools[config] = list;
     }
 
-    private IEnumerator ConfigSpawnRoutine(SnackConfig config)
+    private IEnumerator RegularSpawnRoutine(SnackConfig config)
     {
         if (config.startDelay > 0f)
         {
@@ -103,7 +111,7 @@ public class SnackSpawner : MonoBehaviour
 
         while (spawningEnabled)
         {
-            float wait = UnityEngine.Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
+            float wait = Random.Range(config.minSpawnInterval, Mathf.Max(config.minSpawnInterval, config.maxSpawnInterval));
             yield return new WaitForSeconds(wait);
 
             if (!spawningEnabled || !GameManager.IsRoundActive)
@@ -115,24 +123,94 @@ public class SnackSpawner : MonoBehaviour
         }
     }
 
-    private IEnumerator LegacySpawnRoutine()
+    private IEnumerator NormalBonusSpawnRoutine(SnackConfig config)
     {
-        if (startVerzoegerung > 0f)
+        float initialWait = config.startDelay * normalBonusIntervalMultiplier;
+        if (initialWait > 0f)
         {
-            yield return new WaitForSeconds(startVerzoegerung);
+            yield return new WaitForSeconds(initialWait);
         }
 
         while (spawningEnabled)
         {
-            yield return new WaitForSeconds(UnityEngine.Random.Range(minSpawnZeit, Mathf.Max(minSpawnZeit, maxSpawnZeit)));
+            float minInt = config.minSpawnInterval * normalBonusIntervalMultiplier;
+            float maxInt = Mathf.Max(minInt, config.maxSpawnInterval * normalBonusIntervalMultiplier);
+            yield return new WaitForSeconds(Random.Range(minInt, maxInt));
 
             if (!spawningEnabled || !GameManager.IsRoundActive)
             {
                 continue;
             }
 
-            SpawnSnack();
+            if (CountActiveBonusItems() >= normalMaxSimultaneousBonus)
+            {
+                continue;
+            }
+
+            if (Random.value <= normalBonusSpawnChance)
+            {
+                SpawnFromConfig(config);
+            }
         }
+    }
+
+    private IEnumerator TutorialBonusDispatcherRoutine()
+    {
+        yield return new WaitForSeconds(2.5f);
+
+        while (spawningEnabled)
+        {
+            if (GameManager.IsRoundActive && (!tutorialSingleBonusAtATime || CountActiveBonusItems() == 0))
+            {
+                SnackConfig pick = PickNextTutorialBonusConfig();
+                if (pick != null)
+                {
+                    SpawnFromConfig(pick);
+                }
+            }
+
+            float wait = Random.Range(tutorialBonusMinInterval, Mathf.Max(tutorialBonusMinInterval, tutorialBonusMaxInterval));
+            yield return new WaitForSeconds(wait);
+        }
+    }
+
+    private SnackConfig PickNextTutorialBonusConfig()
+    {
+        if (bonusConfigs.Count == 0)
+        {
+            return null;
+        }
+
+        // Prioritize bonus item types the player hasn't had explained yet!
+        var unexplained = new List<SnackConfig>();
+        for (int i = 0; i < bonusConfigs.Count; i++)
+        {
+            SnackConfig cfg = bonusConfigs[i];
+            if (BonusTutorialManager.Instance == null || !BonusTutorialManager.Instance.HasExplained(cfg.itemType))
+            {
+                unexplained.Add(cfg);
+            }
+        }
+
+        if (unexplained.Count > 0)
+        {
+            return unexplained[Random.Range(0, unexplained.Count)];
+        }
+
+        return bonusConfigs[Random.Range(0, bonusConfigs.Count)];
+    }
+
+    private int CountActiveBonusItems()
+    {
+        int count = 0;
+        foreach (Snack s in Snack.ActiveSnacks)
+        {
+            if (s != null && (s.IsHazard || s.ItemType != SnackItemType.Regular))
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     public void SpawnFromConfig(SnackConfig config)
@@ -153,7 +231,7 @@ public class SnackSpawner : MonoBehaviour
             return;
         }
 
-        float x = UnityEngine.Random.Range(config.minX, config.maxX);
+        float x = Random.Range(config.minX, config.maxX);
         obj.transform.position = new Vector3(x, config.spawnY, 0f);
         obj.transform.rotation = Quaternion.identity;
 
@@ -163,28 +241,6 @@ public class SnackSpawner : MonoBehaviour
         }
 
         obj.SetActive(true);
-    }
-
-    public void SpawnSnack()
-    {
-        Vector3 pos = new Vector3(UnityEngine.Random.Range(minX, maxX), spawnY, 0f);
-        if (spawnZone != null)
-        {
-            spawnZone.position = pos;
-        }
-
-        if (arm != null && arm.position.y >= pos.y)
-        {
-            return;
-        }
-
-        GameObject snack = GetInactive(legacyPool);
-        if (snack != null)
-        {
-            snack.transform.position = pos;
-            snack.transform.rotation = Quaternion.identity;
-            snack.SetActive(true);
-        }
     }
 
     public void ResetAndStopAll()
@@ -207,14 +263,6 @@ public class SnackSpawner : MonoBehaviour
                 {
                     obj.SetActive(false);
                 }
-            }
-        }
-
-        foreach (GameObject obj in legacyPool)
-        {
-            if (obj != null)
-            {
-                obj.SetActive(false);
             }
         }
     }

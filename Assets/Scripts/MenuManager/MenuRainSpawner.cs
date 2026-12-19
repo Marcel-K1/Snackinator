@@ -5,8 +5,9 @@ using UnityEngine;
 public class MenuRainSpawner : MonoBehaviour
 {
     public static readonly List<Rigidbody2D> ActiveBodies = new List<Rigidbody2D>();
+    public static readonly List<MenuFallingSnack> ActiveSnacks = new List<MenuFallingSnack>();
 
-    [Header("Welche Snacks sollen fallen & sich stapeln?")]
+    [Header("Welche Snacks sollen einzeln fallen & sich stapeln?")]
     [SerializeField] private GameObject[] menuSnackPrefabs;
 
     [Header("Spawn-Bereich (World Space)")]
@@ -15,26 +16,29 @@ public class MenuRainSpawner : MonoBehaviour
     [SerializeField] private float spawnY = 10.6f;
     [SerializeField] private float recycleBelowY = -13.0f;
 
-    [Header("Pooling & Tempo")]
-    [Min(1)] [SerializeField] private int maxSnacks = 26;
-    [Min(0.1f)] [SerializeField] private float spawnInterval = 0.55f;
-    [SerializeField] private int initialBurstCount = 5;
+    [Header("Pooling & unregelmäßige Intervalle")]
+    [Min(1)] [SerializeField] private int maxSnacks = 24;
+    [Min(0.15f)] [SerializeField] private float minSpawnInterval = 0.65f;
+    [Min(0.2f)] [SerializeField] private float maxSpawnInterval = 1.90f;
+    [SerializeField] private int initialBurstCount = 0;
+    [SerializeField] private float maxStackRecycleAge = 24f;
 
     [Header("Physik (langsames Fallen & Stapeln)")]
-    [SerializeField] private float gravityScale = 0.38f;
+    [SerializeField] private float gravityScale = 0.36f;
     [SerializeField] private float linearDamping = 0.42f;
     [SerializeField] private float angularDamping = 0.55f;
-    [SerializeField] private float initialSpinRange = 35f;
+    [SerializeField] private float initialSpinRange = 32f;
 
     private readonly List<GameObject> pool = new List<GameObject>();
     private readonly List<Rigidbody2D> poolBodies = new List<Rigidbody2D>();
-    private int nextToActivate;
+    private readonly List<MenuFallingSnack> poolSnacks = new List<MenuFallingSnack>();
 
     public int ActiveCount => ActiveBodies.Count;
 
     private void Start()
     {
         ActiveBodies.Clear();
+        ActiveSnacks.Clear();
 
         if (menuSnackPrefabs == null || menuSnackPrefabs.Length == 0)
         {
@@ -48,6 +52,7 @@ public class MenuRainSpawner : MonoBehaviour
     private void OnDestroy()
     {
         ActiveBodies.Clear();
+        ActiveSnacks.Clear();
     }
 
     private void BuildPool()
@@ -63,7 +68,8 @@ public class MenuRainSpawner : MonoBehaviour
             GameObject obj = Instantiate(prefab, transform);
             obj.SetActive(false);
 
-            if (obj.TryGetComponent(out Rigidbody2D rb))
+            Rigidbody2D rb = obj.GetComponent<Rigidbody2D>();
+            if (rb != null)
             {
                 rb.bodyType = RigidbodyType2D.Dynamic;
                 rb.gravityScale = gravityScale;
@@ -71,55 +77,122 @@ public class MenuRainSpawner : MonoBehaviour
                 rb.angularDamping = angularDamping;
                 rb.interpolation = RigidbodyInterpolation2D.Interpolate;
                 rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
-                poolBodies.Add(rb);
-            }
-            else
-            {
-                poolBodies.Add(null);
             }
 
+            MenuFallingSnack mfs = obj.GetComponent<MenuFallingSnack>();
+            if (mfs == null)
+            {
+                mfs = obj.AddComponent<MenuFallingSnack>();
+            }
+            mfs.Owner = this;
+
             pool.Add(obj);
+            poolBodies.Add(rb);
+            poolSnacks.Add(mfs);
         }
     }
 
     private IEnumerator RainRoutine()
     {
-        int burst = Mathf.Clamp(initialBurstCount, 0, pool.Count);
-        for (int i = 0; i < burst; i++)
+        for (int i = 0; i < Mathf.Clamp(initialBurstCount, 0, pool.Count); i++)
         {
-            ActivateNext(spawnY - i * 1.1f);
+            SpawnSingleFromPool(spawnY - i * 1.4f);
         }
 
-        while (nextToActivate < pool.Count)
+        while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
-            ActivateNext(spawnY);
+            if (!SpawnSingleFromPool(spawnY))
+            {
+                RecycleOldestGroundedSnack();
+            }
+
+            float wait = Random.Range(minSpawnInterval, Mathf.Max(minSpawnInterval, maxSpawnInterval));
+            yield return new WaitForSeconds(wait);
         }
     }
 
-    private void ActivateNext(float y)
+    private bool SpawnSingleFromPool(float y)
     {
-        if (nextToActivate >= pool.Count)
+        int inactiveIdx = -1;
+        int start = Random.Range(0, pool.Count);
+        for (int i = 0; i < pool.Count; i++)
         {
-            return;
+            int idx = (start + i) % pool.Count;
+            if (pool[idx] != null && !pool[idx].activeSelf)
+            {
+                inactiveIdx = idx;
+                break;
+            }
         }
 
-        int idx = nextToActivate++;
+        if (inactiveIdx < 0)
+        {
+            return false;
+        }
+
+        ActivateSnackAt(inactiveIdx, y);
+        return true;
+    }
+
+    private void RecycleOldestGroundedSnack()
+    {
+        int oldestIdx = -1;
+        float oldestAge = float.MinValue;
+        float now = Time.unscaledTime;
+
+        for (int i = 0; i < poolSnacks.Count; i++)
+        {
+            MenuFallingSnack mfs = poolSnacks[i];
+            if (mfs == null || !mfs.gameObject.activeSelf || !mfs.HasTouchedGround)
+            {
+                continue;
+            }
+            float age = now - mfs.SpawnTimestamp;
+            if (age >= maxStackRecycleAge && age > oldestAge)
+            {
+                oldestAge = age;
+                oldestIdx = i;
+            }
+        }
+
+        if (oldestIdx >= 0)
+        {
+            ActivateSnackAt(oldestIdx, spawnY);
+        }
+    }
+
+    private void ActivateSnackAt(int idx, float y)
+    {
         GameObject obj = pool[idx];
         Rigidbody2D rb = poolBodies[idx];
+        MenuFallingSnack mfs = poolSnacks[idx];
 
-        if (obj == null)
-        {
-            return;
-        }
-
-        PlaceAtTop(obj, rb, y);
+        PlaceAtTop(obj, rb, mfs, y);
         obj.SetActive(true);
 
         if (rb != null && !ActiveBodies.Contains(rb))
         {
             ActiveBodies.Add(rb);
         }
+        if (mfs != null && !ActiveSnacks.Contains(mfs))
+        {
+            ActiveSnacks.Add(mfs);
+        }
+    }
+
+    public void RecycleSnack(MenuFallingSnack snack)
+    {
+        if (snack == null)
+        {
+            return;
+        }
+
+        ActiveSnacks.Remove(snack);
+        if (snack.Body != null)
+        {
+            ActiveBodies.Remove(snack.Body);
+        }
+        snack.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -129,19 +202,24 @@ public class MenuRainSpawner : MonoBehaviour
             GameObject obj = pool[i];
             if (obj != null && obj.activeSelf && obj.transform.position.y < recycleBelowY)
             {
-                PlaceAtTop(obj, poolBodies[i], spawnY);
+                PlaceAtTop(obj, poolBodies[i], poolSnacks[i], spawnY);
             }
         }
     }
 
-    private void PlaceAtTop(GameObject obj, Rigidbody2D rb, float y)
+    private void PlaceAtTop(GameObject obj, Rigidbody2D rb, MenuFallingSnack mfs, float y)
     {
         obj.transform.position = new Vector3(Random.Range(minX, maxX), y, 0f);
-        obj.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+        obj.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(-35f, 35f));
+
+        if (mfs != null)
+        {
+            mfs.ResetForDrop();
+        }
 
         if (rb != null)
         {
-            rb.linearVelocity = new Vector2(Random.Range(-0.35f, 0.35f), Random.Range(-0.6f, -0.1f));
+            rb.linearVelocity = new Vector2(Random.Range(-0.35f, 0.35f), Random.Range(-0.6f, -0.15f));
             rb.angularVelocity = Random.Range(-initialSpinRange, initialSpinRange);
             rb.WakeUp();
         }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1300809134041524048}
   - component: {fileID: 7375142534507760553}
   - component: {fileID: 3957538095615316591}
+  - component: {fileID: 8345370575268000632}
   m_Layer: 0
   m_Name: OrangeChocolate Menu
   m_TagString: Chocolate
@@ -167,3 +168,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.9935997, y: 3.9935997}
   m_EdgeRadius: 0
+--- !u!114 &8345370575268000632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7375142534507760559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a30893295fd0a13da63ba26b49e4482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::MenuFallingSnack
+  visualPoints: 6

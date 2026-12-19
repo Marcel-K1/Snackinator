@@ -22,11 +22,11 @@ MonoBehaviour:
   timeDelta: 5
   effectDuration: 0
   poolSize: 2
-  spawnY: 12
-  minX: -10.5
-  maxX: 4.9
-  startDelay: 11.5
-  minSpawnInterval: 13
-  maxSpawnInterval: 20
+  spawnY: 11
+  minX: -7.6
+  maxX: 3.6
+  startDelay: 16
+  minSpawnInterval: 16
+  maxSpawnInterval: 25
   hoverDelay: 0.25
   gravityScale: 2.2

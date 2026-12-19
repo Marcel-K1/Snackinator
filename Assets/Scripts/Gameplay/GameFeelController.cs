@@ -150,7 +150,8 @@ public class GameFeelController : MonoBehaviour
 
     private void TriggerHitstop()
     {
-        if (pauseMenu != null && pauseMenu.GameIsPaused)
+        if ((pauseMenu != null && pauseMenu.GameIsPaused) ||
+            (BonusTutorialManager.Instance != null && BonusTutorialManager.Instance.IsPanelOpen))
         {
             return;
         }
@@ -165,7 +166,9 @@ public class GameFeelController : MonoBehaviour
     {
         Time.timeScale = 0.15f;
         yield return new WaitForSecondsRealtime(hitstopDuration);
-        if (pauseMenu == null || !pauseMenu.GameIsPaused)
+        bool paused = pauseMenu != null && pauseMenu.GameIsPaused;
+        bool tutOpen = BonusTutorialManager.Instance != null && BonusTutorialManager.Instance.IsPanelOpen;
+        if (!paused && !tutOpen)
         {
             Time.timeScale = 1f;
         }
