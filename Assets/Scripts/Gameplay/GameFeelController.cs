@@ -114,11 +114,11 @@ public class GameFeelController : MonoBehaviour
         Vector3 pos = snack.transform.position;
         CatchSunburstPool rays = CatchSunburstPool.Instance;
 
-        if (snack.IsHazard)
+        if (snack.IsHazard || snack.ItemType == SnackItemType.ShrinkTrayMalus || snack.ItemType == SnackItemType.SkewTrayMalus)
         {
             punchTimer = punchDuration * 1.25f;
             hazardFlashTimer = 0.28f;
-            TriggerShake(0.18f, shakeMagnitudeHazard);
+            TriggerShake(0.18f, snack.IsHazard ? shakeMagnitudeHazard : shakeMagnitudeHazard * 0.72f);
             rays?.SpawnAt(pos, rays.HazardColor, 1.05f);
 #if UNITY_ANDROID || UNITY_IOS
             Handheld.Vibrate();
@@ -179,38 +179,49 @@ public class GameFeelController : MonoBehaviour
     {
         float dt = Time.unscaledDeltaTime;
 
-        // 1. Subtle Squash & Stretch on catcher tray
+        // 1. Squash & Stretch + Live Tray-Length Malus (Width + Tilt)
+        PowerUpController puCtrl = PowerUpController.Instance;
+        float malusWidth = puCtrl != null ? puCtrl.CurrentTrayWidthMultiplier : 1f;
+        float malusTilt = puCtrl != null ? puCtrl.CurrentTrayTiltDeg : 0f;
+
         if (playerVisual != null)
         {
+            float scaleX = 1f;
+            float scaleY = 1f;
             if (punchTimer > 0f)
             {
                 punchTimer = Mathf.Max(0f, punchTimer - dt);
                 float t = punchTimer / Mathf.Max(0.01f, punchDuration);
-                float scaleX = Mathf.Lerp(1f, 1.18f, t);
-                float scaleY = Mathf.Lerp(1f, 0.86f, t);
-                playerVisual.localScale = new Vector3(basePlayerScale.x * scaleX, basePlayerScale.y * scaleY, basePlayerScale.z);
+                scaleX = Mathf.Lerp(1f, 1.18f, t);
+                scaleY = Mathf.Lerp(1f, 0.86f, t);
             }
-            else
-            {
-                playerVisual.localScale = basePlayerScale;
-            }
+            playerVisual.localScale = new Vector3(basePlayerScale.x * scaleX * malusWidth, basePlayerScale.y * scaleY, basePlayerScale.z);
+            playerVisual.localEulerAngles = new Vector3(0f, 0f, malusTilt);
         }
 
-        // 2. Soft Tray Tint Feedback (Hazard / Magnet / Fever)
+        // 2. Tray Tint Feedback (Hazard / Malus / Magnet / Fever)
         if (playerSprite != null)
         {
             if (hazardFlashTimer > 0f)
             {
-                playerSprite.color = Color.Lerp(basePlayerColor, new Color(1f, 0.38f, 0.35f), Mathf.Clamp01(hazardFlashTimer / 0.28f));
+                playerSprite.color = Color.Lerp(basePlayerColor, new Color(1f, 0.28f, 0.28f), Mathf.Clamp01(hazardFlashTimer / 0.28f));
             }
-            else if (PowerUpController.Instance != null && PowerUpController.Instance.IsMagnetActive)
+            else if (puCtrl != null && (puCtrl.IsShrinkMalusActive || puCtrl.IsSkewMalusActive))
             {
-                playerSprite.color = new Color(0.494f, 0.910f, 0.875f, 1f); // #7EE8DF
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 11f);
+                Color warnCol = puCtrl.IsShrinkMalusActive
+                    ? new Color(1.000f, 0.200f, 0.267f, 1f)  // Signal Red #FF3344
+                    : new Color(1.000f, 0.722f, 0.180f, 1f); // Amber #FFB82E
+                playerSprite.color = Color.Lerp(basePlayerColor, warnCol, 0.35f + pulse * 0.40f);
+            }
+            else if (puCtrl != null && puCtrl.IsMagnetActive)
+            {
+                playerSprite.color = new Color(0.157f, 0.898f, 0.753f, 1f); // Mint #28E5C0
             }
             else if (feverActive)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f);
-                playerSprite.color = Color.Lerp(basePlayerColor, new Color(0.961f, 0.651f, 0.137f), pulse * 0.45f); // #F5A623
+                playerSprite.color = Color.Lerp(basePlayerColor, new Color(1.000f, 0.722f, 0.180f), pulse * 0.48f);
             }
             else
             {

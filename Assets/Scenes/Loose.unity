@@ -1024,6 +1024,7 @@ GameObject:
   - component: {fileID: 265107087}
   - component: {fileID: 265107089}
   - component: {fileID: 265107088}
+  - component: {fileID: 265107090}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -1071,7 +1072,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SPEICHERN
+  m_text: SAVE
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -1152,6 +1153,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 265107086}
   m_CullTransparentMesh: 1
+--- !u!114 &265107090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 265107086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: btn_save
 --- !u!1 &289657461
 GameObject:
   m_ObjectHideFlags: 0
@@ -1692,6 +1706,7 @@ GameObject:
   - component: {fileID: 509445520}
   - component: {fileID: 509445522}
   - component: {fileID: 509445521}
+  - component: {fileID: 509445523}
   m_Layer: 0
   m_Name: LoseTitle
   m_TagString: Untagged
@@ -1739,7 +1754,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: KNAPP DANEBEN!
+  m_text: SO CLOSE!
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: 1231844411}
@@ -1820,6 +1835,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509445519}
   m_CullTransparentMesh: 1
+--- !u!114 &509445523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509445519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: loose_title
 --- !u!1 &537995522
 GameObject:
   m_ObjectHideFlags: 0
@@ -2101,6 +2129,7 @@ RectTransform:
   - {fileID: 3889099902742831026}
   - {fileID: 3889099903102589944}
   - {fileID: 3889099904229329217}
+  - {fileID: 2011447459}
   m_Father: {fileID: 3889099904104395086}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2196,6 +2225,7 @@ GameObject:
   - component: {fileID: 938040136}
   - component: {fileID: 938040135}
   - component: {fileID: 938040134}
+  - component: {fileID: 938040137}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -2223,7 +2253,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DEIN NAME...
+  m_text: YOUR NAME...
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -2324,6 +2354,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &938040137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938040133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: end_name_ph
 --- !u!1 &982148277
 GameObject:
   m_ObjectHideFlags: 0
@@ -2589,6 +2632,145 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1132917357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1132917358}
+  - component: {fileID: 1132917360}
+  - component: {fileID: 1132917359}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1132917358
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132917357}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2011447459}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -12, y: -12}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1132917359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132917357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'LANGUAGE: ENGLISH'
+  m_TextDirection: 0
+  m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
+  m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.15686275, g: 0.8980392, b: 0.7529412, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 28
+  m_fontSizeBase: 28
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1132917360
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132917357}
+  m_CullTransparentMesh: 1
 --- !u!1 &1140097724
 GameObject:
   m_ObjectHideFlags: 0
@@ -2922,6 +3104,7 @@ GameObject:
   - component: {fileID: 1440078627}
   - component: {fileID: 1440078629}
   - component: {fileID: 1440078628}
+  - component: {fileID: 1440078630}
   m_Layer: 5
   m_Name: MuteLabel
   m_TagString: Untagged
@@ -2969,7 +3152,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: STUMM
+  m_text: MUTE ALL
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -3050,6 +3233,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1440078626}
   m_CullTransparentMesh: 1
+--- !u!114 &1440078630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440078626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: lbl_mute
 --- !u!1 &1468664341
 GameObject:
   m_ObjectHideFlags: 0
@@ -3087,7 +3283,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.078431375, g: 0.11372549, b: 0.14117648, a: 1}
+  m_BackGroundColor: {r: 0.043, g: 0.063, b: 0.129, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3246,6 +3442,7 @@ GameObject:
   - component: {fileID: 1515125795}
   - component: {fileID: 1515125797}
   - component: {fileID: 1515125796}
+  - component: {fileID: 1515125798}
   m_Layer: 5
   m_Name: MusicVolumeLabel
   m_TagString: Untagged
@@ -3293,7 +3490,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MUSIK
+  m_text: MUSIC
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -3374,6 +3571,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1515125794}
   m_CullTransparentMesh: 1
+--- !u!114 &1515125798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515125794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: lbl_music
 --- !u!1 &1560692346
 GameObject:
   m_ObjectHideFlags: 0
@@ -3700,6 +3910,7 @@ GameObject:
   - component: {fileID: 1754290187}
   - component: {fileID: 1754290189}
   - component: {fileID: 1754290188}
+  - component: {fileID: 1754290190}
   m_Layer: 5
   m_Name: EffectsVolumeLabel
   m_TagString: Untagged
@@ -3747,7 +3958,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: EFFEKTE
+  m_text: SFX
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -3828,6 +4039,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754290186}
   m_CullTransparentMesh: 1
+--- !u!114 &1754290190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754290186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: lbl_sfx
 --- !u!1 &1789077143
 GameObject:
   m_ObjectHideFlags: 0
@@ -4092,6 +4316,7 @@ GameObject:
   - component: {fileID: 1882061714}
   - component: {fileID: 1882061716}
   - component: {fileID: 1882061715}
+  - component: {fileID: 1882061717}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4139,7 +4364,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HAUPTMEN\xDC"
+  m_text: MAIN MENU
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -4220,6 +4445,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1882061713}
   m_CullTransparentMesh: 1
+--- !u!114 &1882061717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882061713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: btn_main_menu
 --- !u!1 &1913901184
 GameObject:
   m_ObjectHideFlags: 0
@@ -4231,6 +4469,7 @@ GameObject:
   - component: {fileID: 1913901185}
   - component: {fileID: 1913901187}
   - component: {fileID: 1913901186}
+  - component: {fileID: 1913901188}
   m_Layer: 5
   m_Name: MasterVolumeLabel
   m_TagString: Untagged
@@ -4278,7 +4517,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GESAMT
+  m_text: MASTER
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -4358,6 +4597,213 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1913901184}
+  m_CullTransparentMesh: 1
+--- !u!114 &1913901188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913901184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: lbl_master
+--- !u!1 &2011447458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2011447459}
+  - component: {fileID: 2011447465}
+  - component: {fileID: 2011447464}
+  - component: {fileID: 2011447463}
+  - component: {fileID: 2011447462}
+  - component: {fileID: 2011447461}
+  - component: {fileID: 2011447460}
+  m_Layer: 0
+  m_Name: LanguageToggleBtn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2011447459
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1132917358}
+  m_Father: {fileID: 705893937}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 210}
+  m_SizeDelta: {x: 560, y: 74}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2011447460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e30b52b2c31a6f57b3970dc6d25b8f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::UIButtonFeedback
+  pressedScale: 0.94
+  lerpSpeed: 18
+  clickSound: {fileID: 8300000, guid: b98aa5e6960d7dc06a21c124ef9ae26f, type: 3}
+  clickVolume: 0.6
+--- !u!114 &2011447461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269bc3aecedc16073bc7d01b38d82771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::UIAnimatedLedBorder
+  borderThickness: 4
+  outset: 3
+  chaseSpeed: 0.48
+  phaseOffset: 0.35
+  minAlpha: 0.62
+  maxAlpha: 1
+  beatPulseStrength: 0.35
+  stripSprite: {fileID: 21300000, guid: 10bba4bdb5246f3b5bb066a669bbcbd6, type: 3}
+  discoColors:
+  - {r: 1, g: 0.353, b: 0.306, a: 1}
+  - {r: 1, g: 0.722, b: 0.18, a: 1}
+  - {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  - {r: 1, g: 0.957, b: 0.839, a: 1}
+  - {r: 1, g: 0.2, b: 0.267, a: 1}
+--- !u!114 &2011447462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.24705882, g: 0.35686275, b: 0.42745098, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
+--- !u!114 &2011447463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2011447464}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3889099904104395087}
+        m_TargetAssemblyTypeName: OptionMenu, Snackinator.Runtime
+        m_MethodName: ToggleLanguage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2011447464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.1254902, g: 0.1882353, b: 0.23529412, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2011447465
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2011447458}
   m_CullTransparentMesh: 1
 --- !u!1 &2013632008
 GameObject:
@@ -5110,7 +5556,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "ZUR\xDCCK"
+  m_text: BACK
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -5202,6 +5648,7 @@ GameObject:
   - component: {fileID: 3889099902916359623}
   - component: {fileID: 3889099902916359621}
   - component: {fileID: 3889099902916359620}
+  - component: {fileID: 3889099902916359624}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5229,6 +5676,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3889099902916359624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099902916359622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: btn_back
 --- !u!224 &3889099903102589944
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5269,7 +5729,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'STEUERUNG: FINGER LINKS / RECHTS ZIEHEN'
+  m_text: 'CONTROLS: DRAG LEFT / RIGHT OR A / D'
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -5353,6 +5813,7 @@ GameObject:
   - component: {fileID: 3889099903102589944}
   - component: {fileID: 3889099903102589950}
   - component: {fileID: 3889099903102589945}
+  - component: {fileID: 3889099903102589951}
   m_Layer: 5
   m_Name: Controls
   m_TagString: Untagged
@@ -5368,6 +5829,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3889099903102589947}
   m_CullTransparentMesh: 1
+--- !u!114 &3889099903102589951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099903102589947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: lbl_controls
 --- !u!114 &3889099903203372784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5547,7 +6021,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ERNEUT SPIELEN
+  m_text: PLAY AGAIN
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -5631,6 +6105,7 @@ GameObject:
   - component: {fileID: 3889099903365138456}
   - component: {fileID: 3889099903365138462}
   - component: {fileID: 3889099903365138457}
+  - component: {fileID: 3889099903365138463}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5646,6 +6121,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3889099903365138459}
   m_CullTransparentMesh: 1
+--- !u!114 &3889099903365138463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099903365138459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: btn_play_again
 --- !u!222 &3889099903400993010
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5796,6 +6284,7 @@ GameObject:
   - component: {fileID: 3889099903698811882}
   - component: {fileID: 3889099903698811880}
   - component: {fileID: 3889099903698811883}
+  - component: {fileID: 3889099903698811884}
   m_Layer: 5
   m_Name: OptionsMenuTitle
   m_TagString: Untagged
@@ -5851,7 +6340,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OPTIONEN
+  m_text: SETTINGS
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -5924,6 +6413,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3889099903698811884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099903698811669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: title_settings
 --- !u!1 &3889099903802213753
 GameObject:
   m_ObjectHideFlags: 0
@@ -6628,6 +7130,10 @@ MonoBehaviour:
   m_masterVolumeSlider: {fileID: 478200505}
   m_musicVolumeSlider: {fileID: 2805379}
   m_effectsVolumeSlider: {fileID: 89051665}
+  m_muteToggle: {fileID: 1375356480}
+  m_languageButton: {fileID: 2011447463}
+  m_languageButtonLabel: {fileID: 1132917359}
+  sfxPreviewCooldown: 0.16
 --- !u!114 &3889099904104395089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6706,7 +7212,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: KNAPP DANEBEN!
+  m_text: SO CLOSE!
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: 314260933}
@@ -6790,6 +7296,7 @@ GameObject:
   - component: {fileID: 3889099904137150064}
   - component: {fileID: 3889099904137150070}
   - component: {fileID: 3889099904137150065}
+  - component: {fileID: 3889099904137150071}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -6805,6 +7312,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3889099904137150067}
   m_CullTransparentMesh: 1
+--- !u!114 &3889099904137150071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099904137150067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: loose_title
 --- !u!1 &3889099904229329216
 GameObject:
   m_ObjectHideFlags: 0
@@ -6892,7 +7412,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: OPTIONEN
+  m_text: SETTINGS
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
   m_sharedMaterial: {fileID: -1685838428910462986, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
@@ -6984,6 +7504,7 @@ GameObject:
   - component: {fileID: 3889099904382012635}
   - component: {fileID: 3889099904382012633}
   - component: {fileID: 3889099904382012632}
+  - component: {fileID: 3889099904382012636}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -7011,6 +7532,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3889099904382012636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889099904382012634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f97b1b9082e2a1399976f48657a0785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
+  localizationKey: title_settings
 --- !u!1 &4320854515651840032
 GameObject:
   m_ObjectHideFlags: 0

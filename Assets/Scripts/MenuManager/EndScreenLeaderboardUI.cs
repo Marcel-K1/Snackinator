@@ -22,40 +22,31 @@ public class EndScreenLeaderboardUI : MonoBehaviour
     private int lastScore;
     private bool alreadySaved;
 
+    private void OnEnable()
+    {
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged(GameLanguage lang)
+    {
+        RefreshDisplay();
+    }
+
     private void Start()
     {
         lastScore = Mathf.Max(0, Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.LastScoreKey, 0f)));
-        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
-        string runSummary = PlayerPrefs.GetString(ProgressionManager.LastRunSummaryKey, string.Empty);
-
-        if (scoreSummaryText != null)
-        {
-            var sb = new StringBuilder();
-            if (alwaysShowNameInput)
-            {
-                sb.AppendLine($"<color=#F5A623>REKORD: {highScore} PKT</color>");
-            }
-            else
-            {
-                sb.AppendLine($"<color=#2EC4B6>PUNKTE: {lastScore}</color>   |   <color=#F5A623>REKORD: {highScore}</color>");
-            }
-            if (!string.IsNullOrEmpty(runSummary))
-            {
-                sb.Append($"<color=#F2E9D8>{runSummary}</color>");
-            }
-            scoreSummaryText.text = sb.ToString().TrimEnd();
-        }
+        alreadySaved = PlayerPrefs.GetInt("LastRunNameSaved", 0) == 1;
 
         bool qualifies = alwaysShowNameInput ||
                          PlayerPrefs.GetInt("LastRunQualifiesLeaderboard", 0) == 1 ||
                          ProgressionManager.QualifiesForLeaderboard(lastScore);
 
-        alreadySaved = PlayerPrefs.GetInt("LastRunNameSaved", 0) == 1;
-
-        if (nameEntryGroup != null)
-        {
-            nameEntryGroup.SetActive(qualifies);
-        }
+        if (nameEntryGroup != null) nameEntryGroup.SetActive(qualifies);
 
         if (nameInputField != null)
         {
@@ -68,14 +59,37 @@ public class EndScreenLeaderboardUI : MonoBehaviour
             nameInputField.interactable = !alreadySaved;
         }
 
-        if (saveNameButton != null)
+        if (saveNameButton != null) saveNameButton.interactable = !alreadySaved;
+
+        RefreshDisplay();
+    }
+
+    private void RefreshDisplay()
+    {
+        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
+        string runSummary = PlayerPrefs.GetString(ProgressionManager.LastRunSummaryKey, string.Empty);
+
+        if (scoreSummaryText != null)
         {
-            saveNameButton.interactable = !alreadySaved;
+            var sb = new StringBuilder();
+            if (alwaysShowNameInput)
+            {
+                sb.AppendLine(LocalizationManager.Format("end_record_fmt", highScore));
+            }
+            else
+            {
+                sb.AppendLine(LocalizationManager.Format("end_score_fmt", lastScore, highScore));
+            }
+            if (!string.IsNullOrEmpty(runSummary))
+            {
+                sb.Append($"<color=#FFF4D6>{runSummary}</color>");
+            }
+            scoreSummaryText.text = sb.ToString().TrimEnd();
         }
 
         if (saveStatusText != null)
         {
-            saveStatusText.text = alreadySaved ? "IN BESTENLISTE GESPEICHERT!" : string.Empty;
+            saveStatusText.text = alreadySaved ? LocalizationManager.Get("end_saved") : string.Empty;
         }
 
         RefreshLeaderboardPreview();
@@ -83,12 +97,9 @@ public class EndScreenLeaderboardUI : MonoBehaviour
 
     public void SavePlayerNameAndScore()
     {
-        if (alreadySaved)
-        {
-            return;
-        }
+        if (alreadySaved) return;
 
-        string rawName = nameInputField != null ? nameInputField.text : "Gast";
+        string rawName = nameInputField != null ? nameInputField.text : "Guest";
         int scoreToSave = alwaysShowNameInput
             ? Mathf.Max(lastScore, Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)))
             : lastScore;
@@ -104,14 +115,11 @@ public class EndScreenLeaderboardUI : MonoBehaviour
             nameInputField.SetTextWithoutNotify(ProgressionManager.NormalizePlayerName(rawName));
             nameInputField.interactable = false;
         }
-        if (saveNameButton != null)
-        {
-            saveNameButton.interactable = false;
-        }
+        if (saveNameButton != null) saveNameButton.interactable = false;
         if (saveStatusText != null)
         {
-            saveStatusText.text = "GESPEICHERT!";
-            saveStatusText.color = new Color(0.180f, 0.769f, 0.714f, 1f);
+            saveStatusText.text = LocalizationManager.Get("end_saved_short");
+            saveStatusText.color = new Color(0.157f, 0.898f, 0.753f, 1f);
         }
 
         RefreshLeaderboardPreview();
@@ -119,24 +127,22 @@ public class EndScreenLeaderboardUI : MonoBehaviour
 
     private void RefreshLeaderboardPreview()
     {
-        if (leaderboardPreviewText == null)
-        {
-            return;
-        }
+        if (leaderboardPreviewText == null) return;
 
         List<LeaderboardEntry> entries = ProgressionManager.GetLeaderboard();
         var sb = new StringBuilder();
         if (entries.Count == 0)
         {
-            sb.Append("Trage deinen Namen für die lokale Bestenliste ein!");
+            sb.Append(LocalizationManager.Get("end_enter_name"));
         }
         else
         {
+            string pts = LocalizationManager.Get("lbl_pts_short");
             int count = Mathf.Min(3, entries.Count);
             for (int i = 0; i < count; i++)
             {
-                string col = i == 0 ? "#F5A623" : "#2EC4B6";
-                sb.AppendLine($"<color={col}>#{i + 1} {entries[i].playerName.ToUpperInvariant()}</color> — {entries[i].score} PKT");
+                string col = i == 0 ? "#FFB82E" : "#28E5C0";
+                sb.AppendLine($"<color={col}>#{i + 1} {entries[i].playerName.ToUpperInvariant()}</color> — {entries[i].score} {pts}");
             }
         }
         leaderboardPreviewText.text = sb.ToString().TrimEnd();

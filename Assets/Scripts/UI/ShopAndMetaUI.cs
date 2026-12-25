@@ -6,9 +6,10 @@ using UnityEngine.UI;
 
 public class ShopAndMetaUI : MonoBehaviour
 {
-    [Header("MainMenu Compact Header")]
+    [Header("MainMenu Header")]
     [SerializeField] private TextMeshProUGUI coinsText;
     [SerializeField] private TextMeshProUGUI highscoreBadgeText;
+    [SerializeField] private TextMeshProUGUI quickLangLabel;
     [SerializeField] private MenuRobotCatcher menuRobotCatcher;
 
     [Header("Difficulty Mode Selector (Unlocked by Highscore)")]
@@ -35,7 +36,7 @@ public class ShopAndMetaUI : MonoBehaviour
     [SerializeField] private Button[] themeButtons;
     [SerializeField] private TextMeshProUGUI[] themeButtonLabels;
 
-    [Header("Rekorde / Aufgaben / Erfolge Panel")]
+    [Header("Records / Missions / Badges Panel")]
     [SerializeField] private GameObject leaderboardPanel;
     [SerializeField] private TextMeshProUGUI leaderboardText;
     [SerializeField] private TextMeshProUGUI leaderboardStatsText;
@@ -47,7 +48,7 @@ public class ShopAndMetaUI : MonoBehaviour
     [SerializeField] private Image[] tabButtonBackgrounds;
 
     [Header("Palette Colors")]
-    [SerializeField] private Color activeAccent = new Color(0.180f, 0.769f, 0.714f, 1f);  // #2EC4B6
+    [SerializeField] private Color activeAccent = new Color(0.157f, 0.898f, 0.753f, 1f);  // Mint #28E5C0
     [SerializeField] private Color secondaryFill = new Color(0.125f, 0.188f, 0.235f, 1f); // #20303C
     [SerializeField] private Color lockedFill = new Color(0.094f, 0.133f, 0.165f, 1f);    // #18222A
     [SerializeField] private Color darkInk = new Color(0.071f, 0.106f, 0.133f, 1f);       // #121B22
@@ -56,21 +57,36 @@ public class ShopAndMetaUI : MonoBehaviour
 
     private int activeRekordeTab;
 
+    private void OnEnable()
+    {
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    private void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
     private void Start()
     {
         if (menuRobotCatcher == null)
         {
             menuRobotCatcher = FindAnyObjectByType<MenuRobotCatcher>();
         }
-        if (shopPanel != null)
-        {
-            shopPanel.SetActive(false);
-        }
-        if (leaderboardPanel != null)
-        {
-            leaderboardPanel.SetActive(false);
-        }
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         ApplyRekordeTab(0);
+        RefreshAll();
+    }
+
+    private void HandleLanguageChanged(GameLanguage lang)
+    {
+        RefreshAll();
+    }
+
+    public void ToggleLanguage()
+    {
+        LocalizationManager.ToggleLanguage();
         RefreshAll();
     }
 
@@ -172,14 +188,18 @@ public class ShopAndMetaUI : MonoBehaviour
     {
         ProgressionSaveData d = ProgressionManager.Data;
         int displayHighScore = Mathf.Max(ProgressionManager.GetEffectiveHighScore(), Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)));
-        string coinLine = $"COINS: {d.coins}";
+        string coinLine = LocalizationManager.Format("lbl_coins_fmt", d.coins);
 
         if (coinsText != null) coinsText.text = coinLine;
         if (shopCoinsText != null) shopCoinsText.text = coinLine;
-        if (highscoreBadgeText != null) highscoreBadgeText.text = $"REKORD: {displayHighScore}";
+        if (highscoreBadgeText != null) highscoreBadgeText.text = LocalizationManager.Format("lbl_record_fmt", displayHighScore);
+        if (quickLangLabel != null) quickLangLabel.text = LocalizationManager.Get("lbl_lang_short");
         if (shopMissionText != null)
         {
-            shopMissionText.text = $"MISSION: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
+            shopMissionText.text = LocalizationManager.Format(
+                "shop_mission_fmt",
+                ProgressionManager.GetCurrentMissionDescription(),
+                ProgressionManager.GetCurrentMissionReward());
         }
 
         RefreshDifficultyButtons();
@@ -202,7 +222,7 @@ public class ShopAndMetaUI : MonoBehaviour
             {
                 if (!unlocked)
                 {
-                    difficultyLabels[i].text = $"{def.displayName}\n[AB {def.unlockHighscore}]";
+                    difficultyLabels[i].text = LocalizationManager.Format("diff_lock_fmt", def.displayName, def.unlockHighscore);
                     difficultyLabels[i].color = mutedInk;
                 }
                 else if (active)
@@ -235,8 +255,8 @@ public class ShopAndMetaUI : MonoBehaviour
         if (plateUpgradeText != null)
         {
             plateUpgradeText.text = plateCost < 0
-                ? $"GREIFER-BREITE LV.{d.plateWidthLevel} (MAX)"
-                : $"GREIFER-BREITE LV.{d.plateWidthLevel} (+8%) — {plateCost} C";
+                ? LocalizationManager.Format("upg_plate_max", d.plateWidthLevel)
+                : LocalizationManager.Format("upg_plate_cost", d.plateWidthLevel, plateCost);
         }
         if (plateUpgradeButton != null)
         {
@@ -247,8 +267,8 @@ public class ShopAndMetaUI : MonoBehaviour
         if (magnetUpgradeText != null)
         {
             magnetUpgradeText.text = magnetCost < 0
-                ? $"MAGNET-DAUER LV.{d.magnetLevel} (MAX)"
-                : $"MAGNET-DAUER LV.{d.magnetLevel} (+1.5s) — {magnetCost} C";
+                ? LocalizationManager.Format("upg_magnet_max", d.magnetLevel)
+                : LocalizationManager.Format("upg_magnet_cost", d.magnetLevel, magnetCost);
         }
         if (magnetUpgradeButton != null)
         {
@@ -259,8 +279,8 @@ public class ShopAndMetaUI : MonoBehaviour
         if (bonusChanceUpgradeText != null)
         {
             bonusChanceUpgradeText.text = bonusCost < 0
-                ? $"BONUS-CHANCE LV.{d.bonusChanceLevel} (MAX)"
-                : $"BONUS-CHANCE LV.{d.bonusChanceLevel} (+12%) — {bonusCost} C";
+                ? LocalizationManager.Format("upg_bonus_max", d.bonusChanceLevel)
+                : LocalizationManager.Format("upg_bonus_cost", d.bonusChanceLevel, bonusCost);
         }
         if (bonusChanceUpgradeButton != null)
         {
@@ -270,6 +290,8 @@ public class ShopAndMetaUI : MonoBehaviour
 
     private void RefreshSkins(ProgressionSaveData d)
     {
+        string activeTag = LocalizationManager.Get("lbl_active");
+        string selectTag = LocalizationManager.Get("lbl_select");
         for (int i = 0; i < ProgressionManager.Skins.Length; i++)
         {
             SkinDefinition skin = ProgressionManager.Skins[i];
@@ -278,8 +300,8 @@ public class ShopAndMetaUI : MonoBehaviour
 
             if (skinButtonLabels != null && i < skinButtonLabels.Length && skinButtonLabels[i] != null)
             {
-                if (active) skinButtonLabels[i].text = $"{skin.displayName}\n[AKTIV]";
-                else if (unlocked) skinButtonLabels[i].text = $"{skin.displayName}\n[WAHL]";
+                if (active) skinButtonLabels[i].text = $"{skin.displayName}\n{activeTag}";
+                else if (unlocked) skinButtonLabels[i].text = $"{skin.displayName}\n{selectTag}";
                 else skinButtonLabels[i].text = $"{skin.displayName}\n{skin.cost} C";
             }
 
@@ -292,6 +314,8 @@ public class ShopAndMetaUI : MonoBehaviour
 
     private void RefreshThemes(ProgressionSaveData d)
     {
+        string activeTag = LocalizationManager.Get("lbl_active");
+        string selectTag = LocalizationManager.Get("lbl_select");
         for (int i = 0; i < ProgressionManager.MachineThemes.Length; i++)
         {
             MachineThemeDefinition theme = ProgressionManager.MachineThemes[i];
@@ -300,8 +324,8 @@ public class ShopAndMetaUI : MonoBehaviour
 
             if (themeButtonLabels != null && i < themeButtonLabels.Length && themeButtonLabels[i] != null)
             {
-                if (active) themeButtonLabels[i].text = $"{theme.displayName}\n[AKTIV]";
-                else if (unlocked) themeButtonLabels[i].text = $"{theme.displayName}\n[WAHL]";
+                if (active) themeButtonLabels[i].text = $"{theme.displayName}\n{activeTag}";
+                else if (unlocked) themeButtonLabels[i].text = $"{theme.displayName}\n{selectTag}";
                 else themeButtonLabels[i].text = $"{theme.displayName}\n{theme.cost} C";
             }
 
@@ -314,21 +338,23 @@ public class ShopAndMetaUI : MonoBehaviour
 
     private void RefreshLeaderboardPanel(ProgressionSaveData d)
     {
+        string pts = LocalizationManager.Get("lbl_pts_short");
+
         if (leaderboardText != null)
         {
             List<LeaderboardEntry> entries = ProgressionManager.GetLeaderboard();
             var sb = new StringBuilder();
             if (entries.Count == 0)
             {
-                sb.Append("Noch keine Einträge gespeichert.\nSpiele eine Runde und trage deinen Namen ein!");
+                sb.Append(LocalizationManager.Get("lb_empty"));
             }
             else
             {
                 for (int i = 0; i < entries.Count; i++)
                 {
                     LeaderboardEntry e = entries[i];
-                    string colorHex = i == 0 ? "#F5A623" : (i == 1 ? "#2EC4B6" : "#F2E9D8");
-                    sb.AppendLine($"<color={colorHex}>#{i + 1}  {e.playerName.ToUpperInvariant()}</color>  —  <b>{e.score} PKT</b>");
+                    string colorHex = i == 0 ? "#FFB82E" : (i == 1 ? "#28E5C0" : "#FFF4D6");
+                    sb.AppendLine($"<color={colorHex}>#{i + 1}  {e.playerName.ToUpperInvariant()}</color>  —  <b>{e.score} {pts}</b>");
                 }
             }
             leaderboardText.text = sb.ToString().TrimEnd();
@@ -337,22 +363,22 @@ public class ShopAndMetaUI : MonoBehaviour
         if (leaderboardStatsText != null)
         {
             int achCount = ProgressionManager.GetUnlockedAchievementCount();
-            leaderboardStatsText.text = $"RUNS: {d.totalRuns}  |  SNACKS: {d.totalSnacksCaught}  |  ERFOLGE: {achCount}/{ProgressionManager.Achievements.Length}";
+            leaderboardStatsText.text = LocalizationManager.Format("lb_stats_fmt", d.totalRuns, d.totalSnacksCaught, achCount, ProgressionManager.Achievements.Length);
         }
 
         if (dailyMissionsText != null)
         {
             List<DailyMissionProgress> dailies = ProgressionManager.GetDailyMissions();
             var sb = new StringBuilder();
-            sb.AppendLine($"<color=#F5A623>RUN-MISSION (+{ProgressionManager.GetCurrentMissionReward()} C)</color>");
+            sb.AppendLine($"<color=#FFB82E>{LocalizationManager.Format("hdr_run_mission", ProgressionManager.GetCurrentMissionReward())}</color>");
             sb.AppendLine(ProgressionManager.GetCurrentMissionDescription());
             sb.AppendLine();
-            sb.AppendLine("<color=#2EC4B6>TAGES-AUFGABEN</color>");
+            sb.AppendLine($"<color=#28E5C0>{LocalizationManager.Get("hdr_daily")}</color>");
             for (int i = 0; i < dailies.Count; i++)
             {
                 DailyMissionProgress dm = dailies[i];
-                string status = dm.completed ? "<color=#24F070>[OK]</color>" : $"[{dm.progress}/{dm.target}]";
-                sb.AppendLine($"{status}  {dm.description} (+{dm.rewardCoins} C)");
+                string status = dm.completed ? "<color=#28E5C0>[OK]</color>" : $"[{dm.progress}/{dm.target}]";
+                sb.AppendLine($"{status}  {ProgressionManager.GetDailyMissionDisplayText(dm)} (+{dm.rewardCoins} C)");
             }
             dailyMissionsText.text = sb.ToString().TrimEnd();
         }
@@ -364,9 +390,9 @@ public class ShopAndMetaUI : MonoBehaviour
             {
                 AchievementDefinition ach = ProgressionManager.Achievements[i];
                 bool unlocked = ProgressionManager.IsAchievementUnlocked(ach.id);
-                string tag = unlocked ? "<color=#24F070>[OK]</color>" : "<color=#6F8594>[--]</color>";
-                string titleCol = unlocked ? "#F5A623" : "#93A8B6";
-                sb.AppendLine($"{tag}  <color={titleCol}>{ach.title}</color>  —  {ach.description} (+{ach.rewardCoins} C)");
+                string tag = unlocked ? "<color=#28E5C0>[OK]</color>" : "<color=#6F8594>[--]</color>";
+                string titleCol = unlocked ? "#FFB82E" : "#93A8B6";
+                sb.AppendLine($"{tag}  <color={titleCol}>{ProgressionManager.GetAchievementTitle(ach)}</color>  —  {ProgressionManager.GetAchievementDescription(ach)} (+{ach.rewardCoins} C)");
             }
             achievementsText.text = sb.ToString().TrimEnd();
         }

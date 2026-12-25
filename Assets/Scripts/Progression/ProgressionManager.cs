@@ -253,23 +253,23 @@ public static class ProgressionManager
         new AchievementDefinition("shop_first",  "UPGRADE-PROFI",  "Kaufe 1 Upgrade oder Theme",     20),
     };
 
-    private static readonly (string desc, int reward)[] Missions =
+    private static readonly (string key, int reward)[] Missions =
     {
-        ("Fange 20 Snacks in einem Run", 25),
-        ("Erreiche eine 8x Combo", 35),
-        ("Erziele 250 Punkte in einem Run", 30),
-        ("Sammle 1 Power-Up ein", 25),
-        ("Fange 15 Snacks ohne Gefahr", 50),
+        ("mis_0", 25),
+        ("mis_1", 35),
+        ("mis_2", 30),
+        ("mis_3", 25),
+        ("mis_4", 50),
     };
 
-    private static readonly (string id, string desc, int target, int reward, bool singleRun)[] DailyPool =
+    private static readonly (string id, int target, int reward, bool singleRun)[] DailyPool =
     {
-        ("d_snacks_run15",  "Fange 15 Snacks in einer Runde", 15, 25, true),
-        ("d_combo_5",       "Erreiche eine 5er-Combo",        5,  25, true),
-        ("d_powerups_2",    "Sammle 2 Bonus-Items heute",     2,  30, false),
-        ("d_score_200",     "Erziele 200 Punkte in einer Runde", 200, 30, true),
-        ("d_runs_2",        "Spiele 2 Runden heute",          2,  20, false),
-        ("d_snacks_total40","Fange 40 Snacks heute",          40, 35, false),
+        ("d_snacks_run15",   15,  25, true),
+        ("d_combo_5",        5,   25, true),
+        ("d_powerups_2",     2,   30, false),
+        ("d_score_200",      200, 30, true),
+        ("d_runs_2",         2,   20, false),
+        ("d_snacks_total40", 40,  35, false),
     };
 
     public static ProgressionSaveData Data
@@ -415,8 +415,29 @@ public static class ProgressionManager
         for (int slot = 0; slot < 3; slot++)
         {
             var def = DailyPool[(startIdx + slot * 2) % DailyPool.Length];
-            d.dailyMissions.Add(new DailyMissionProgress(def.id, def.desc, def.target, def.reward, def.singleRun));
+            d.dailyMissions.Add(new DailyMissionProgress(def.id, LocalizationManager.Get(def.id), def.target, def.reward, def.singleRun));
         }
+    }
+
+    public static string GetDailyMissionDisplayText(DailyMissionProgress dm)
+    {
+        if (dm == null) return string.Empty;
+        string loc = LocalizationManager.Get(dm.missionId);
+        return loc == dm.missionId ? dm.description : loc;
+    }
+
+    public static string GetAchievementTitle(AchievementDefinition ach)
+    {
+        string k = $"ach_{ach.id}_t";
+        string loc = LocalizationManager.Get(k);
+        return loc == k ? ach.title : loc;
+    }
+
+    public static string GetAchievementDescription(AchievementDefinition ach)
+    {
+        string k = $"ach_{ach.id}_d";
+        string loc = LocalizationManager.Get(k);
+        return loc == k ? ach.description : loc;
     }
 
     public static List<DailyMissionProgress> GetDailyMissions()
@@ -771,7 +792,7 @@ public static class ProgressionManager
     public static string GetCurrentMissionDescription()
     {
         int idx = Mathf.Abs(Data.activeMissionIndex) % Missions.Length;
-        return Missions[idx].desc;
+        return LocalizationManager.Get(Missions[idx].key);
     }
 
     public static int GetCurrentMissionReward()
@@ -821,7 +842,7 @@ public static class ProgressionManager
         int missionIdx = Mathf.Abs(d.activeMissionIndex) % Missions.Length;
         bool missionDone = CheckMissionCompleted(missionIdx, finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit);
         int missionBonus = missionDone ? Missions[missionIdx].reward : 0;
-        string missionName = missionDone ? Missions[missionIdx].desc : string.Empty;
+        string missionName = missionDone ? LocalizationManager.Get(Missions[missionIdx].key) : string.Empty;
 
         d.coins += baseCoins + missionBonus;
         d.totalRuns++;
@@ -928,13 +949,13 @@ public static class ProgressionManager
         };
 
         var sb = new System.Text.StringBuilder();
-        sb.Append($"+{totalCoins} Coins  |  Best-Combo: {bestCombo}");
-        if (missionDone) sb.Append($"\nMission +{missionBonus} C");
-        if (dailyBonus > 0) sb.Append($"  |  Tagesziel +{dailyBonus} C");
-        if (achBonus > 0) sb.Append($"  |  Erfolg +{achBonus} C");
+        sb.Append(LocalizationManager.Format("sum_base_fmt", totalCoins, bestCombo));
+        if (missionDone) sb.Append($"\n{LocalizationManager.Format("sum_mission_fmt", missionBonus)}");
+        if (dailyBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_daily_fmt", dailyBonus)}");
+        if (achBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_badge_fmt", achBonus)}");
         if (newlyUnlockedDiff.Count > 0)
         {
-            sb.Append($"\nFREIGESCHALTET: {string.Join(", ", newlyUnlockedDiff)}!");
+            sb.Append($"\n{LocalizationManager.Format("sum_unlocked_fmt", string.Join(", ", newlyUnlockedDiff))}");
         }
 
         if (activeSaveKey == DefaultSaveKey)

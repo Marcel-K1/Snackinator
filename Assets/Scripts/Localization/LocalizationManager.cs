@@ -1,0 +1,229 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum GameLanguage
+{
+    English = 0,
+    German = 1
+}
+
+public static class LocalizationManager
+{
+    public const string LanguagePrefKey = "Snackinator_Language";
+
+    public static event Action<GameLanguage> OnLanguageChanged;
+
+    private static bool loaded;
+    private static GameLanguage currentLanguage = GameLanguage.English;
+
+    private static readonly Dictionary<string, (string en, string de)> Table = new Dictionary<string, (string, string)>
+    {
+        // Main Menu & Navigation
+        { "btn_start",        ("START", "STARTEN") },
+        { "btn_tutorial",     ("TUTORIAL", "TUTORIAL") },
+        { "btn_shop",         ("SHOP", "SHOP") },
+        { "btn_records",      ("RECORDS", "REKORDE") },
+        { "btn_settings",     ("SETTINGS", "EINSTELLUNGEN") },
+        { "btn_quit",         ("QUIT", "BEENDEN") },
+        { "btn_back",         ("BACK", "ZURÜCK") },
+        { "btn_continue",     ("CONTINUE", "WEITER") },
+        { "btn_main_menu",    ("MAIN MENU", "HAUPTMENÜ") },
+        { "btn_play_again",   ("PLAY AGAIN", "ERNEUT SPIELEN") },
+        { "btn_save",         ("SAVE", "SPEICHERN") },
+        { "lbl_record_fmt",   ("BEST: {0}", "REKORD: {0}") },
+        { "lbl_coins_fmt",    ("COINS: {0}", "COINS: {0}") },
+        { "lbl_lang_btn",     ("LANGUAGE: ENGLISH", "SPRACHE: DEUTSCH") },
+        { "lbl_lang_short",   ("EN", "DE") },
+
+        // Settings / Audio
+        { "title_settings",   ("SETTINGS", "EINSTELLUNGEN") },
+        { "lbl_master",       ("MASTER", "GESAMT") },
+        { "lbl_music",        ("MUSIC", "MUSIK") },
+        { "lbl_sfx",          ("SFX", "EFFEKTE") },
+        { "lbl_mute",         ("MUTE ALL", "STUMM") },
+        { "lbl_language",     ("LANGUAGE", "SPRACHE") },
+        { "lbl_controls",     ("CONTROLS: DRAG LEFT / RIGHT OR A / D", "STEUERUNG: LINKS / RECHTS ZIEHEN ODER A / D") },
+
+        // Difficulty
+        { "diff_lock_fmt",    ("{0}\n[AT {1}]", "{0}\n[AB {1}]") },
+
+        // Shop
+        { "title_shop",       ("SHOP & UPGRADES", "SHOP & UPGRADES") },
+        { "hdr_upgrades",     ("UPGRADES", "UPGRADES") },
+        { "hdr_skins",        ("ROBOT & TRAY SKINS", "ROBOTER- & GREIFER-SKINS") },
+        { "hdr_themes",       ("MACHINE THEMES", "AUTOMATEN-THEMES") },
+        { "lbl_active",       ("[ACTIVE]", "[AKTIV]") },
+        { "lbl_select",       ("[EQUIP]", "[WAHL]") },
+        { "lbl_max",          ("MAX", "MAX") },
+        { "shop_mission_fmt", ("MISSION: {0} (+{1} C)", "MISSION: {0} (+{1} C)") },
+        { "upg_plate_max",    ("TRAY WIDTH LV.{0} (MAX)", "GREIFER-BREITE LV.{0} (MAX)") },
+        { "upg_plate_cost",   ("TRAY WIDTH LV.{0} (+8%) — {1} C", "GREIFER-BREITE LV.{0} (+8%) — {1} C") },
+        { "upg_magnet_max",   ("MAGNET TIME LV.{0} (MAX)", "MAGNET-DAUER LV.{0} (MAX)") },
+        { "upg_magnet_cost",  ("MAGNET TIME LV.{0} (+1.5s) — {1} C", "MAGNET-DAUER LV.{0} (+1.5s) — {1} C") },
+        { "upg_bonus_max",    ("BONUS CHANCE LV.{0} (MAX)", "BONUS-CHANCE LV.{0} (MAX)") },
+        { "upg_bonus_cost",   ("BONUS CHANCE LV.{0} (+12%) — {1} C", "BONUS-CHANCE LV.{0} (+12%) — {1} C") },
+
+        // Records / Missions / Achievements
+        { "title_records",    ("RECORDS & BADGES", "REKORDE & ERFOLGE") },
+        { "tab_leaderboard",  ("TOP 5", "BESTENLISTE") },
+        { "tab_missions",     ("MISSIONS", "AUFGABEN") },
+        { "tab_achievements", ("BADGES", "ERFOLGE") },
+        { "lb_empty",         ("No scores saved yet.\nPlay a round and enter your name!", "Noch keine Einträge gespeichert.\nSpiele eine Runde und trage deinen Namen ein!") },
+        { "lb_stats_fmt",     ("RUNS: {0}  |  SNACKS: {1}  |  BADGES: {2}/{3}", "RUNS: {0}  |  SNACKS: {1}  |  ERFOLGE: {2}/{3}") },
+        { "lbl_pts_short",    ("PTS", "PKT") },
+        { "hdr_run_mission",  ("RUN MISSION (+{0} C)", "RUN-MISSION (+{0} C)") },
+        { "hdr_daily",        ("DAILY CHALLENGES", "TAGES-AUFGABEN") },
+
+        // Rotating Missions
+        { "mis_0", ("Catch 20 snacks in one run", "Fange 20 Snacks in einem Run") },
+        { "mis_1", ("Reach an 8x combo", "Erreiche eine 8x Combo") },
+        { "mis_2", ("Score 250 points in one run", "Erziele 250 Punkte in einem Run") },
+        { "mis_3", ("Collect 1 power-up", "Sammle 1 Power-Up ein") },
+        { "mis_4", ("Catch 15 snacks with no hazard", "Fange 15 Snacks ohne Gefahr") },
+
+        // Daily Missions
+        { "d_snacks_run15",   ("Catch 15 snacks in one run", "Fange 15 Snacks in einer Runde") },
+        { "d_combo_5",        ("Reach a 5x combo", "Erreiche eine 5er-Combo") },
+        { "d_powerups_2",     ("Collect 2 bonus items today", "Sammle 2 Bonus-Items heute") },
+        { "d_score_200",      ("Score 200 points in one run", "Erziele 200 Punkte in einer Runde") },
+        { "d_runs_2",         ("Play 2 runs today", "Spiele 2 Runden heute") },
+        { "d_snacks_total40", ("Catch 40 snacks today", "Fange 40 Snacks heute") },
+
+        // Achievements
+        { "ach_first_run_t",   ("FIRST COIN", "ERSTER EINWURF") },
+        { "ach_first_run_d",   ("Play your first run", "Spiele deine erste Runde") },
+        { "ach_snack_50_t",    ("SNACK COLLECTOR", "SNACK-SAMMLER") },
+        { "ach_snack_50_d",    ("Catch 50 snacks total", "Fange 50 Snacks gesamt") },
+        { "ach_combo_5_t",     ("COMBO STARTER", "KOMBO-STARTER") },
+        { "ach_combo_5_d",     ("Reach a 5x combo", "Erreiche eine 5er-Combo") },
+        { "ach_combo_12_t",    ("COMBO MASTER", "KOMBO-MEISTER") },
+        { "ach_combo_12_d",    ("Reach a 12x combo", "Erreiche eine 12er-Combo") },
+        { "ach_fever_first_t", ("OVERDRIVE", "OVERDRIVE") },
+        { "ach_fever_first_d", ("Trigger Fever Mode", "Aktiviere den Fever-Modus") },
+        { "ach_score_250_t",   ("TURBO PILOT", "TURBO-PILOT") },
+        { "ach_score_250_d",   ("Score 250 (unlocks Turbo)", "250 Punkte (Turbo frei)") },
+        { "ach_score_550_t",   ("CHAOS LEGEND", "CHAOS-LEGENDE") },
+        { "ach_score_550_d",   ("Score 550 (unlocks Chaos)", "550 Punkte (Chaos frei)") },
+        { "ach_shop_first_t",  ("UPGRADE PRO", "UPGRADE-PROFI") },
+        { "ach_shop_first_d",  ("Buy 1 upgrade, skin or theme", "Kaufe 1 Upgrade, Skin oder Theme") },
+
+        // Game HUD
+        { "hud_score",        ("SCORE", "SCORE") },
+        { "hud_best",         ("BEST", "BEST") },
+        { "hud_time",         ("TIME", "ZEIT") },
+        { "hud_coins",        ("COINS", "COINS") },
+        { "hud_ready",        ("READY", "BEREIT") },
+        { "hud_pause",        ("PAUSE", "PAUSE") },
+        { "hud_overdrive_fmt",("OVERDRIVE x{0} ({1}s)", "OVERDRIVE x{0} ({1}s)") },
+        { "hud_magnet_fmt",   ("MAGNET ({0}s)", "MAGNET AKTIV ({0}s)") },
+        { "hud_shrink_fmt",   ("MINI TRAY ({0}s)", "KLEINER KORB ({0}s)") },
+        { "hud_skew_fmt",     ("TILTED TRAY ({0}s)", "SCHIEFER KORB ({0}s)") },
+        { "hud_combo_fmt",    ("COMBO {0}  •  x{1}", "COMBO {0}  •  x{1}") },
+        { "hud_tut_banner",   ("DRAG TO CATCH  •  BONUS & MALUS ITEMS EXPLAINED!", "ZIEHE ZUM FANGEN  •  BONUS & MALUS WERDEN ERKLÄRT!") },
+
+        // Floating Texts
+        { "flt_magnet",       ("MAGNET!", "MAGNET!") },
+        { "flt_time",         ("+5s!", "+5s!") },
+        { "flt_fever",        ("FEVER x2!", "FEVER x2!") },
+        { "flt_shrink",       ("MINI TRAY!", "KLEINER KORB!") },
+        { "flt_skew",         ("TILTED!", "SCHIEF!") },
+        { "flt_wake",         ("CATCH!", "FANG!") },
+
+        // Tutorial Popups
+        { "tut_magnet_t", ("SNACK MAGNET", "SNACK-MAGNET") },
+        { "tut_magnet_b", ("Pulls all nearby snacks right onto your tray for a short time!", "Zieht für kurze Zeit alle nahen Snacks direkt auf dein Tablett!") },
+        { "tut_time_t",   ("TIME BONUS (+5s)", "ZEIT-BONUS (+5s)") },
+        { "tut_time_b",   ("Gives you +5 extra seconds and +25 bonus points!", "Schenkt dir +5 Sekunden Extra-Zeit und +25 Bonuspunkte!") },
+        { "tut_hazard_t", ("WATCH OUT: TOXIC CAN!", "ACHTUNG: GAMMELDOSE!") },
+        { "tut_hazard_b", ("Dodge glowing red cans! They break your combo and cost -3s & -15 points.", "Weiche rot glühenden Dosen aus! Sie brechen deine Combo und kosten -3s & -15 Punkte.") },
+        { "tut_fever_t",  ("OVERDRIVE (x2)!", "OVERDRIVE (x2)!") },
+        { "tut_fever_b",  ("Doubles all snack points on top of your combo multiplier!", "Verdoppelt für kurze Zeit alle Snack-Punkte zusätzlich zum Combo-Multiplikator!") },
+        { "tut_shrink_t", ("MALUS: MINI TRAY!", "MALUS: KLEINER KORB!") },
+        { "tut_shrink_b", ("Avoid the clamp icon! It shrinks your catcher tray width temporarily.", "Meide das Klammer-Item! Es verkürzt deinen Greifer/Korb vorübergehend.") },
+        { "tut_skew_t",   ("MALUS: TILTED TRAY!", "MALUS: SCHIEFER KORB!") },
+        { "tut_skew_b",   ("Avoid the tilt icon! It narrows and tilts your tray unevenly for a few seconds.", "Meide das Kipp-Item! Es macht deinen Korb kurzzeitig schmaler und schief.") },
+        { "tut_default_t",("SPECIAL ITEM", "SPEZIAL-ITEM") },
+        { "tut_default_b",("Special item collected!", "Spezial-Item eingesammelt!") },
+
+        // End Screens (Win / Loose)
+        { "win_title",        ("NEW HIGHSCORE!", "NEUER REKORD!") },
+        { "loose_title",      ("SO CLOSE!", "KNAPP DANEBEN!") },
+        { "end_score_fmt",    ("<color=#28E5C0>SCORE: {0}</color>   |   <color=#FFB82E>BEST: {1}</color>", "<color=#28E5C0>PUNKTE: {0}</color>   |   <color=#FFB82E>REKORD: {1}</color>") },
+        { "end_record_fmt",   ("<color=#FFB82E>BEST: {0} PTS</color>", "<color=#FFB82E>REKORD: {0} PKT</color>") },
+        { "end_saved",        ("SAVED TO TOP 5!", "IN BESTENLISTE GESPEICHERT!") },
+        { "end_saved_short",  ("SAVED!", "GESPEICHERT!") },
+        { "end_enter_name",   ("Enter your name for the local Top 5!", "Trage deinen Namen für die lokale Bestenliste ein!") },
+        { "end_name_ph",      ("YOUR NAME...", "DEIN NAME...") },
+        { "end_win_body",     ("Congratulations! You are the new Snackinator!", "Glückwunsch! Du bist der neue Snackinator!") },
+        { "end_loose_body",   ("No new record this time. Try again!", "Dieses Mal kein neuer Rekord. Noch eine Runde!") },
+        { "sum_base_fmt",     ("+{0} Coins  |  Best Combo: {1}", "+{0} Coins  |  Best-Combo: {1}") },
+        { "sum_mission_fmt",  ("Mission +{0} C", "Mission +{0} C") },
+        { "sum_daily_fmt",    ("Daily +{0} C", "Tagesziel +{0} C") },
+        { "sum_badge_fmt",    ("Badge +{0} C", "Erfolg +{0} C") },
+        { "sum_unlocked_fmt", ("UNLOCKED: {0}!", "FREIGESCHALTET: {0}!") },
+    };
+
+    public static GameLanguage CurrentLanguage
+    {
+        get
+        {
+            if (!loaded)
+            {
+                Load();
+            }
+            return currentLanguage;
+        }
+    }
+
+    public static void Load()
+    {
+        loaded = true;
+        int saved = PlayerPrefs.GetInt(LanguagePrefKey, (int)GameLanguage.English);
+        currentLanguage = saved == (int)GameLanguage.German ? GameLanguage.German : GameLanguage.English;
+    }
+
+    public static void SetLanguage(GameLanguage lang)
+    {
+        loaded = true;
+        if (currentLanguage == lang && PlayerPrefs.GetInt(LanguagePrefKey, -1) == (int)lang)
+        {
+            return;
+        }
+        currentLanguage = lang;
+        PlayerPrefs.SetInt(LanguagePrefKey, (int)lang);
+        PlayerPrefs.Save();
+        OnLanguageChanged?.Invoke(currentLanguage);
+    }
+
+    public static void ToggleLanguage()
+    {
+        SetLanguage(CurrentLanguage == GameLanguage.English ? GameLanguage.German : GameLanguage.English);
+    }
+
+    public static string Get(string key)
+    {
+        if (string.IsNullOrEmpty(key))
+        {
+            return string.Empty;
+        }
+        if (Table.TryGetValue(key, out var pair))
+        {
+            return CurrentLanguage == GameLanguage.German ? pair.de : pair.en;
+        }
+        return key;
+    }
+
+    public static string Format(string key, params object[] args)
+    {
+        string template = Get(key);
+        try
+        {
+            return string.Format(template, args);
+        }
+        catch
+        {
+            return template;
+        }
+    }
+}

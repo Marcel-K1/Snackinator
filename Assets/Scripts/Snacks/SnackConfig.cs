@@ -6,7 +6,9 @@ public enum SnackItemType
     Hazard = 1,
     MagnetPowerUp = 2,
     TimeBonusPowerUp = 3,
-    FeverPowerUp = 4
+    FeverPowerUp = 4,
+    ShrinkTrayMalus = 5,
+    SkewTrayMalus = 6
 }
 
 [CreateAssetMenu(fileName = "SnackConfig", menuName = "Snackinator/Snack Config")]
@@ -43,4 +45,6 @@ public class SnackConfig : ScriptableObject
     [Min(0.1f)] public float gravityScale = 3f;
 
     public bool IsHazardItem => isHazard || itemType == SnackItemType.Hazard;
+    public bool IsMalusItem => itemType == SnackItemType.ShrinkTrayMalus || itemType == SnackItemType.SkewTrayMalus;
+    public bool IsNegativeItem => IsHazardItem || IsMalusItem;
 }

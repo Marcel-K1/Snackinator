@@ -70,9 +70,9 @@ public class ArcadeAudioFeedback : MonoBehaviour
             return;
         }
 
-        if (snack.IsHazard)
+        if (snack.IsHazard || snack.ItemType == SnackItemType.ShrinkTrayMalus || snack.ItemType == SnackItemType.SkewTrayMalus)
         {
-            sfxSource.pitch = 1f;
+            sfxSource.pitch = snack.IsHazard ? 1f : 1.18f;
             AudioClip clip = hazardClip != null ? hazardClip : generatedHazard;
             if (clip != null) sfxSource.PlayOneShot(clip, 0.85f);
             return;

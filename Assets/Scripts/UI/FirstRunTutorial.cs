@@ -20,7 +20,7 @@ public class FirstRunTutorial : MonoBehaviour
         }
         if (hintText != null)
         {
-            hintText.text = "ZIEHE ZUM FANGEN  •  BONUS-ITEMS WERDEN ERKLÄRT!";
+            hintText.text = LocalizationManager.Get("hud_tut_banner");
         }
     }
 

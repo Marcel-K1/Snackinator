@@ -11,11 +11,12 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private TextMeshProUGUI keypadMiniDisplayText;
     [SerializeField] private ScoreData scoreData;
 
-    [Header("Feedback Colors (80s Palette)")]
-    [SerializeField] private Color amberColor = new Color(0.961f, 0.651f, 0.137f, 1f);  // #F5A623
-    [SerializeField] private Color turqColor = new Color(0.180f, 0.769f, 0.714f, 1f);   // #2EC4B6
-    [SerializeField] private Color coralColor = new Color(0.910f, 0.365f, 0.290f, 1f);  // #E85D4A
-    [SerializeField] private Color creamColor = new Color(0.949f, 0.914f, 0.847f, 1f);  // #F2E9D8
+    [Header("Feedback Colors (80s Disco Palette)")]
+    [SerializeField] private Color amberColor = new Color(1.000f, 0.722f, 0.180f, 1f);  // #FFB82E
+    [SerializeField] private Color turqColor = new Color(0.157f, 0.898f, 0.753f, 1f);   // #28E5C0
+    [SerializeField] private Color coralColor = new Color(1.000f, 0.353f, 0.306f, 1f);  // #FF5A4E
+    [SerializeField] private Color signalRed = new Color(1.000f, 0.200f, 0.267f, 1f);   // #FF3344
+    [SerializeField] private Color creamColor = new Color(1.000f, 0.957f, 0.839f, 1f);  // #FFF4D6
 
     private float lastDisplayedScore = float.MinValue;
     private int lastStatusKey = int.MinValue;
@@ -24,11 +25,19 @@ public class KeepPlayerScore : MonoBehaviour
     private void OnEnable()
     {
         Snack.OnSnackCaught += HandleSnackCaught;
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
     }
 
     private void OnDisable()
     {
         Snack.OnSnackCaught -= HandleSnackCaught;
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged(GameLanguage lang)
+    {
+        lastStatusKey = int.MinValue;
+        RefreshStatusText();
     }
 
     private void Start()
@@ -74,7 +83,23 @@ public class KeepPlayerScore : MonoBehaviour
         if (snack.IsHazard)
         {
             scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, $"{Mathf.RoundToInt(snack.Points)}  -3s!", coralColor, 1.15f);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, $"{Mathf.RoundToInt(snack.Points)}  -3s!", signalRed, 1.15f);
+            RefreshScoreDisplay();
+            return;
+        }
+
+        if (snack.ItemType == SnackItemType.ShrinkTrayMalus)
+        {
+            scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink"), signalRed, 1.2f);
+            RefreshScoreDisplay();
+            return;
+        }
+
+        if (snack.ItemType == SnackItemType.SkewTrayMalus)
+        {
+            scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew"), amberColor, 1.2f);
             RefreshScoreDisplay();
             return;
         }
@@ -87,13 +112,13 @@ public class KeepPlayerScore : MonoBehaviour
         switch (snack.ItemType)
         {
             case SnackItemType.MagnetPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, "MAGNET!", turqColor, 1.2f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_magnet"), turqColor, 1.2f);
                 break;
             case SnackItemType.TimeBonusPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, "+5s!", amberColor, 1.2f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), amberColor, 1.2f);
                 break;
             case SnackItemType.FeverPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, "FEVER x2!", coralColor, 1.3f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_fever"), coralColor, 1.3f);
                 break;
             default:
                 string msg = mult > 1
@@ -118,16 +143,10 @@ public class KeepPlayerScore : MonoBehaviour
 
     private void RefreshScoreDisplay()
     {
-        if (scoreData == null)
-        {
-            return;
-        }
+        if (scoreData == null) return;
         lastDisplayedScore = scoreData.PlayerScore;
         int roundedScore = Mathf.RoundToInt(lastDisplayedScore);
-        if (currentScore != null)
-        {
-            currentScore.text = roundedScore.ToString();
-        }
+        if (currentScore != null) currentScore.text = roundedScore.ToString();
         if (liveCoinsText != null)
         {
             int estCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
@@ -146,57 +165,56 @@ public class KeepPlayerScore : MonoBehaviour
         int feverSec = cs != null ? Mathf.CeilToInt(cs.FeverTimeRemaining) : 0;
         bool magnet = pu != null && pu.IsMagnetActive;
         int magnetSec = pu != null ? Mathf.CeilToInt(pu.MagnetTimeRemaining) : 0;
+        bool shrink = pu != null && pu.IsShrinkMalusActive;
+        int shrinkSec = pu != null ? Mathf.CeilToInt(pu.ShrinkMalusRemaining) : 0;
+        bool skew = pu != null && pu.IsSkewMalusActive;
+        int skewSec = pu != null ? Mathf.CeilToInt(pu.SkewMalusRemaining) : 0;
 
-        int key = combo + mult * 100 + feverSec * 1000 + magnetSec * 10000 + (fever ? 100000 : 0) + (magnet ? 200000 : 0);
-        if (key == lastStatusKey)
-        {
-            return;
-        }
+        int key = combo + mult * 31 + feverSec * 131 + magnetSec * 1009 + shrinkSec * 4001 + skewSec * 8009
+                  + (fever ? 100000 : 0) + (magnet ? 200000 : 0) + (shrink ? 400000 : 0) + (skew ? 800000 : 0);
+        if (key == lastStatusKey) return;
         lastStatusKey = key;
 
         if (keypadMiniDisplayText != null)
         {
-            if (fever)
-            {
-                keypadMiniDisplayText.text = $"FVR\nx{mult}";
-                keypadMiniDisplayText.color = coralColor;
-            }
-            else if (magnet)
-            {
-                keypadMiniDisplayText.text = $"MAG\n{magnetSec}s";
-                keypadMiniDisplayText.color = turqColor;
-            }
-            else
-            {
-                keypadMiniDisplayText.text = $"x{mult}";
-                keypadMiniDisplayText.color = mult >= 2 ? amberColor : turqColor;
-            }
+            if (shrink) { keypadMiniDisplayText.text = $"SHK\n{shrinkSec}s"; keypadMiniDisplayText.color = signalRed; }
+            else if (skew) { keypadMiniDisplayText.text = $"SKW\n{skewSec}s"; keypadMiniDisplayText.color = amberColor; }
+            else if (fever) { keypadMiniDisplayText.text = $"FVR\nx{mult}"; keypadMiniDisplayText.color = coralColor; }
+            else if (magnet) { keypadMiniDisplayText.text = $"MAG\n{magnetSec}s"; keypadMiniDisplayText.color = turqColor; }
+            else { keypadMiniDisplayText.text = $"x{mult}"; keypadMiniDisplayText.color = mult >= 2 ? amberColor : turqColor; }
         }
 
-        if (comboStatusText == null)
-        {
-            return;
-        }
+        if (comboStatusText == null) return;
 
-        if (fever)
+        if (shrink)
         {
-            comboStatusText.text = $"OVERDRIVE x{mult}  ({feverSec}s)";
+            comboStatusText.text = LocalizationManager.Format("hud_shrink_fmt", shrinkSec);
+            comboStatusText.color = signalRed;
+        }
+        else if (skew)
+        {
+            comboStatusText.text = LocalizationManager.Format("hud_skew_fmt", skewSec);
+            comboStatusText.color = amberColor;
+        }
+        else if (fever)
+        {
+            comboStatusText.text = LocalizationManager.Format("hud_overdrive_fmt", mult, feverSec);
             comboStatusText.color = coralColor;
         }
         else if (magnet)
         {
-            comboStatusText.text = $"MAGNET AKTIV  ({magnetSec}s)";
+            comboStatusText.text = LocalizationManager.Format("hud_magnet_fmt", magnetSec);
             comboStatusText.color = turqColor;
         }
         else if (combo >= 2)
         {
-            comboStatusText.text = $"COMBO {combo}  •  x{mult}";
+            comboStatusText.text = LocalizationManager.Format("hud_combo_fmt", combo, mult);
             comboStatusText.color = amberColor;
         }
         else
         {
-            comboStatusText.text = "BEREIT";
-            comboStatusText.color = new Color(creamColor.r, creamColor.g, creamColor.b, 0.42f);
+            comboStatusText.text = LocalizationManager.Get("hud_ready");
+            comboStatusText.color = new Color(creamColor.r, creamColor.g, creamColor.b, 0.50f);
         }
     }
 }

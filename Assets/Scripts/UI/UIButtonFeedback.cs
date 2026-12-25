@@ -68,18 +68,15 @@ public class UIButtonFeedback : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
         if (sharedUiAudioSource == null)
         {
-            var go = GameObject.Find("Audio Source");
-            if (go != null)
-            {
-                sharedUiAudioSource = go.GetComponent<AudioSource>();
-            }
-            if (sharedUiAudioSource == null)
-            {
-                var uiGo = new GameObject("UIButtonAudio");
-                DontDestroyOnLoad(uiGo);
-                sharedUiAudioSource = uiGo.AddComponent<AudioSource>();
-                sharedUiAudioSource.playOnAwake = false;
-            }
+            var uiGo = new GameObject("UIButtonAudio");
+            DontDestroyOnLoad(uiGo);
+            sharedUiAudioSource = uiGo.AddComponent<AudioSource>();
+            sharedUiAudioSource.playOnAwake = false;
+            sharedUiAudioSource.loop = false;
+        }
+        if (sharedUiAudioSource.outputAudioMixerGroup == null)
+        {
+            sharedUiAudioSource.outputAudioMixerGroup = AudioSettingsManager.GetEffectsMixerGroup();
         }
         sharedUiAudioSource.PlayOneShot(clickSound, clickVolume);
     }

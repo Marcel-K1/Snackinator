@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-    [DefaultExecutionOrder(-5)]
+[DefaultExecutionOrder(-5)]
 public class BonusTutorialManager : MonoBehaviour
 {
     public const string TutorialModeKey = "Snackinator_TutorialMode";
@@ -31,17 +31,13 @@ public class BonusTutorialManager : MonoBehaviour
     private readonly HashSet<SnackItemType> explainedTypes = new HashSet<SnackItemType>();
 
     public bool IsPanelOpen { get; private set; }
-
     public bool HasExplained(SnackItemType type) => explainedTypes.Contains(type);
 
     private void Awake()
     {
         Instance = this;
         IsPanelOpen = false;
-        if (tutorialPanel != null)
-        {
-            tutorialPanel.SetActive(false);
-        }
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
     }
 
     private void OnEnable()
@@ -56,25 +52,16 @@ public class BonusTutorialManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this)
-        {
-            Instance = null;
-        }
+        if (Instance == this) Instance = null;
         IsPanelOpen = false;
     }
 
     private void HandleSnackCaught(Snack snack)
     {
-        if (snack == null || !IsTutorialEnabled)
-        {
-            return;
-        }
+        if (snack == null || !IsTutorialEnabled) return;
 
         SnackItemType type = snack.ItemType;
-        if (type == SnackItemType.Regular || explainedTypes.Contains(type))
-        {
-            return;
-        }
+        if (type == SnackItemType.Regular || explainedTypes.Contains(type)) return;
 
         explainedTypes.Add(type);
         ShowPanelFor(type, snack.GetComponent<SpriteRenderer>()?.sprite);
@@ -82,40 +69,35 @@ public class BonusTutorialManager : MonoBehaviour
 
     private void ShowPanelFor(SnackItemType type, Sprite icon)
     {
-        string title;
-        string body;
-        Color titleColor;
+        string titleKey = "tut_default_t";
+        string bodyKey = "tut_default_b";
+        Color titleColor = new Color(1.000f, 0.722f, 0.180f);
 
         switch (type)
         {
             case SnackItemType.MagnetPowerUp:
-                title = "SNACK-MAGNET";
-                body = "Zieht für kurze Zeit automatisch alle nahen Snacks direkt auf dein Tablett!";
-                titleColor = new Color(0.180f, 0.769f, 0.714f); // #2EC4B6
+                titleKey = "tut_magnet_t"; bodyKey = "tut_magnet_b";
+                titleColor = new Color(0.157f, 0.898f, 0.753f); // Mint
                 break;
-
             case SnackItemType.TimeBonusPowerUp:
-                title = "ZEIT-BONUS (+5s)";
-                body = "Schenkt dir +5 Sekunden Extra-Zeit und +25 Bonuspunkte für einen höheren Rekord!";
-                titleColor = new Color(0.961f, 0.651f, 0.137f); // #F5A623
+                titleKey = "tut_time_t"; bodyKey = "tut_time_b";
+                titleColor = new Color(1.000f, 0.722f, 0.180f); // Amber
                 break;
-
             case SnackItemType.Hazard:
-                title = "ACHTUNG: GAMMELDOSE!";
-                body = "Weiche rot glühenden Dosen aus! Sie brechen deine Combo und kosten -3s & -15 Punkte.";
-                titleColor = new Color(0.910f, 0.365f, 0.290f); // #E85D4A
+                titleKey = "tut_hazard_t"; bodyKey = "tut_hazard_b";
+                titleColor = new Color(1.000f, 0.200f, 0.267f); // Signal Red
                 break;
-
             case SnackItemType.FeverPowerUp:
-                title = "OVERDRIVE (x2)!";
-                body = "Verdoppelt für kurze Zeit alle Snack-Punkte zusätzlich zum Combo-Multiplikator!";
-                titleColor = new Color(0.961f, 0.651f, 0.137f); // #F5A623
+                titleKey = "tut_fever_t"; bodyKey = "tut_fever_b";
+                titleColor = new Color(1.000f, 0.353f, 0.306f); // Coral
                 break;
-
-            default:
-                title = "BONUS-ITEM";
-                body = "Spezial-Item eingesammelt!";
-                titleColor = new Color(1f, 0.85f, 0.25f);
+            case SnackItemType.ShrinkTrayMalus:
+                titleKey = "tut_shrink_t"; bodyKey = "tut_shrink_b";
+                titleColor = new Color(1.000f, 0.200f, 0.267f); // Signal Red
+                break;
+            case SnackItemType.SkewTrayMalus:
+                titleKey = "tut_skew_t"; bodyKey = "tut_skew_b";
+                titleColor = new Color(1.000f, 0.722f, 0.180f); // Amber
                 break;
         }
 
@@ -127,28 +109,22 @@ public class BonusTutorialManager : MonoBehaviour
         }
         if (titleText != null)
         {
-            titleText.text = title;
+            titleText.text = LocalizationManager.Get(titleKey);
             titleText.color = titleColor;
         }
         if (bodyText != null)
         {
-            bodyText.text = body;
+            bodyText.text = LocalizationManager.Get(bodyKey);
         }
 
         IsPanelOpen = true;
         Time.timeScale = 0f;
-        if (tutorialPanel != null)
-        {
-            tutorialPanel.SetActive(true);
-        }
+        if (tutorialPanel != null) tutorialPanel.SetActive(true);
     }
 
     public void ContinueGame()
     {
-        if (tutorialPanel != null)
-        {
-            tutorialPanel.SetActive(false);
-        }
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
         IsPanelOpen = false;
         if (pauseMenu == null || !pauseMenu.GameIsPaused)
         {

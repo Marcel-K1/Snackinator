@@ -13,15 +13,20 @@ public class TimerController : MonoBehaviour
     [SerializeField] public AutomaticMovement speedControlArm;
     [SerializeField] public PlayerMovement speedControlPlayer;
 
-    [Header("Round Settings & Gradual Arm Ramp")]
+    [Header("Round Settings & Strong Arm Speed Ramp")]
     [SerializeField] private float roundDuration = 60f;
-    [SerializeField] private float armStartSpeedMultiplier = 1.04f;
-    [SerializeField] private float armEndSpeedMultiplier = 1.46f;
-    [SerializeField] private AnimationCurve armSpeedRampCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    [SerializeField] private float armStartSpeedMultiplier = 1.00f;
+    [SerializeField] private float armEndSpeedMultiplier = 2.08f;
+    [SerializeField] private AnimationCurve armSpeedRampCurve = new AnimationCurve(
+        new Keyframe(0.00f, 0.00f),
+        new Keyframe(0.25f, 0.18f),
+        new Keyframe(0.60f, 0.52f),
+        new Keyframe(0.85f, 0.82f),
+        new Keyframe(1.00f, 1.00f));
 
     [Header("Timer Display Palette")]
-    [SerializeField] private Color normalTimeColor = new Color(0.949f, 0.914f, 0.847f, 1f); // #F2E9D8
-    [SerializeField] private Color urgentTimeColor = new Color(0.910f, 0.365f, 0.290f, 1f); // #E85D4A
+    [SerializeField] private Color normalTimeColor = new Color(1.000f, 0.957f, 0.839f, 1f); // #FFF4D6
+    [SerializeField] private Color urgentTimeColor = new Color(1.000f, 0.200f, 0.267f, 1f); // #FF3344
     [SerializeField] private float urgentThresholdSeconds = 10f;
 
     private bool timerGoing;

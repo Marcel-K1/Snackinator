@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182b9af227c681e67b35e6b2f87491f5, type: 3}
+  m_Name: SkewMalusConfig
+  m_EditorClassIdentifier: Snackinator.Runtime::SnackConfig
+  snackId: skew_malus
+  displayName: Tilted Tray
+  prefab: {fileID: 8868212904135818119, guid: f906e8d9da40852d880efbc232fcd9d8, type: 3}
+  itemType: 6
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  points: -5
+  isHazard: 0
+  timeDelta: 0
+  effectDuration: 6
+  poolSize: 2
+  spawnY: 10.6
+  minX: -7.6
+  maxX: 4.6
+  startDelay: 8.5
+  minSpawnInterval: 11
+  maxSpawnInterval: 16
+  hoverDelay: 0.25
+  gravityScale: 2.4

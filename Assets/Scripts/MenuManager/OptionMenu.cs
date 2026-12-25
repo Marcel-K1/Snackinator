@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -5,33 +6,96 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class OptionMenu : MonoBehaviour
 {
-    private const string MasterVolKey = "PlayerMasterVolumeLinear";
-    private const string MusicVolKey = "PlayerMusicVolumeLinear";
-    private const string EffectsVolKey = "PlayerEffectsVolumeLinear";
-    private const float DefaultLinearVolume = 0.8f;
-
+    [Header("Audio Mixer & Controls")]
     [SerializeField] private AudioMixer m_masterMixer;
     [SerializeField] private Slider m_masterVolumeSlider;
     [SerializeField] private Slider m_musicVolumeSlider;
     [SerializeField] private Slider m_effectsVolumeSlider;
+    [SerializeField] private Toggle m_muteToggle;
 
-    private float m_savedMasterDb;
-    private float m_savedMusicDb;
-    private float m_savedEffectsDb;
+    [Header("Language Toggle")]
+    [SerializeField] private Button m_languageButton;
+    [SerializeField] private TextMeshProUGUI m_languageButtonLabel;
+
+    [Header("SFX Slider Preview")]
+    [SerializeField] private float sfxPreviewCooldown = 0.16f;
+
+    private float lastSfxPreviewTime = -10f;
+    private bool runtimeListenersBound;
+
+    private void Awake()
+    {
+        if (m_masterMixer != null)
+        {
+            AudioSettingsManager.RegisterMixer(m_masterMixer);
+        }
+        BindRuntimeListenersOnce();
+    }
+
+    private void OnEnable()
+    {
+        if (m_masterMixer != null)
+        {
+            AudioSettingsManager.RegisterMixer(m_masterMixer);
+        }
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+        SyncControlsFromSettings();
+    }
 
     private void Start()
     {
-        float master = PlayerPrefs.GetFloat(MasterVolKey, DefaultLinearVolume);
-        float music = PlayerPrefs.GetFloat(MusicVolKey, DefaultLinearVolume);
-        float effects = PlayerPrefs.GetFloat(EffectsVolKey, DefaultLinearVolume);
+        SyncControlsFromSettings();
+        AudioSettingsManager.ApplyAllToMixer();
+    }
 
-        SetupSlider(m_masterVolumeSlider, master);
-        SetupSlider(m_musicVolumeSlider, music);
-        SetupSlider(m_effectsVolumeSlider, effects);
+    private void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
 
-        ApplyMixerDb("MasterVolume", LinearToDb(master));
-        ApplyMixerDb("MusicVolume", LinearToDb(music));
-        ApplyMixerDb("EffectsVolume", LinearToDb(effects));
+    private void BindRuntimeListenersOnce()
+    {
+        if (runtimeListenersBound)
+        {
+            return;
+        }
+        runtimeListenersBound = true;
+
+        // Clear duplicate persistent/runtime sync safely by adding idempotent wrappers
+        if (m_masterVolumeSlider != null)
+        {
+            m_masterVolumeSlider.minValue = 0.0001f;
+            m_masterVolumeSlider.maxValue = 1f;
+            m_masterVolumeSlider.onValueChanged.AddListener(ChangeMasterVolume);
+        }
+        if (m_musicVolumeSlider != null)
+        {
+            m_musicVolumeSlider.minValue = 0.0001f;
+            m_musicVolumeSlider.maxValue = 1f;
+            m_musicVolumeSlider.onValueChanged.AddListener(ChangeMusicVolume);
+        }
+        if (m_effectsVolumeSlider != null)
+        {
+            m_effectsVolumeSlider.minValue = 0.0001f;
+            m_effectsVolumeSlider.maxValue = 1f;
+            m_effectsVolumeSlider.onValueChanged.AddListener(ChangeEffectVolume);
+        }
+        if (m_muteToggle != null)
+        {
+            m_muteToggle.onValueChanged.AddListener(MuteMaster);
+        }
+    }
+
+    public void SyncControlsFromSettings()
+    {
+        SetupSlider(m_masterVolumeSlider, AudioSettingsManager.MasterVolume);
+        SetupSlider(m_musicVolumeSlider, AudioSettingsManager.MusicVolume);
+        SetupSlider(m_effectsVolumeSlider, AudioSettingsManager.EffectsVolume);
+        if (m_muteToggle != null)
+        {
+            m_muteToggle.SetIsOnWithoutNotify(AudioSettingsManager.IsMuted);
+        }
+        RefreshLanguageLabel();
     }
 
     private static void SetupSlider(Slider slider, float linearValue)
@@ -54,123 +118,78 @@ public class OptionMenu : MonoBehaviour
         return Mathf.Clamp(value, 0.0001f, 1f);
     }
 
-    private static float LinearToDb(float linear)
-    {
-        return Mathf.Log10(Mathf.Clamp(linear, 0.0001f, 1f)) * 20f;
-    }
-
-    private void ApplyMixerDb(string parameterName, float db)
-    {
-        if (m_masterMixer != null)
-        {
-            m_masterMixer.SetFloat(parameterName, db);
-        }
-    }
-
     public void ChangeMasterVolume(float value)
     {
-        float linear = ToLinear(value, m_masterVolumeSlider);
-        PlayerPrefs.SetFloat(MasterVolKey, linear);
-        PlayerPrefs.Save();
-        ApplyMixerDb("MasterVolume", LinearToDb(linear));
+        AudioSettingsManager.SetMasterVolume(ToLinear(value, m_masterVolumeSlider));
     }
 
     public void SetMasterVolumeSlider()
     {
-        float linear = PlayerPrefs.GetFloat(MasterVolKey, DefaultLinearVolume);
-        SetupSlider(m_masterVolumeSlider, linear);
+        SetupSlider(m_masterVolumeSlider, AudioSettingsManager.MasterVolume);
     }
 
     public void ChangeMusicVolume(float value)
     {
-        float linear = ToLinear(value, m_musicVolumeSlider);
-        PlayerPrefs.SetFloat(MusicVolKey, linear);
-        PlayerPrefs.Save();
-        ApplyMixerDb("MusicVolume", LinearToDb(linear));
+        AudioSettingsManager.SetMusicVolume(ToLinear(value, m_musicVolumeSlider));
     }
 
     public void SetMusicVolumeSlider()
     {
-        float linear = PlayerPrefs.GetFloat(MusicVolKey, DefaultLinearVolume);
-        SetupSlider(m_musicVolumeSlider, linear);
+        SetupSlider(m_musicVolumeSlider, AudioSettingsManager.MusicVolume);
     }
 
     public void ChangeEffectVolume(float value)
     {
-        float linear = ToLinear(value, m_effectsVolumeSlider);
-        PlayerPrefs.SetFloat(EffectsVolKey, linear);
-        PlayerPrefs.Save();
-        ApplyMixerDb("EffectsVolume", LinearToDb(linear));
+        AudioSettingsManager.SetEffectsVolume(ToLinear(value, m_effectsVolumeSlider));
 
-        if (TryGetComponent(out AudioSource snackEffect))
+        if (Time.unscaledTime - lastSfxPreviewTime >= sfxPreviewCooldown)
         {
-            snackEffect.Play();
+            lastSfxPreviewTime = Time.unscaledTime;
+            if (TryGetComponent(out AudioSource snackEffect) && snackEffect.clip != null)
+            {
+                snackEffect.PlayOneShot(snackEffect.clip, 0.65f);
+            }
         }
     }
 
     public void SetEffectsVolumeSlider()
     {
-        float linear = PlayerPrefs.GetFloat(EffectsVolKey, DefaultLinearVolume);
-        SetupSlider(m_effectsVolumeSlider, linear);
+        SetupSlider(m_effectsVolumeSlider, AudioSettingsManager.EffectsVolume);
     }
 
     public void MuteMaster(bool mute)
     {
-        if (m_masterMixer == null)
-        {
-            return;
-        }
-        if (mute)
-        {
-            if (m_masterMixer.GetFloat("MasterVolume", out float volume))
-            {
-                m_savedMasterDb = volume;
-            }
-            m_masterMixer.SetFloat("MasterVolume", -80f);
-        }
-        else
-        {
-            m_masterMixer.SetFloat("MasterVolume", m_savedMasterDb);
-        }
+        AudioSettingsManager.SetMuted(mute);
     }
 
     public void MuteMusic(bool mute)
     {
-        if (m_masterMixer == null)
-        {
-            return;
-        }
-        if (mute)
-        {
-            if (m_masterMixer.GetFloat("MusicVolume", out float volume))
-            {
-                m_savedMusicDb = volume;
-            }
-            m_masterMixer.SetFloat("MusicVolume", -80f);
-        }
-        else
-        {
-            m_masterMixer.SetFloat("MusicVolume", m_savedMusicDb);
-        }
+        AudioSettingsManager.SetMusicVolume(mute ? 0.0001f : AudioSettingsManager.DefaultMusic);
+        SetupSlider(m_musicVolumeSlider, AudioSettingsManager.MusicVolume);
     }
 
     public void MuteEffects(bool mute)
     {
-        if (m_masterMixer == null)
+        AudioSettingsManager.SetEffectsVolume(mute ? 0.0001f : AudioSettingsManager.DefaultEffects);
+        SetupSlider(m_effectsVolumeSlider, AudioSettingsManager.EffectsVolume);
+    }
+
+    public void ToggleLanguage()
+    {
+        LocalizationManager.ToggleLanguage();
+        RefreshLanguageLabel();
+    }
+
+    private void HandleLanguageChanged(GameLanguage lang)
+    {
+        RefreshLanguageLabel();
+    }
+
+    private void RefreshLanguageLabel()
+    {
+        if (m_languageButtonLabel != null)
         {
-            return;
-        }
-        if (mute)
-        {
-            if (m_masterMixer.GetFloat("EffectsVolume", out float volume))
-            {
-                m_savedEffectsDb = volume;
-            }
-            m_masterMixer.SetFloat("EffectsVolume", -80f);
-        }
-        else
-        {
-            m_masterMixer.SetFloat("EffectsVolume", m_savedEffectsDb);
+            m_languageButtonLabel.text = LocalizationManager.Get("lbl_lang_btn");
         }
     }
 }

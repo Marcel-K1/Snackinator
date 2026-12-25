@@ -6,15 +6,35 @@ public class PowerUpController : MonoBehaviour
 
     public static PowerUpController Instance { get; private set; }
 
+    [Header("Magnet Settings")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private float magnetRadius = 9f;
     [SerializeField] private float magnetPullSpeed = 24f;
 
+    [Header("Tray-Length Malus Tuning (Inspector)")]
+    [Range(0.35f, 0.9f)] [SerializeField] private float shrinkWidthMultiplier = 0.56f;
+    [Min(1f)] [SerializeField] private float shrinkDefaultDuration = 6.5f;
+    [Range(0.45f, 0.95f)] [SerializeField] private float skewWidthMultiplier = 0.72f;
+    [Range(4f, 25f)] [SerializeField] private float skewTiltDegrees = 14f;
+    [Min(1f)] [SerializeField] private float skewDefaultDuration = 6.0f;
+    [Min(2f)] [SerializeField] private float trayMorphLerpSpeed = 9.0f;
+
     private float magnetTimeRemaining;
+    private float shrinkTimeRemaining;
+    private float skewTimeRemaining;
+    private float skewSign = 1f;
+    private float currentTrayWidthMult = 1f;
+    private float currentTrayTiltDeg = 0f;
     private AutomaticMovement armMovement;
 
     public bool IsMagnetActive => magnetTimeRemaining > 0f;
     public float MagnetTimeRemaining => magnetTimeRemaining;
+    public bool IsShrinkMalusActive => shrinkTimeRemaining > 0f;
+    public float ShrinkMalusRemaining => shrinkTimeRemaining;
+    public bool IsSkewMalusActive => skewTimeRemaining > 0f;
+    public float SkewMalusRemaining => skewTimeRemaining;
+    public float CurrentTrayWidthMultiplier => currentTrayWidthMult;
+    public float CurrentTrayTiltDeg => currentTrayTiltDeg;
 
     private void Awake()
     {
@@ -22,10 +42,7 @@ public class PowerUpController : MonoBehaviour
         if (playerTransform == null)
         {
             var pm = FindAnyObjectByType<PlayerMovement>();
-            if (pm != null)
-            {
-                playerTransform = pm.transform;
-            }
+            if (pm != null) playerTransform = pm.transform;
         }
         if (playerTransform != null)
         {
@@ -45,10 +62,7 @@ public class PowerUpController : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this)
-        {
-            Instance = null;
-        }
+        if (Instance == this) Instance = null;
     }
 
     private void Update()
@@ -58,10 +72,19 @@ public class PowerUpController : MonoBehaviour
             return;
         }
 
-        if (magnetTimeRemaining > 0f)
-        {
-            magnetTimeRemaining = Mathf.Max(0f, magnetTimeRemaining - Time.deltaTime);
-        }
+        float dt = Time.deltaTime;
+        if (magnetTimeRemaining > 0f) magnetTimeRemaining = Mathf.Max(0f, magnetTimeRemaining - dt);
+        if (shrinkTimeRemaining > 0f) shrinkTimeRemaining = Mathf.Max(0f, shrinkTimeRemaining - dt);
+        if (skewTimeRemaining > 0f) skewTimeRemaining = Mathf.Max(0f, skewTimeRemaining - dt);
+
+        float targetWidth = 1f;
+        if (IsShrinkMalusActive) targetWidth = Mathf.Min(targetWidth, shrinkWidthMultiplier);
+        if (IsSkewMalusActive) targetWidth = Mathf.Min(targetWidth, skewWidthMultiplier);
+        float targetTilt = IsSkewMalusActive ? skewTiltDegrees * skewSign : 0f;
+
+        float blend = Mathf.Clamp01(dt * trayMorphLerpSpeed);
+        currentTrayWidthMult = Mathf.Lerp(currentTrayWidthMult, targetWidth, blend);
+        currentTrayTiltDeg = Mathf.Lerp(currentTrayTiltDeg, targetTilt, blend);
     }
 
     private void FixedUpdate()
@@ -113,17 +136,22 @@ public class PowerUpController : MonoBehaviour
                 break;
 
             case SnackItemType.TimeBonusPowerUp:
+            case SnackItemType.Hazard:
                 if (Mathf.Abs(snack.Config.timeDelta) > 0.01f)
                 {
                     TimerController.instance?.AddTime(snack.Config.timeDelta);
                 }
                 break;
 
-            case SnackItemType.Hazard:
-                if (Mathf.Abs(snack.Config.timeDelta) > 0.01f)
-                {
-                    TimerController.instance?.AddTime(snack.Config.timeDelta);
-                }
+            case SnackItemType.ShrinkTrayMalus:
+                float shDur = snack.Config.effectDuration > 0f ? snack.Config.effectDuration : shrinkDefaultDuration;
+                shrinkTimeRemaining = Mathf.Max(shrinkTimeRemaining, shDur);
+                break;
+
+            case SnackItemType.SkewTrayMalus:
+                float skDur = snack.Config.effectDuration > 0f ? snack.Config.effectDuration : skewDefaultDuration;
+                skewSign = Random.value < 0.5f ? -1f : 1f;
+                skewTimeRemaining = Mathf.Max(skewTimeRemaining, skDur);
                 break;
         }
     }

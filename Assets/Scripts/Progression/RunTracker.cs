@@ -106,7 +106,7 @@ public class RunTracker : MonoBehaviour
             return;
         }
 
-        if (snack.IsHazard)
+        if (snack.IsHazard || (snack.Config != null && snack.Config.IsMalusItem))
         {
             HazardsHit++;
         }
