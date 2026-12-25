@@ -88,4 +88,47 @@ public class LocalizationAndAudioTests
         Assert.IsNotNull(shrink.prefab);
         Assert.IsNotNull(skew.prefab);
     }
+
+    [Test]
+    public void SnackConfigs_SnapToCalibratedShelvesAndMalusHaveZeroScorePenalty()
+    {
+        float[] expectedShelves = { 13.55f, 8.55f, 3.45f, -1.60f, -6.70f };
+        string[] guids = AssetDatabase.FindAssets("t:SnackConfig", new[] { "Assets/Data/Snacks" });
+        Assert.AreEqual(10, guids.Length);
+
+        foreach (string guid in guids)
+        {
+            var cfg = AssetDatabase.LoadAssetAtPath<SnackConfig>(AssetDatabase.GUIDToAssetPath(guid));
+            Assert.IsNotNull(cfg);
+            Assert.LessOrEqual(cfg.hoverDelay, 0.05f, $"{cfg.snackId} hoverDelay too high");
+
+            bool matched = false;
+            foreach (float sy in expectedShelves)
+            {
+                if (Mathf.Abs(cfg.spawnY - sy) < 0.05f) matched = true;
+            }
+            Assert.IsTrue(matched, $"{cfg.snackId} spawnY {cfg.spawnY} not on a calibrated shelf");
+
+            if (cfg.IsMalusItem)
+            {
+                Assert.AreEqual(0f, cfg.points, $"{cfg.snackId} should show clear non-numeric malus feedback");
+            }
+        }
+    }
+
+    [Test]
+    public void ClarityAndMalusKeys_ExistInEnglishAndGerman()
+    {
+        string[] keys = { "flt_hazard_fmt", "flt_shrink_2l", "flt_skew_2l", "hud_run_coins", "info_coins_vs_score", "shop_coins_hint", "sum_breakdown_fmt" };
+        foreach (GameLanguage lang in new[] { GameLanguage.English, GameLanguage.German })
+        {
+            LocalizationManager.SetLanguage(lang);
+            foreach (string k in keys)
+            {
+                string val = LocalizationManager.Get(k);
+                Assert.AreNotEqual(k, val, $"Missing {lang} localization for {k}");
+                Assert.IsFalse(string.IsNullOrWhiteSpace(val));
+            }
+        }
+    }
 }

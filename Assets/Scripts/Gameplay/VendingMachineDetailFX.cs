@@ -111,6 +111,7 @@ public class VendingMachineDetailFX : MonoBehaviour
         bool isFever = ComboSystem.Instance != null && ComboSystem.Instance.IsFeverActive;
         int combo = ComboSystem.Instance != null ? ComboSystem.Instance.CurrentCombo : 0;
         float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
+        float energy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0f;
 
         // Player column 0..2 mapped to subtle keypad highlight
         int activeCol = 1;
@@ -120,7 +121,7 @@ public class VendingMachineDetailFX : MonoBehaviour
             activeCol = Mathf.Clamp(Mathf.FloorToInt(norm * 3f), 0, 2);
         }
 
-        // 1. Keypad 3x4 lights
+        // 1. Keypad 3x4 lights coupled to music energy/beats + column highlight + catch ripples
         if (keypadKeys != null && keyFlashes != null)
         {
             for (int i = 0; i < keypadKeys.Length; i++)
@@ -130,19 +131,25 @@ public class VendingMachineDetailFX : MonoBehaviour
 
                 keyFlashes[i] = Mathf.Max(0f, keyFlashes[i] - dt * (flashDecaySpeed * 1.15f));
                 int col = i % 3;
-                float baseGlow = (col == activeCol) ? 0.24f : 0.05f;
-                Color c = (col == activeCol) ? turqColor : amberColor;
+                float musicWave = 0.5f + 0.5f * Mathf.Sin(t * 4.2f + i * 0.7f);
+                float baseGlow = (col == activeCol)
+                    ? (0.34f + energy * 0.28f + beat * 0.30f)
+                    : (0.08f + energy * 0.20f * musicWave + beat * 0.16f);
+                Color neonAccent = MusicReactiveVendingLEDs.Instance != null
+                    ? MusicReactiveVendingLEDs.Instance.EvaluateDisco(Mathf.Repeat(t * 0.28f + i * 0.08f, 1f))
+                    : amberColor;
+                Color c = (col == activeCol) ? turqColor : neonAccent;
 
                 if (hazardFlash > 0.05f)
                 {
                     c = coralColor;
-                    baseGlow = Mathf.Max(baseGlow, hazardFlash * 0.72f);
+                    baseGlow = Mathf.Max(baseGlow, hazardFlash * 0.80f);
                 }
                 else if (isFever)
                 {
                     float chase = 0.5f + 0.5f * Mathf.Sin(t * 8.5f - i * 0.65f);
                     c = Color.Lerp(amberColor, coralColor, chase);
-                    baseGlow = Mathf.Max(baseGlow, 0.22f + chase * 0.45f);
+                    baseGlow = Mathf.Max(baseGlow, 0.28f + chase * 0.52f);
                 }
 
                 float finalA = Mathf.Clamp01(baseGlow + keyFlashes[i] * 0.72f);

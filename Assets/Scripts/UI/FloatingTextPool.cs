@@ -10,7 +10,8 @@ public class FloatingTextPool : MonoBehaviour
     [SerializeField] private TMP_FontAsset fontAsset;
     [SerializeField] private int poolSize = 16;
     [SerializeField] private float floatDistance = 120f;
-    [SerializeField] private float duration = 0.75f;
+    [SerializeField] private float duration = 0.90f;
+    [SerializeField] private float minVerticalSpacingPx = 76f;
 
     private class PopupItem
     {
@@ -63,17 +64,20 @@ public class FloatingTextPool : MonoBehaviour
             go.SetActive(false);
 
             var rect = go.GetComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(360f, 80f);
+            rect.sizeDelta = new Vector2(520f, 130f);
 
             var tmp = go.GetComponent<TextMeshProUGUI>();
             if (fontAsset != null)
             {
                 tmp.font = fontAsset;
             }
-            tmp.fontSize = 48f;
+            tmp.fontSize = 38f;
+            tmp.lineSpacing = -8f;
             tmp.alignment = TextAlignmentOptions.Center;
             tmp.raycastTarget = false;
-            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.textWrappingMode = TextWrappingModes.Normal;
+            tmp.outlineWidth = 0.22f;
+            tmp.outlineColor = new Color(0.05f, 0.08f, 0.11f, 1f);
 
             pool.Add(new PopupItem
             {
@@ -109,6 +113,24 @@ public class FloatingTextPool : MonoBehaviour
 
         Camera eventCam = targetCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : mainCam;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPoint, eventCam, out Vector2 localPos);
+
+        // Anti-overlap stagger so two simultaneous popups never collide into unreadable text like "-23-12"
+        for (int pass = 0; pass < 4; pass++)
+        {
+            bool nudged = false;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                PopupItem other = pool[i];
+                if (!other.active || other == item) continue;
+                Vector2 diff = other.rect.anchoredPosition - localPos;
+                if (Mathf.Abs(diff.x) < 210f && Mathf.Abs(diff.y) < minVerticalSpacingPx)
+                {
+                    localPos.y += minVerticalSpacingPx;
+                    nudged = true;
+                }
+            }
+            if (!nudged) break;
+        }
 
         item.startPos = localPos;
         item.baseColor = color;

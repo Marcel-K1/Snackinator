@@ -8,6 +8,7 @@ public class RunTracker : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private SpriteRenderer playerSprite;
     [SerializeField] private SpriteRenderer vendingMachineRenderer;
+    [Range(0.3f, 1f)] [SerializeField] private float baseDarknessFactor = 0.72f;
 
     public int SnacksCaught { get; private set; }
     public int PowerUpsCaught { get; private set; }
@@ -87,7 +88,12 @@ public class RunTracker : MonoBehaviour
 
         if (vendingMachineRenderer != null)
         {
-            vendingMachineRenderer.color = ProgressionManager.GetSelectedMachineTheme().machineTint;
+            Color themeTint = ProgressionManager.GetSelectedMachineTheme().machineTint;
+            vendingMachineRenderer.color = new Color(
+                themeTint.r * baseDarknessFactor,
+                themeTint.g * baseDarknessFactor,
+                themeTint.b * baseDarknessFactor,
+                1f);
         }
     }
 

@@ -17,16 +17,16 @@ MonoBehaviour:
   prefab: {fileID: 8868212904135818119, guid: 53a3643123d1f41c891337f779444162, type: 3}
   itemType: 5
   tintColor: {r: 1, g: 1, b: 1, a: 1}
-  points: -5
+  points: 0
   isHazard: 0
   timeDelta: 0
   effectDuration: 6.5
   poolSize: 2
-  spawnY: 12.2
-  minX: -7.6
-  maxX: 4.6
+  spawnY: 8.55
+  minX: -7.85
+  maxX: 4.45
   startDelay: 8.5
   minSpawnInterval: 11
   maxSpawnInterval: 16
-  hoverDelay: 0.25
+  hoverDelay: 0.04
   gravityScale: 2.4

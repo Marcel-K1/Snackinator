@@ -113,6 +113,7 @@ public static class LocalizationManager
         { "hud_best",         ("BEST", "BEST") },
         { "hud_time",         ("TIME", "ZEIT") },
         { "hud_coins",        ("COINS", "COINS") },
+        { "hud_run_coins",    ("RUN COINS", "RUN-COINS") },
         { "hud_ready",        ("READY", "BEREIT") },
         { "hud_pause",        ("PAUSE", "PAUSE") },
         { "hud_overdrive_fmt",("OVERDRIVE x{0} ({1}s)", "OVERDRIVE x{0} ({1}s)") },
@@ -120,7 +121,9 @@ public static class LocalizationManager
         { "hud_shrink_fmt",   ("MINI TRAY ({0}s)", "KLEINER KORB ({0}s)") },
         { "hud_skew_fmt",     ("TILTED TRAY ({0}s)", "SCHIEFER KORB ({0}s)") },
         { "hud_combo_fmt",    ("COMBO {0}  •  x{1}", "COMBO {0}  •  x{1}") },
-        { "hud_tut_banner",   ("DRAG TO CATCH  •  BONUS & MALUS ITEMS EXPLAINED!", "ZIEHE ZUM FANGEN  •  BONUS & MALUS WERDEN ERKLÄRT!") },
+        { "hud_tut_banner",   ("DRAG TO CATCH  •  SCORE = RECORD  •  COINS = SHOP", "ZIEHE ZUM FANGEN  •  PUNKTE = REKORD  •  COINS = SHOP") },
+        { "info_coins_vs_score", ("BEST = UNLOCKS MODES  •  COINS = SCORE + COMBO -> SHOP", "REKORD = SCHALTET MODI FREI  •  COINS = PUNKTE + COMBO -> SHOP") },
+        { "shop_coins_hint",  ("EARN COINS EVERY RUN FROM SCORE, COMBOS & MISSIONS", "VERDIENE COINS PRO RUN DURCH PUNKTE, COMBOS & MISSIONEN") },
 
         // Floating Texts
         { "flt_magnet",       ("MAGNET!", "MAGNET!") },
@@ -128,6 +131,9 @@ public static class LocalizationManager
         { "flt_fever",        ("FEVER x2!", "FEVER x2!") },
         { "flt_shrink",       ("MINI TRAY!", "KLEINER KORB!") },
         { "flt_skew",         ("TILTED!", "SCHIEF!") },
+        { "flt_hazard_fmt",   ("SCORE {0}\n-3s  COMBO RESET", "PUNKTE {0}\n-3s  COMBO RESET") },
+        { "flt_shrink_2l",    ("TRAY SIZE -\nMINI TRAY (6s)", "KORB-GRÖSSE -\nKLEINER KORB (6s)") },
+        { "flt_skew_2l",      ("TRAY TILT!\nCROOKED (6s)", "KORB SCHIEF!\nVERENGUNG (6s)") },
         { "flt_wake",         ("CATCH!", "FANG!") },
 
         // Tutorial Popups
@@ -158,6 +164,7 @@ public static class LocalizationManager
         { "end_win_body",     ("Congratulations! You are the new Snackinator!", "Glückwunsch! Du bist der neue Snackinator!") },
         { "end_loose_body",   ("No new record this time. Try again!", "Dieses Mal kein neuer Rekord. Noch eine Runde!") },
         { "sum_base_fmt",     ("+{0} Coins  |  Best Combo: {1}", "+{0} Coins  |  Best-Combo: {1}") },
+        { "sum_breakdown_fmt",("+{0} COINS (SHOP)  [{1} SCORE + {2} COMBO]", "+{0} COINS (SHOP)  [{1} PUNKTE + {2} COMBO]") },
         { "sum_mission_fmt",  ("Mission +{0} C", "Mission +{0} C") },
         { "sum_daily_fmt",    ("Daily +{0} C", "Tagesziel +{0} C") },
         { "sum_badge_fmt",    ("Badge +{0} C", "Erfolg +{0} C") },

@@ -7,46 +7,54 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [Header("Audio Source")]
     [SerializeField] private AudioSource musicSource;
 
-    [Header("LED Rail Renderers (Left/Right Rails, Top/Bottom Trim)")]
+    [Header("LED Rail Renderers (Left/Right Rails, Top/Bottom Trim, Shelf Strips)")]
     [SerializeField] private SpriteRenderer[] ledStrips;
+    [SerializeField] private SpriteRenderer[] shelfLedStrips;
     [SerializeField] private int sideSegmentCount = 6;
 
-    [Header("80s Disco Primary Lighting (Real Point Lights + Glass Wash)")]
+    [Header("Music-Reactive 80s Neon Lighting (Point Lights + Sweeping Spots)")]
     [SerializeField] private Light[] discoPointLights;
+    [SerializeField] private Light[] discoSpotLights;
     [SerializeField] private SpriteRenderer interiorDiscoWash;
-    [SerializeField] private float minLightIntensity = 3.2f;
-    [SerializeField] private float maxLightIntensity = 9.0f;
+    [SerializeField] private float minLightIntensity = 3.6f;
+    [SerializeField] private float maxLightIntensity = 13.5f;
+    [SerializeField] private float spotMinIntensity = 6.0f;
+    [SerializeField] private float spotMaxIntensity = 26.0f;
+    [SerializeField] private float beatLightSpike = 4.5f;
+    [SerializeField] private float spotSweepAngle = 22f;
+    [SerializeField] private float spotSweepSpeed = 1.15f;
     [SerializeField] private float washMinAlpha = 0.08f;
-    [SerializeField] private float washMaxAlpha = 0.24f;
+    [SerializeField] private float washMaxAlpha = 0.30f;
 
     [Header("Reactivity & Beat Detection")]
-    [SerializeField] private float sensitivity = 14f;
-    [SerializeField] private float smoothAttack = 16f;
-    [SerializeField] private float smoothDecay = 5.8f;
-    [SerializeField] private float beatThresholdMultiplier = 1.24f;
-    [SerializeField] private float minBeatEnergy = 0.14f;
-    [SerializeField] private float beatCooldown = 0.25f;
-    [SerializeField] private float colorCycleSpeed = 0.24f;
-    [SerializeField] private float chaseSpeed = 2.1f;
+    [SerializeField] private float sensitivity = 15f;
+    [SerializeField] private float smoothAttack = 18f;
+    [SerializeField] private float smoothDecay = 6.0f;
+    [SerializeField] private float beatThresholdMultiplier = 1.22f;
+    [SerializeField] private float minBeatEnergy = 0.13f;
+    [SerializeField] private float beatCooldown = 0.23f;
+    [SerializeField] private float colorCycleSpeed = 0.28f;
+    [SerializeField] private float chaseSpeed = 2.4f;
 
     [Header("Brightness & Pulse")]
-    [SerializeField] private float minAlpha = 0.56f;
+    [SerializeField] private float minAlpha = 0.58f;
     [SerializeField] private float maxAlpha = 1.0f;
-    [SerializeField] private float widthPulseScale = 0.50f;
-    [SerializeField] private float beatFlashBoost = 0.42f;
+    [SerializeField] private float widthPulseScale = 0.55f;
+    [SerializeField] private float beatFlashBoost = 0.45f;
 
-    [Header("Vibrant 80s Disco Palette (No Blue/Purple Monotony!)")]
+    [Header("80s Neon Palette (Red, Purple, Blue + Warm Amber & Mint)")]
     [SerializeField] private Color[] discoPalette =
     {
-        new Color(1.000f, 0.353f, 0.306f, 1f), // Coral #FF5A4E
-        new Color(1.000f, 0.722f, 0.180f, 1f), // Amber Gold #FFB82E
-        new Color(0.157f, 0.898f, 0.753f, 1f), // Mint / Turq #28E5C0
-        new Color(1.000f, 0.957f, 0.839f, 1f), // Warm White #FFF4D6
-        new Color(1.000f, 0.200f, 0.267f, 1f), // Signal Red #FF3344
+        new Color(1.000f, 0.180f, 0.333f, 1f), // Signal Red #FF2E55
+        new Color(0.710f, 0.216f, 0.949f, 1f), // Electric Purple #B537F2
+        new Color(0.180f, 0.545f, 1.000f, 1f), // Retro Neon Blue #2E8BFF
+        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Amber #FFB82E
+        new Color(0.157f, 0.898f, 0.753f, 1f), // Crisp Mint #28E5C0
     };
 
     private readonly float[] spectrum = new float[128];
     private Vector3[] baseScales;
+    private Quaternion[] spotBaseRotations;
     private float smoothedBass;
     private float smoothedMid;
     private float smoothedTreble;
@@ -65,13 +73,18 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     public float BeatFlash => beatFlash;
     public bool IsBeatPeak { get; private set; }
     public bool HasLiveAudioSpectrum { get; private set; }
-    public Color PrimaryColor => discoPalette != null && discoPalette.Length > 2 ? discoPalette[2] : Color.cyan;
-    public Color SecondaryColor => discoPalette != null && discoPalette.Length > 1 ? discoPalette[1] : Color.yellow;
-    public Color FeverColor => discoPalette != null && discoPalette.Length > 4 ? discoPalette[4] : Color.red;
+    public Color PrimaryColor => discoPalette != null && discoPalette.Length > 2 ? discoPalette[2] : Color.blue;
+    public Color SecondaryColor => discoPalette != null && discoPalette.Length > 3 ? discoPalette[3] : Color.yellow;
+    public Color FeverColor => discoPalette != null && discoPalette.Length > 0 ? discoPalette[0] : Color.red;
 
     private void Awake()
     {
         Instance = this;
+        if (QualitySettings.pixelLightCount < 6)
+        {
+            QualitySettings.pixelLightCount = 6;
+        }
+
         if (musicSource == null)
         {
             AudioSource[] sources = FindObjectsByType<AudioSource>(FindObjectsInactive.Exclude);
@@ -93,11 +106,19 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 if (ledStrips[i] != null) baseScales[i] = ledStrips[i].transform.localScale;
             }
         }
+
+        if (discoSpotLights != null)
+        {
+            spotBaseRotations = new Quaternion[discoSpotLights.Length];
+            for (int i = 0; i < discoSpotLights.Length; i++)
+            {
+                if (discoSpotLights[i] != null) spotBaseRotations[i] = discoSpotLights[i].transform.localRotation;
+            }
+        }
     }
 
     private void Start()
     {
-        // Bias disco palette phase slightly per purchased Vending Machine Theme so themes stay distinct!
         int themeIdx = ProgressionManager.GetSelectedMachineTheme().index;
         themePhaseBias = themeIdx * 0.22f;
     }
@@ -110,6 +131,7 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     private void Update()
     {
         float dt = Time.unscaledDeltaTime;
+        float t = Time.unscaledTime;
         beatTimer = Mathf.Max(0f, beatTimer - dt);
         beatFlash = Mathf.Max(0f, beatFlash - dt * 4.5f);
         IsBeatPeak = false;
@@ -137,16 +159,15 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
 
         if (hasLiveSpectrum)
         {
-            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.5f);
-            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.4f);
-            rawTreble = Mathf.Clamp01((rawTreble / 39f) * sensitivity * 3.2f);
+            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.55f);
+            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.45f);
+            rawTreble = Mathf.Clamp01((rawTreble / 39f) * sensitivity * 3.30f);
         }
         else
         {
-            float t = Time.unscaledTime;
-            rawBass = 0.30f + 0.48f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.55f)), 4f);
-            rawMid = 0.26f + 0.34f * Mathf.Abs(Mathf.Sin(t * 1.75f + 0.5f));
-            rawTreble = 0.22f + 0.28f * Mathf.Abs(Mathf.Sin(t * 3.4f + 1.1f));
+            rawBass = 0.32f + 0.50f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.6f)), 4f);
+            rawMid = 0.28f + 0.36f * Mathf.Abs(Mathf.Sin(t * 1.8f + 0.5f));
+            rawTreble = 0.24f + 0.30f * Mathf.Abs(Mathf.Sin(t * 3.5f + 1.1f));
         }
 
         smoothedBass = Mathf.Lerp(smoothedBass, rawBass, Mathf.Clamp01(dt * (rawBass > smoothedBass ? smoothAttack : smoothDecay)));
@@ -166,10 +187,10 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
 
         bool isFever = ComboSystem.Instance != null && ComboSystem.Instance.IsFeverActive;
         float speedMult = isFever ? 1.85f : 1.0f;
-        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedMid * 0.32f) * speedMult) % 1f;
-        chasePhase += dt * (chaseSpeed + smoothedBass * 2.8f) * speedMult;
+        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedMid * 0.38f) * speedMult) % 1f;
+        chasePhase += dt * (chaseSpeed + smoothedBass * 3.2f) * speedMult;
 
-        // 1. Update 20 LED Rail Strips in vibrant 80s disco wave
+        // 1. Side & top/bottom LED rails
         if (ledStrips != null && ledStrips.Length > 0)
         {
             int totalSegs = ledStrips.Length;
@@ -179,22 +200,20 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 if (sr == null) continue;
 
                 float segNorm = i / (float)Mathf.Max(1, totalSegs);
-                float hueT = Mathf.Repeat(colorPhase + themePhaseBias + segNorm * 0.90f, 1f);
-                Color zoneCol = EvaluateDisco(hueT);
-
+                Color zoneCol = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + segNorm * 0.95f, 1f));
                 float wave = 0.5f + 0.5f * Mathf.Sin(segNorm * Mathf.PI * 4f + chasePhase);
-                float brightness = Mathf.Clamp01(0.50f + smoothedBass * 0.35f + wave * 0.25f + beatFlash * 0.30f);
+                float brightness = Mathf.Clamp01(0.48f + smoothedBass * 0.38f + wave * 0.25f + beatFlash * 0.34f);
 
                 bool isSideRail = sideSegmentCount > 0 && i < sideSegmentCount * 2;
                 if (isSideRail)
                 {
                     int localIdx = i % sideSegmentCount;
                     float heightFrac = localIdx / (float)Mathf.Max(1, sideSegmentCount - 1);
-                    float vuLevel = Mathf.Clamp01(smoothedBass * 1.15f + smoothedMid * 0.38f + (isFever ? 0.35f : 0f));
-                    brightness *= heightFrac <= vuLevel + 0.26f ? 1.12f : 0.62f;
+                    float vuLevel = Mathf.Clamp01(smoothedBass * 1.15f + smoothedMid * 0.42f + (isFever ? 0.35f : 0f));
+                    brightness *= heightFrac <= vuLevel + 0.24f ? 1.15f : 0.55f;
                 }
 
-                float whiteLift = Mathf.Clamp01(beatFlash * beatFlashBoost + (isFever ? 0.14f : 0f));
+                float whiteLift = Mathf.Clamp01(beatFlash * beatFlashBoost + (isFever ? 0.16f : 0f));
                 Color finalCol = Color.Lerp(zoneCol, Color.white, whiteLift);
                 finalCol.a = Mathf.Clamp01(Mathf.Lerp(minAlpha, maxAlpha, brightness));
                 sr.color = finalCol;
@@ -202,7 +221,7 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 if (baseScales != null && i < baseScales.Length)
                 {
                     Vector3 bs = baseScales[i];
-                    float pulse = 1f + (smoothedBass * 0.52f + beatFlash * 0.40f) * widthPulseScale;
+                    float pulse = 1f + (smoothedBass * 0.55f + beatFlash * 0.44f) * widthPulseScale;
                     sr.transform.localScale = bs.x <= bs.y
                         ? new Vector3(bs.x * pulse, bs.y, bs.z)
                         : new Vector3(bs.x, bs.y * pulse, bs.z);
@@ -210,26 +229,59 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
             }
         }
 
-        // 2. Drive real Unity Point Lights so the LEDs truly illuminate the vending machine!
+        // 2. 5 Shelf Lip LED Strips (5-band audio spectrum feel across shelves!)
+        if (shelfLedStrips != null && shelfLedStrips.Length > 0)
+        {
+            for (int i = 0; i < shelfLedStrips.Length; i++)
+            {
+                SpriteRenderer sr = shelfLedStrips[i];
+                if (sr == null) continue;
+                float bandVal = (i <= 1) ? smoothedTreble : (i == 2 ? smoothedMid : smoothedBass);
+                Color col = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + i * 0.20f, 1f));
+                col = Color.Lerp(col, Color.white, beatFlash * 0.25f);
+                col.a = Mathf.Clamp01(0.24f + bandVal * 0.58f + beatFlash * 0.26f + (isFever ? 0.15f : 0f));
+                sr.color = col;
+            }
+        }
+
+        // 3. Point Lights illuminating the dark machine
+        float energyDrive = Mathf.Clamp01(smoothedEnergy * 0.78f + beatFlash * 0.48f + (isFever ? 0.30f : 0f));
         if (discoPointLights != null && discoPointLights.Length > 0)
         {
-            float energyDrive = Mathf.Clamp01(smoothedEnergy * 0.72f + beatFlash * 0.45f + (isFever ? 0.28f : 0f));
             for (int i = 0; i < discoPointLights.Length; i++)
             {
                 Light l = discoPointLights[i];
                 if (l == null) continue;
                 float lt = Mathf.Repeat(colorPhase + themePhaseBias + i / (float)discoPointLights.Length, 1f);
-                l.color = Color.Lerp(EvaluateDisco(lt), Color.white, beatFlash * 0.15f);
-                l.intensity = Mathf.Lerp(minLightIntensity, maxLightIntensity, energyDrive);
+                l.color = Color.Lerp(EvaluateDisco(lt), Color.white, beatFlash * 0.18f);
+                l.intensity = Mathf.Lerp(minLightIntensity, maxLightIntensity, energyDrive) + beatFlash * beatLightSpike;
             }
         }
 
-        // 3. Subtle additive disco wash inside glass window
+        // 4. Sweeping Music-Reactive Spotlights
+        if (discoSpotLights != null && discoSpotLights.Length > 0)
+        {
+            for (int i = 0; i < discoSpotLights.Length; i++)
+            {
+                Light sp = discoSpotLights[i];
+                if (sp == null) continue;
+                float lt = Mathf.Repeat(colorPhase + themePhaseBias + 0.35f + i * 0.45f, 1f);
+                sp.color = Color.Lerp(EvaluateDisco(lt), Color.white, beatFlash * 0.22f);
+                sp.intensity = Mathf.Lerp(spotMinIntensity, spotMaxIntensity, energyDrive) + beatFlash * beatLightSpike * 1.4f;
+                if (spotBaseRotations != null && i < spotBaseRotations.Length)
+                {
+                    float dir = (i % 2 == 0) ? 1f : -1f;
+                    float sweep = Mathf.Sin(t * spotSweepSpeed * (isFever ? 1.6f : 1f) + i * 1.4f) * spotSweepAngle * dir;
+                    sp.transform.localRotation = spotBaseRotations[i] * Quaternion.Euler(sweep * 0.4f, sweep, 0f);
+                }
+            }
+        }
+
+        // 5. Additive interior glass wash
         if (interiorDiscoWash != null)
         {
             Color wc = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + 0.15f, 1f));
-            float wa = Mathf.Lerp(washMinAlpha, washMaxAlpha, Mathf.Clamp01(smoothedEnergy * 0.75f + beatFlash * 0.35f + (isFever ? 0.25f : 0f)));
-            wc.a = wa;
+            wc.a = Mathf.Lerp(washMinAlpha, washMaxAlpha, energyDrive);
             interiorDiscoWash.color = wc;
         }
     }

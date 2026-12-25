@@ -32,6 +32,13 @@ public class SnackSpawner : MonoBehaviour
         new Keyframe(0.50f, 0.46f),
         new Keyframe(1.00f, 0.64f));
 
+    [Header("Shelf Queue & Advance Pacing")]
+    [Min(1)] [SerializeField] private int maxSimultaneousAdvancing = 3;
+    [SerializeField] private AnimationCurve advanceDurationCurve = new AnimationCurve(
+        new Keyframe(0.0f, 1.70f),
+        new Keyframe(0.6f, 1.40f),
+        new Keyframe(1.0f, 1.10f));
+
     [Header("Risk-Reward Director Settings")]
     [Min(1)] [SerializeField] private int maxSimultaneousRegular = 5;
     [Min(0.05f)] [SerializeField] private float splitPairDelay = 0.20f;
@@ -393,7 +400,14 @@ public class SnackSpawner : MonoBehaviour
 
         if (shelfVisuals != null)
         {
-            bool started = shelfVisuals.TryStartAdvanceInColumn(config, preferredCol, (dropX, dropY) => ReleasePooledSnackAt(config, dropX, dropY));
+            if (shelfVisuals.ActiveAdvanceCount >= maxSimultaneousAdvancing && config.itemType == SnackItemType.Regular && !config.IsHazardItem && !config.IsMalusItem)
+            {
+                return;
+            }
+            float prog = GetRoundProgress();
+            float advDur = advanceDurationCurve != null ? advanceDurationCurve.Evaluate(prog) : 1.55f;
+            float diffScaled = Mathf.Max(0.75f, advDur / Mathf.Lerp(1f, activeDifficulty.spawnRateMultiplier, 0.45f));
+            bool started = shelfVisuals.TryStartAdvanceInColumn(config, preferredCol, diffScaled, (dropX, dropY) => ReleasePooledSnackAt(config, dropX, dropY));
             if (started) return;
         }
 

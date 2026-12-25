@@ -836,7 +836,9 @@ public static class ProgressionManager
         int prevBest = GetEffectiveHighScore(d);
         int finalScore = Mathf.Max(0, Mathf.RoundToInt(rawScore));
         DifficultyDefinition diff = GetSelectedDifficultyDefinition();
-        int baseCoins = Mathf.Max(5, Mathf.RoundToInt((finalScore / 10f) * diff.coinMultiplier));
+        int scoreCoins = Mathf.Max(5, Mathf.RoundToInt((finalScore / 10f) * diff.coinMultiplier));
+        int comboCoins = Mathf.Max(0, bestCombo / 3);
+        int baseCoins = scoreCoins + comboCoins;
 
         // Rotating main mission
         int missionIdx = Mathf.Abs(d.activeMissionIndex) % Missions.Length;
@@ -949,7 +951,8 @@ public static class ProgressionManager
         };
 
         var sb = new System.Text.StringBuilder();
-        sb.Append(LocalizationManager.Format("sum_base_fmt", totalCoins, bestCombo));
+        sb.Append(LocalizationManager.Format("sum_breakdown_fmt", totalCoins, scoreCoins, comboCoins));
+        sb.Append($"  |  Best-Combo: {bestCombo}");
         if (missionDone) sb.Append($"\n{LocalizationManager.Format("sum_mission_fmt", missionBonus)}");
         if (dailyBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_daily_fmt", dailyBonus)}");
         if (achBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_badge_fmt", achBonus)}");

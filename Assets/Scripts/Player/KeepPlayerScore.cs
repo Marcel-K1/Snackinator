@@ -83,23 +83,23 @@ public class KeepPlayerScore : MonoBehaviour
         if (snack.IsHazard)
         {
             scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, $"{Mathf.RoundToInt(snack.Points)}  -3s!", signalRed, 1.15f);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Format("flt_hazard_fmt", Mathf.RoundToInt(snack.Points)), signalRed, 1.05f);
             RefreshScoreDisplay();
             return;
         }
 
         if (snack.ItemType == SnackItemType.ShrinkTrayMalus)
         {
-            scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink"), signalRed, 1.2f);
+            if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink_2l"), signalRed, 1.05f);
             RefreshScoreDisplay();
             return;
         }
 
         if (snack.ItemType == SnackItemType.SkewTrayMalus)
         {
-            scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew"), amberColor, 1.2f);
+            if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew_2l"), amberColor, 1.05f);
             RefreshScoreDisplay();
             return;
         }
@@ -149,8 +149,10 @@ public class KeepPlayerScore : MonoBehaviour
         if (currentScore != null) currentScore.text = roundedScore.ToString();
         if (liveCoinsText != null)
         {
-            int estCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
-            liveCoinsText.text = $"{ProgressionManager.Data.coins + estCoins}";
+            int bestCombo = ComboSystem.Instance != null ? ComboSystem.Instance.BestCombo : 0;
+            int scoreCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
+            int comboCoins = Mathf.Max(0, bestCombo / 3);
+            liveCoinsText.text = $"+{scoreCoins + comboCoins}";
         }
     }
 

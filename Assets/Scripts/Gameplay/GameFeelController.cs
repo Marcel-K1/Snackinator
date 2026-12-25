@@ -195,6 +195,11 @@ public class GameFeelController : MonoBehaviour
                 scaleX = Mathf.Lerp(1f, 1.18f, t);
                 scaleY = Mathf.Lerp(1f, 0.86f, t);
             }
+            if (puCtrl != null && (puCtrl.IsShrinkMalusActive || puCtrl.IsSkewMalusActive))
+            {
+                float warnPulse = 1f + Mathf.Sin(Time.unscaledTime * 12f) * 0.045f;
+                scaleY *= warnPulse;
+            }
             playerVisual.localScale = new Vector3(basePlayerScale.x * scaleX * malusWidth, basePlayerScale.y * scaleY, basePlayerScale.z);
             playerVisual.localEulerAngles = new Vector3(0f, 0f, malusTilt);
         }

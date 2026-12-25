@@ -8,31 +8,35 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [Header("Audio Source")]
     [SerializeField] private AudioSource musicSource;
 
-    [Header("City / Street / Vending Machine Glows")]
+    [Header("Shape-Matched Neon Sign / Window / Reflection Lights")]
     [SerializeField] private Graphic[] uiGlowLights;
     [SerializeField] private SpriteRenderer[] worldGlowLights;
+    [SerializeField] private bool preserveIndividualTint = true;
 
-    [Header("80s Disco Palette (No Blue/Purple Monotony!)")]
+    [Header("80s Neon Palette (Red, Purple, Blue + Warm Amber & Mint)")]
     [SerializeField] private Color[] discoPalette =
     {
-        new Color(1.000f, 0.353f, 0.306f, 1f), // Coral #FF5A4E
-        new Color(1.000f, 0.722f, 0.180f, 1f), // Amber Gold #FFB82E
-        new Color(0.157f, 0.898f, 0.753f, 1f), // Mint / Turq #28E5C0
-        new Color(1.000f, 0.957f, 0.839f, 1f), // Warm White #FFF4D6
-        new Color(1.000f, 0.200f, 0.267f, 1f), // Signal Red #FF3344
+        new Color(1.000f, 0.180f, 0.333f, 1f), // Signal Red #FF2E55
+        new Color(0.710f, 0.216f, 0.949f, 1f), // Electric Purple #B537F2
+        new Color(0.180f, 0.545f, 1.000f, 1f), // Retro Neon Blue #2E8BFF
+        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Amber #FFB82E
+        new Color(0.157f, 0.898f, 0.753f, 1f), // Crisp Mint #28E5C0
     };
 
     [Header("Beat & Pulse Tuning")]
-    [SerializeField] private float sensitivity = 14f;
-    [SerializeField] private float minAlpha = 0.26f;
-    [SerializeField] private float maxAlpha = 0.86f;
-    [SerializeField] private float scalePulse = 0.28f;
-    [SerializeField] private float colorCycleSpeed = 0.22f;
-    [SerializeField] private float beatCooldown = 0.26f;
+    [SerializeField] private float sensitivity = 15f;
+    [SerializeField] private float minAlpha = 0.24f;
+    [SerializeField] private float maxAlpha = 0.88f;
+    [SerializeField] private float scalePulse = 0.06f;
+    [SerializeField] private float colorShiftAmount = 0.24f;
+    [SerializeField] private float colorCycleSpeed = 0.18f;
+    [SerializeField] private float beatCooldown = 0.24f;
 
     private readonly float[] spectrum = new float[128];
     private Vector3[] baseUiScales;
     private Vector3[] baseWorldScales;
+    private Color[] baseUiColors;
+    private Color[] baseWorldColors;
     private float smoothedBass;
     private float smoothedEnergy;
     private float avgEnergy = 0.12f;
@@ -65,17 +69,27 @@ public class MenuMusicReactiveLights : MonoBehaviour
         if (uiGlowLights != null)
         {
             baseUiScales = new Vector3[uiGlowLights.Length];
+            baseUiColors = new Color[uiGlowLights.Length];
             for (int i = 0; i < uiGlowLights.Length; i++)
             {
-                if (uiGlowLights[i] != null) baseUiScales[i] = uiGlowLights[i].transform.localScale;
+                if (uiGlowLights[i] != null)
+                {
+                    baseUiScales[i] = uiGlowLights[i].transform.localScale;
+                    baseUiColors[i] = uiGlowLights[i].color;
+                }
             }
         }
         if (worldGlowLights != null)
         {
             baseWorldScales = new Vector3[worldGlowLights.Length];
+            baseWorldColors = new Color[worldGlowLights.Length];
             for (int i = 0; i < worldGlowLights.Length; i++)
             {
-                if (worldGlowLights[i] != null) baseWorldScales[i] = worldGlowLights[i].transform.localScale;
+                if (worldGlowLights[i] != null)
+                {
+                    baseWorldScales[i] = worldGlowLights[i].transform.localScale;
+                    baseWorldColors[i] = worldGlowLights[i].color;
+                }
             }
         }
     }
@@ -89,7 +103,7 @@ public class MenuMusicReactiveLights : MonoBehaviour
     {
         float dt = Time.unscaledDeltaTime;
         beatTimer = Mathf.Max(0f, beatTimer - dt);
-        beatFlash = Mathf.Max(0f, beatFlash - dt * 4.4f);
+        beatFlash = Mathf.Max(0f, beatFlash - dt * 4.5f);
         IsBeatPeak = false;
 
         float rawBass = 0f;
@@ -111,14 +125,14 @@ public class MenuMusicReactiveLights : MonoBehaviour
 
         if (hasLive)
         {
-            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.45f);
-            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.25f);
+            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.5f);
+            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.3f);
         }
         else
         {
             float t = Time.unscaledTime;
-            rawBass = 0.26f + 0.48f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.65f)), 4f);
-            rawMid = 0.24f + 0.34f * Mathf.Abs(Mathf.Sin(t * 1.85f + 0.7f));
+            rawBass = 0.28f + 0.50f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.65f)), 4f);
+            rawMid = 0.24f + 0.36f * Mathf.Abs(Mathf.Sin(t * 1.85f + 0.7f));
         }
 
         smoothedBass = Mathf.Lerp(smoothedBass, rawBass, Mathf.Clamp01(dt * (rawBass > smoothedBass ? 16f : 6f)));
@@ -133,7 +147,7 @@ public class MenuMusicReactiveLights : MonoBehaviour
             beatFlash = 1.0f;
         }
 
-        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedEnergy * 0.35f)) % 1f;
+        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedEnergy * 0.25f)) % 1f;
 
         if (uiGlowLights != null)
         {
@@ -141,7 +155,8 @@ public class MenuMusicReactiveLights : MonoBehaviour
             {
                 Graphic g = uiGlowLights[i];
                 if (g == null) continue;
-                ApplyLight(i, uiGlowLights.Length, out Color c, out float p);
+                Color baseTint = (baseUiColors != null && i < baseUiColors.Length) ? baseUiColors[i] : Color.white;
+                ApplyLight(i, uiGlowLights.Length, baseTint, out Color c, out float p);
                 g.color = c;
                 if (baseUiScales != null && i < baseUiScales.Length)
                 {
@@ -156,7 +171,8 @@ public class MenuMusicReactiveLights : MonoBehaviour
             {
                 SpriteRenderer sr = worldGlowLights[i];
                 if (sr == null) continue;
-                ApplyLight(i, worldGlowLights.Length, out Color c, out float p);
+                Color baseTint = (baseWorldColors != null && i < baseWorldColors.Length) ? baseWorldColors[i] : Color.white;
+                ApplyLight(i, worldGlowLights.Length, baseTint, out Color c, out float p);
                 sr.color = c;
                 if (baseWorldScales != null && i < baseWorldScales.Length)
                 {
@@ -166,10 +182,13 @@ public class MenuMusicReactiveLights : MonoBehaviour
         }
     }
 
-    private void ApplyLight(int idx, int count, out Color outColor, out float outScale)
+    private void ApplyLight(int idx, int count, Color originalTint, out Color outColor, out float outScale)
     {
         float t = Mathf.Repeat(colorPhase + idx / (float)Mathf.Max(1, count), 1f);
-        Color baseCol = EvaluatePalette(t);
+        Color neonCol = EvaluatePalette(t);
+        Color baseCol = preserveIndividualTint
+            ? Color.Lerp(originalTint, neonCol, colorShiftAmount + beatFlash * 0.20f)
+            : neonCol;
         float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.8f + idx * 1.15f);
         float intensity = Mathf.Clamp01(smoothedEnergy * 0.65f + beatFlash * 0.45f + wave * 0.25f);
         outColor = Color.Lerp(baseCol, Color.white, beatFlash * 0.22f);
@@ -179,14 +198,8 @@ public class MenuMusicReactiveLights : MonoBehaviour
 
     public Color EvaluatePalette(float t)
     {
-        if (discoPalette == null || discoPalette.Length == 0)
-        {
-            return Color.white;
-        }
-        if (discoPalette.Length == 1)
-        {
-            return discoPalette[0];
-        }
+        if (discoPalette == null || discoPalette.Length == 0) return Color.white;
+        if (discoPalette.Length == 1) return discoPalette[0];
         float seg = Mathf.Repeat(t, 1f) * discoPalette.Length;
         int i0 = Mathf.FloorToInt(seg) % discoPalette.Length;
         int i1 = (i0 + 1) % discoPalette.Length;
