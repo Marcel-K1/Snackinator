@@ -23,8 +23,8 @@ MonoBehaviour:
   effectDuration: 6
   poolSize: 4
   spawnY: 12.6
-  minX: -8.4
-  maxX: 5.4
+  minX: -7.6
+  maxX: 4.6
   startDelay: 0.8
   minSpawnInterval: 1.4
   maxSpawnInterval: 3

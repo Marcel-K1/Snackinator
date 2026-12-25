@@ -68,11 +68,12 @@ public class ProgressionManagerTests
     {
         ProgressionManager.Data.coins = 50;
 
-        // Skin 1 (Cyber Cyan) costs 40
+        // Skin 1 (Petrol Mint) costs 40; first shop purchase also awards shop_first (+20 C)
         Assert.IsTrue(ProgressionManager.TryBuyOrSelectSkin(1));
         Assert.IsTrue(ProgressionManager.IsSkinUnlocked(1));
         Assert.AreEqual(1, ProgressionManager.Data.selectedSkinIndex);
-        Assert.AreEqual(10, ProgressionManager.Data.coins);
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("shop_first"));
+        Assert.AreEqual(30, ProgressionManager.Data.coins);
 
         // Skin 2 (Neon Magenta) costs 80 -> unaffordable
         Assert.IsFalse(ProgressionManager.TryBuyOrSelectSkin(2));
@@ -131,5 +132,80 @@ public class ProgressionManagerTests
         Assert.IsFalse(ProgressionManager.QualifiesForLeaderboard(99));
         Assert.IsTrue(ProgressionManager.QualifiesForLeaderboard(100));
         Assert.IsTrue(ProgressionManager.QualifiesForLeaderboard(600));
+    }
+
+    [Test]
+    public void DifficultyModes_UnlockAtHighscoreMilestones()
+    {
+        Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Normal));
+        Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Turbo));
+        Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
+        Assert.IsFalse(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Turbo));
+
+        var r1 = ProgressionManager.RecordRunResult(260, 4, 12, 0, 0, 0);
+        Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Turbo));
+        Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
+        Assert.IsTrue(r1.newlyUnlockedDifficulties.Contains("TURBO"));
+        Assert.IsTrue(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Turbo));
+        Assert.AreEqual(GameDifficultyMode.Turbo, ProgressionManager.GetSelectedDifficulty());
+
+        var r2 = ProgressionManager.RecordRunResult(560, 6, 20, 0, 0, 1);
+        Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
+        Assert.IsTrue(r2.newlyUnlockedDifficulties.Contains("CHAOS"));
+        Assert.IsTrue(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Chaos));
+    }
+
+    [Test]
+    public void AchievementsAndDailyMissions_UnlockAndAwardCoinsOnce()
+    {
+        ProgressionManager.EnsureDailyMissionsForDateForTest("2026-12-25");
+        var dailies = ProgressionManager.GetDailyMissions();
+        Assert.AreEqual(3, dailies.Count);
+
+        RunSummary s1 = ProgressionManager.RecordRunResult(300, 6, 25, 2, 0, 1);
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("first_run"));
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("combo_5"));
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("fever_first"));
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("score_250"));
+        Assert.Greater(s1.achievementBonusCoins, 0);
+
+        int countAfterFirst = ProgressionManager.GetUnlockedAchievementCount();
+        RunSummary s2 = ProgressionManager.RecordRunResult(300, 6, 10, 0, 0, 1);
+        Assert.AreEqual(countAfterFirst, ProgressionManager.GetUnlockedAchievementCount());
+        Assert.AreEqual(0, s2.achievementBonusCoins);
+    }
+
+    [Test]
+    public void BonusChanceUpgradeAndMachineThemes_WorkAndPersist()
+    {
+        ProgressionManager.Data.coins = 250;
+        Assert.AreEqual(1f, ProgressionManager.GetBonusChanceMultiplier(), 0.001f);
+
+        Assert.IsTrue(ProgressionManager.TryBuyBonusChanceUpgrade());
+        Assert.AreEqual(1, ProgressionManager.Data.bonusChanceLevel);
+        Assert.AreEqual(1.12f, ProgressionManager.GetBonusChanceMultiplier(), 0.001f);
+        Assert.IsTrue(ProgressionManager.IsAchievementUnlocked("shop_first"));
+
+        Assert.IsFalse(ProgressionManager.IsMachineThemeUnlocked(1));
+        Assert.IsTrue(ProgressionManager.TryBuyOrSelectMachineTheme(1));
+        Assert.IsTrue(ProgressionManager.IsMachineThemeUnlocked(1));
+        Assert.AreEqual(1, ProgressionManager.Data.selectedMachineThemeIndex);
+
+        ProgressionManager.Load();
+        Assert.AreEqual(1, ProgressionManager.Data.bonusChanceLevel);
+        Assert.AreEqual(1, ProgressionManager.Data.selectedMachineThemeIndex);
+    }
+
+    [Test]
+    public void CorruptedJson_FallsBackSafelyToDefaults()
+    {
+        PlayerPrefs.SetString(TestSaveKey, "{NOT VALID JSON!!!");
+        PlayerPrefs.Save();
+        ProgressionManager.Load();
+
+        Assert.AreEqual(ProgressionManager.CurrentSchemaVersion, ProgressionManager.Data.schemaVersion);
+        Assert.AreEqual(0, ProgressionManager.Data.coins);
+        Assert.AreEqual(GameDifficultyMode.Normal, ProgressionManager.GetSelectedDifficulty());
+        Assert.AreEqual(3, ProgressionManager.GetDailyMissions().Count);
     }
 }

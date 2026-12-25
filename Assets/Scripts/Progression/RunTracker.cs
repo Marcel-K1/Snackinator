@@ -7,10 +7,12 @@ public class RunTracker : MonoBehaviour
 
     [SerializeField] private Transform playerTransform;
     [SerializeField] private SpriteRenderer playerSprite;
+    [SerializeField] private SpriteRenderer vendingMachineRenderer;
 
     public int SnacksCaught { get; private set; }
     public int PowerUpsCaught { get; private set; }
     public int HazardsHit { get; private set; }
+    public int FeverActivations { get; private set; }
 
     private void Awake()
     {
@@ -26,6 +28,15 @@ public class RunTracker : MonoBehaviour
             }
         }
 
+        if (vendingMachineRenderer == null)
+        {
+            GameObject bg = GameObject.Find("Background");
+            if (bg != null)
+            {
+                vendingMachineRenderer = bg.GetComponent<SpriteRenderer>();
+            }
+        }
+
         ApplyUpgradesAndSkin();
     }
 
@@ -34,9 +45,22 @@ public class RunTracker : MonoBehaviour
         Snack.OnSnackCaught += HandleSnackCaught;
     }
 
+    private void Start()
+    {
+        if (ComboSystem.Instance != null)
+        {
+            ComboSystem.Instance.OnFeverChanged -= HandleFeverChanged;
+            ComboSystem.Instance.OnFeverChanged += HandleFeverChanged;
+        }
+    }
+
     private void OnDisable()
     {
         Snack.OnSnackCaught -= HandleSnackCaught;
+        if (ComboSystem.Instance != null)
+        {
+            ComboSystem.Instance.OnFeverChanged -= HandleFeverChanged;
+        }
     }
 
     private void OnDestroy()
@@ -59,6 +83,19 @@ public class RunTracker : MonoBehaviour
         if (playerSprite != null)
         {
             playerSprite.color = ProgressionManager.GetSelectedSkin().color;
+        }
+
+        if (vendingMachineRenderer != null)
+        {
+            vendingMachineRenderer.color = ProgressionManager.GetSelectedMachineTheme().machineTint;
+        }
+    }
+
+    private void HandleFeverChanged(bool active, float remaining)
+    {
+        if (active)
+        {
+            FeverActivations++;
         }
     }
 

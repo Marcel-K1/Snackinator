@@ -39,6 +39,12 @@ public class Snack : MonoBehaviour
     public Color DisplayColor => Config != null ? Config.tintColor : Color.white;
 
     private Coroutine dropRoutine;
+    private float runtimeGravityMultiplier = 1f;
+
+    public void SetRuntimeGravityMultiplier(float mult)
+    {
+        runtimeGravityMultiplier = Mathf.Clamp(mult, 0.35f, 3.0f);
+    }
 
     private void Awake()
     {
@@ -87,6 +93,7 @@ public class Snack : MonoBehaviour
     private void OnDisable()
     {
         ActiveSnacks.Remove(this);
+        runtimeGravityMultiplier = 1f;
 
         if (dropRoutine != null)
         {
@@ -131,7 +138,7 @@ public class Snack : MonoBehaviour
 
         if (snackObject != null)
         {
-            snackObject.gravityScale = gravity;
+            snackObject.gravityScale = gravity * runtimeGravityMultiplier;
         }
         dropRoutine = null;
     }

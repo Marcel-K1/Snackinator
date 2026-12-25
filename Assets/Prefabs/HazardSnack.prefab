@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.3, y: 3.3, z: 1}
+  m_LocalScale: {x: 3.4, y: 3.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8868212904135818120}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 03d5a86650e142846862d703f081d1fe, type: 3}
-  m_Color: {r: 1, g: 0.14, b: 0.24, a: 0.94}
+  m_Color: {r: 1, g: 0.17, b: 0.23, a: 0.95}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c84e2434929ea44be26380025ba975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::BonusItemGlow
-  glowColor: {r: 1, g: 0.14, b: 0.24, a: 0.94}
+  glowColor: {r: 1, g: 0.17, b: 0.23, a: 0.95}
   minScale: 1.08
   maxScale: 1.44
   minAlpha: 0.72
@@ -141,7 +141,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.88, y: 16.73, z: 0}
-  m_LocalScale: {x: 0.6347656, y: 0.6347656, z: 1}
+  m_LocalScale: {x: 0.84, y: 0.84, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3324910263177290109}
@@ -278,7 +278,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.3008, y: 4.3008}
+  m_Size: {x: 3.5, y: 3.5}
   m_EdgeRadius: 0
 --- !u!114 &-5513284366708843780
 MonoBehaviour:

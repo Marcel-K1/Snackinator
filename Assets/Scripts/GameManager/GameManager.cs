@@ -79,9 +79,10 @@ public class GameManager : MonoBehaviour
         int snacksCaught = RunTracker.Instance != null ? RunTracker.Instance.SnacksCaught : 0;
         int powerUpsCaught = RunTracker.Instance != null ? RunTracker.Instance.PowerUpsCaught : 0;
         int hazardsHit = RunTracker.Instance != null ? RunTracker.Instance.HazardsHit : 0;
+        int feverActivations = RunTracker.Instance != null ? RunTracker.Instance.FeverActivations : 0;
 
         ComboSystem.Instance?.SaveComboStats();
-        ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit);
+        ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, feverActivations);
 
         int roundedFinal = Mathf.Max(0, Mathf.RoundToInt(finalScore));
         PlayerPrefs.SetFloat(LastScoreKey, finalScore);

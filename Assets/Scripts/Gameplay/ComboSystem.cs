@@ -14,8 +14,12 @@ public class ComboSystem : MonoBehaviour
 
     [Header("Combo Settings")]
     [SerializeField] private float comboDecaySeconds = 4.5f;
-    [SerializeField] private int feverComboStep = 10;
-    [SerializeField] private float feverDuration = 8f;
+    [SerializeField] private int tier2Combo = 3;
+    [SerializeField] private int tier3Combo = 6;
+    [SerializeField] private int tier4Combo = 10;
+    [SerializeField] private int tier5Combo = 15;
+    [SerializeField] private int feverComboStep = 8;
+    [SerializeField] private float feverDuration = 7.5f;
 
     private int currentCombo;
     private int bestCombo;
@@ -32,10 +36,10 @@ public class ComboSystem : MonoBehaviour
     {
         get
         {
-            if (currentCombo >= 20) return 5;
-            if (currentCombo >= 15) return 4;
-            if (currentCombo >= 10) return 3;
-            if (currentCombo >= 5) return 2;
+            if (currentCombo >= tier5Combo) return 5;
+            if (currentCombo >= tier4Combo) return 4;
+            if (currentCombo >= tier3Combo) return 3;
+            if (currentCombo >= tier2Combo) return 2;
             return 1;
         }
     }

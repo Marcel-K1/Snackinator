@@ -91,25 +91,25 @@ public class BonusTutorialManager : MonoBehaviour
             case SnackItemType.MagnetPowerUp:
                 title = "SNACK-MAGNET";
                 body = "Zieht für kurze Zeit automatisch alle nahen Snacks direkt auf dein Tablett!";
-                titleColor = new Color(0.25f, 0.96f, 1f);
+                titleColor = new Color(0.180f, 0.769f, 0.714f); // #2EC4B6
                 break;
 
             case SnackItemType.TimeBonusPowerUp:
                 title = "ZEIT-BONUS (+5s)";
                 body = "Schenkt dir +5 Sekunden Extra-Zeit und +25 Bonuspunkte für einen höheren Rekord!";
-                titleColor = new Color(1f, 0.90f, 0.25f);
+                titleColor = new Color(0.961f, 0.651f, 0.137f); // #F5A623
                 break;
 
             case SnackItemType.Hazard:
                 title = "ACHTUNG: GAMMELDOSE!";
-                body = "Weiche giftigen grünen Dosen aus! Sie brechen deine Combo und kosten -3s & -15 Punkte.";
-                titleColor = new Color(0.65f, 1f, 0.28f);
+                body = "Weiche rot glühenden Dosen aus! Sie brechen deine Combo und kosten -3s & -15 Punkte.";
+                titleColor = new Color(0.910f, 0.365f, 0.290f); // #E85D4A
                 break;
 
             case SnackItemType.FeverPowerUp:
-                title = "FEVER-MODUS (x2)!";
+                title = "OVERDRIVE (x2)!";
                 body = "Verdoppelt für kurze Zeit alle Snack-Punkte zusätzlich zum Combo-Multiplikator!";
-                titleColor = new Color(1f, 0.45f, 0.92f);
+                titleColor = new Color(0.961f, 0.651f, 0.137f); // #F5A623
                 break;
 
             default:

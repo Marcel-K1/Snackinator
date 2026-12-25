@@ -33,15 +33,15 @@ public class EndScreenLeaderboardUI : MonoBehaviour
             var sb = new StringBuilder();
             if (alwaysShowNameInput)
             {
-                sb.AppendLine($"<color=#FFD23F>REKORD: {highScore} PKT</color>");
+                sb.AppendLine($"<color=#F5A623>REKORD: {highScore} PKT</color>");
             }
             else
             {
-                sb.AppendLine($"<color=#7DF2FF>PUNKTE: {lastScore}</color>   |   <color=#FFD23F>REKORD: {highScore}</color>");
+                sb.AppendLine($"<color=#2EC4B6>PUNKTE: {lastScore}</color>   |   <color=#F5A623>REKORD: {highScore}</color>");
             }
             if (!string.IsNullOrEmpty(runSummary))
             {
-                sb.Append(runSummary);
+                sb.Append($"<color=#F2E9D8>{runSummary}</color>");
             }
             scoreSummaryText.text = sb.ToString().TrimEnd();
         }
@@ -111,7 +111,7 @@ public class EndScreenLeaderboardUI : MonoBehaviour
         if (saveStatusText != null)
         {
             saveStatusText.text = "GESPEICHERT!";
-            saveStatusText.color = new Color(0.32f, 1f, 0.56f, 1f);
+            saveStatusText.color = new Color(0.180f, 0.769f, 0.714f, 1f);
         }
 
         RefreshLeaderboardPreview();
@@ -135,7 +135,7 @@ public class EndScreenLeaderboardUI : MonoBehaviour
             int count = Mathf.Min(3, entries.Count);
             for (int i = 0; i < count; i++)
             {
-                string col = i == 0 ? "#FFD23F" : "#7DF2FF";
+                string col = i == 0 ? "#F5A623" : "#2EC4B6";
                 sb.AppendLine($"<color={col}>#{i + 1} {entries[i].playerName.ToUpperInvariant()}</color> — {entries[i].score} PKT");
             }
         }

@@ -9,6 +9,12 @@ public class ShopAndMetaUI : MonoBehaviour
     [Header("MainMenu Compact Header")]
     [SerializeField] private TextMeshProUGUI coinsText;
     [SerializeField] private TextMeshProUGUI highscoreBadgeText;
+    [SerializeField] private MenuRobotCatcher menuRobotCatcher;
+
+    [Header("Difficulty Mode Selector (Unlocked by Highscore)")]
+    [SerializeField] private Button[] difficultyButtons;
+    [SerializeField] private TextMeshProUGUI[] difficultyLabels;
+    [SerializeField] private Image[] difficultyBackgrounds;
 
     [Header("Shop Panel (Only Working Content!)")]
     [SerializeField] private GameObject shopPanel;
@@ -18,18 +24,44 @@ public class ShopAndMetaUI : MonoBehaviour
     [SerializeField] private Button plateUpgradeButton;
     [SerializeField] private TextMeshProUGUI magnetUpgradeText;
     [SerializeField] private Button magnetUpgradeButton;
+    [SerializeField] private TextMeshProUGUI bonusChanceUpgradeText;
+    [SerializeField] private Button bonusChanceUpgradeButton;
 
-    [Header("Skins (4 Buttons)")]
+    [Header("Robot & Tray Skins (4 Buttons)")]
     [SerializeField] private Button[] skinButtons;
     [SerializeField] private TextMeshProUGUI[] skinButtonLabels;
 
-    [Header("Leaderboard Panel (Local Named Top 5)")]
+    [Header("Vending Machine Themes (3 Buttons)")]
+    [SerializeField] private Button[] themeButtons;
+    [SerializeField] private TextMeshProUGUI[] themeButtonLabels;
+
+    [Header("Rekorde / Aufgaben / Erfolge Panel")]
     [SerializeField] private GameObject leaderboardPanel;
     [SerializeField] private TextMeshProUGUI leaderboardText;
     [SerializeField] private TextMeshProUGUI leaderboardStatsText;
+    [SerializeField] private GameObject leaderboardTabContent;
+    [SerializeField] private GameObject missionsTabContent;
+    [SerializeField] private GameObject achievementsTabContent;
+    [SerializeField] private TextMeshProUGUI dailyMissionsText;
+    [SerializeField] private TextMeshProUGUI achievementsText;
+    [SerializeField] private Image[] tabButtonBackgrounds;
+
+    [Header("Palette Colors")]
+    [SerializeField] private Color activeAccent = new Color(0.180f, 0.769f, 0.714f, 1f);  // #2EC4B6
+    [SerializeField] private Color secondaryFill = new Color(0.125f, 0.188f, 0.235f, 1f); // #20303C
+    [SerializeField] private Color lockedFill = new Color(0.094f, 0.133f, 0.165f, 1f);    // #18222A
+    [SerializeField] private Color darkInk = new Color(0.071f, 0.106f, 0.133f, 1f);       // #121B22
+    [SerializeField] private Color creamInk = new Color(0.949f, 0.914f, 0.847f, 1f);      // #F2E9D8
+    [SerializeField] private Color mutedInk = new Color(0.576f, 0.659f, 0.714f, 1f);      // #93A8B6
+
+    private int activeRekordeTab;
 
     private void Start()
     {
+        if (menuRobotCatcher == null)
+        {
+            menuRobotCatcher = FindAnyObjectByType<MenuRobotCatcher>();
+        }
         if (shopPanel != null)
         {
             shopPanel.SetActive(false);
@@ -38,50 +70,67 @@ public class ShopAndMetaUI : MonoBehaviour
         {
             leaderboardPanel.SetActive(false);
         }
+        ApplyRekordeTab(0);
         RefreshAll();
     }
 
     public void OpenShop()
     {
-        if (leaderboardPanel != null)
-        {
-            leaderboardPanel.SetActive(false);
-        }
-        if (shopPanel != null)
-        {
-            shopPanel.SetActive(true);
-        }
+        if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        if (shopPanel != null) shopPanel.SetActive(true);
         RefreshAll();
     }
 
     public void CloseShop()
     {
-        if (shopPanel != null)
-        {
-            shopPanel.SetActive(false);
-        }
+        if (shopPanel != null) shopPanel.SetActive(false);
         RefreshAll();
     }
 
     public void OpenLeaderboard()
     {
-        if (shopPanel != null)
-        {
-            shopPanel.SetActive(false);
-        }
-        if (leaderboardPanel != null)
-        {
-            leaderboardPanel.SetActive(true);
-        }
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (leaderboardPanel != null) leaderboardPanel.SetActive(true);
+        ApplyRekordeTab(activeRekordeTab);
         RefreshAll();
     }
 
     public void CloseLeaderboard()
     {
-        if (leaderboardPanel != null)
+        if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        RefreshAll();
+    }
+
+    public void ShowLeaderboardTab() { ApplyRekordeTab(0); RefreshAll(); }
+    public void ShowMissionsTab() { ApplyRekordeTab(1); RefreshAll(); }
+    public void ShowAchievementsTab() { ApplyRekordeTab(2); RefreshAll(); }
+
+    private void ApplyRekordeTab(int tab)
+    {
+        activeRekordeTab = Mathf.Clamp(tab, 0, 2);
+        if (leaderboardTabContent != null) leaderboardTabContent.SetActive(activeRekordeTab == 0);
+        if (missionsTabContent != null) missionsTabContent.SetActive(activeRekordeTab == 1);
+        if (achievementsTabContent != null) achievementsTabContent.SetActive(activeRekordeTab == 2);
+
+        if (tabButtonBackgrounds != null)
         {
-            leaderboardPanel.SetActive(false);
+            for (int i = 0; i < tabButtonBackgrounds.Length; i++)
+            {
+                if (tabButtonBackgrounds[i] != null)
+                {
+                    tabButtonBackgrounds[i].color = (i == activeRekordeTab) ? activeAccent : secondaryFill;
+                }
+            }
         }
+    }
+
+    public void SelectDifficulty(int modeIndex)
+    {
+        if (ProgressionManager.GetSelectedDifficulty() == (GameDifficultyMode)modeIndex)
+        {
+            return;
+        }
+        ProgressionManager.TrySelectDifficulty((GameDifficultyMode)modeIndex);
         RefreshAll();
     }
 
@@ -97,41 +146,97 @@ public class ShopAndMetaUI : MonoBehaviour
         RefreshAll();
     }
 
+    public void BuyBonusChanceUpgrade()
+    {
+        ProgressionManager.TryBuyBonusChanceUpgrade();
+        RefreshAll();
+    }
+
     public void SelectSkin(int index)
     {
         ProgressionManager.TryBuyOrSelectSkin(index);
+        if (menuRobotCatcher != null)
+        {
+            menuRobotCatcher.RefreshSkin();
+        }
+        RefreshAll();
+    }
+
+    public void SelectMachineTheme(int index)
+    {
+        ProgressionManager.TryBuyOrSelectMachineTheme(index);
         RefreshAll();
     }
 
     public void RefreshAll()
     {
         ProgressionSaveData d = ProgressionManager.Data;
-        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
+        int displayHighScore = Mathf.Max(ProgressionManager.GetEffectiveHighScore(), Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)));
         string coinLine = $"COINS: {d.coins}";
 
-        if (coinsText != null)
-        {
-            coinsText.text = coinLine;
-        }
-        if (shopCoinsText != null)
-        {
-            shopCoinsText.text = coinLine;
-        }
-        if (highscoreBadgeText != null)
-        {
-            highscoreBadgeText.text = $"REKORD: {highScore}";
-        }
+        if (coinsText != null) coinsText.text = coinLine;
+        if (shopCoinsText != null) shopCoinsText.text = coinLine;
+        if (highscoreBadgeText != null) highscoreBadgeText.text = $"REKORD: {displayHighScore}";
         if (shopMissionText != null)
         {
-            shopMissionText.text = $"AKTIVE MISSION: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
+            shopMissionText.text = $"MISSION: {ProgressionManager.GetCurrentMissionDescription()} (+{ProgressionManager.GetCurrentMissionReward()} C)";
         }
 
+        RefreshDifficultyButtons();
+        RefreshUpgrades(d);
+        RefreshSkins(d);
+        RefreshThemes(d);
+        RefreshLeaderboardPanel(d);
+    }
+
+    private void RefreshDifficultyButtons()
+    {
+        GameDifficultyMode selected = ProgressionManager.GetSelectedDifficulty();
+        for (int i = 0; i < ProgressionManager.Difficulties.Length; i++)
+        {
+            DifficultyDefinition def = ProgressionManager.Difficulties[i];
+            bool unlocked = ProgressionManager.IsDifficultyUnlocked(def.mode);
+            bool active = selected == def.mode;
+
+            if (difficultyLabels != null && i < difficultyLabels.Length && difficultyLabels[i] != null)
+            {
+                if (!unlocked)
+                {
+                    difficultyLabels[i].text = $"{def.displayName}\n[AB {def.unlockHighscore}]";
+                    difficultyLabels[i].color = mutedInk;
+                }
+                else if (active)
+                {
+                    difficultyLabels[i].text = $"{def.displayName}\nx{def.scoreMultiplier:0.##}";
+                    difficultyLabels[i].color = darkInk;
+                }
+                else
+                {
+                    difficultyLabels[i].text = $"{def.displayName}\nx{def.scoreMultiplier:0.##}";
+                    difficultyLabels[i].color = creamInk;
+                }
+            }
+
+            if (difficultyBackgrounds != null && i < difficultyBackgrounds.Length && difficultyBackgrounds[i] != null)
+            {
+                difficultyBackgrounds[i].color = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
+            }
+
+            if (difficultyButtons != null && i < difficultyButtons.Length && difficultyButtons[i] != null)
+            {
+                difficultyButtons[i].interactable = unlocked;
+            }
+        }
+    }
+
+    private void RefreshUpgrades(ProgressionSaveData d)
+    {
         int plateCost = ProgressionManager.GetNextPlateUpgradeCost();
         if (plateUpgradeText != null)
         {
             plateUpgradeText.text = plateCost < 0
-                ? $"TELLER-BREITE LV.{d.plateWidthLevel} (MAX)"
-                : $"TELLER-BREITE LV.{d.plateWidthLevel}  (+8%)  —  {plateCost} C";
+                ? $"GREIFER-BREITE LV.{d.plateWidthLevel} (MAX)"
+                : $"GREIFER-BREITE LV.{d.plateWidthLevel} (+8%) — {plateCost} C";
         }
         if (plateUpgradeButton != null)
         {
@@ -143,13 +248,28 @@ public class ShopAndMetaUI : MonoBehaviour
         {
             magnetUpgradeText.text = magnetCost < 0
                 ? $"MAGNET-DAUER LV.{d.magnetLevel} (MAX)"
-                : $"MAGNET-DAUER LV.{d.magnetLevel}  (+1.5s)  —  {magnetCost} C";
+                : $"MAGNET-DAUER LV.{d.magnetLevel} (+1.5s) — {magnetCost} C";
         }
         if (magnetUpgradeButton != null)
         {
             magnetUpgradeButton.interactable = magnetCost >= 0 && d.coins >= magnetCost;
         }
 
+        int bonusCost = ProgressionManager.GetNextBonusChanceUpgradeCost();
+        if (bonusChanceUpgradeText != null)
+        {
+            bonusChanceUpgradeText.text = bonusCost < 0
+                ? $"BONUS-CHANCE LV.{d.bonusChanceLevel} (MAX)"
+                : $"BONUS-CHANCE LV.{d.bonusChanceLevel} (+12%) — {bonusCost} C";
+        }
+        if (bonusChanceUpgradeButton != null)
+        {
+            bonusChanceUpgradeButton.interactable = bonusCost >= 0 && d.coins >= bonusCost;
+        }
+    }
+
+    private void RefreshSkins(ProgressionSaveData d)
+    {
         for (int i = 0; i < ProgressionManager.Skins.Length; i++)
         {
             SkinDefinition skin = ProgressionManager.Skins[i];
@@ -158,18 +278,9 @@ public class ShopAndMetaUI : MonoBehaviour
 
             if (skinButtonLabels != null && i < skinButtonLabels.Length && skinButtonLabels[i] != null)
             {
-                if (active)
-                {
-                    skinButtonLabels[i].text = $"{skin.displayName}\n[AKTIV]";
-                }
-                else if (unlocked)
-                {
-                    skinButtonLabels[i].text = $"{skin.displayName}\n[WÄHLEN]";
-                }
-                else
-                {
-                    skinButtonLabels[i].text = $"{skin.displayName}\n{skin.cost} C";
-                }
+                if (active) skinButtonLabels[i].text = $"{skin.displayName}\n[AKTIV]";
+                else if (unlocked) skinButtonLabels[i].text = $"{skin.displayName}\n[WAHL]";
+                else skinButtonLabels[i].text = $"{skin.displayName}\n{skin.cost} C";
             }
 
             if (skinButtons != null && i < skinButtons.Length && skinButtons[i] != null)
@@ -177,7 +288,32 @@ public class ShopAndMetaUI : MonoBehaviour
                 skinButtons[i].interactable = !active && (unlocked || d.coins >= skin.cost);
             }
         }
+    }
 
+    private void RefreshThemes(ProgressionSaveData d)
+    {
+        for (int i = 0; i < ProgressionManager.MachineThemes.Length; i++)
+        {
+            MachineThemeDefinition theme = ProgressionManager.MachineThemes[i];
+            bool unlocked = ProgressionManager.IsMachineThemeUnlocked(i);
+            bool active = d.selectedMachineThemeIndex == i;
+
+            if (themeButtonLabels != null && i < themeButtonLabels.Length && themeButtonLabels[i] != null)
+            {
+                if (active) themeButtonLabels[i].text = $"{theme.displayName}\n[AKTIV]";
+                else if (unlocked) themeButtonLabels[i].text = $"{theme.displayName}\n[WAHL]";
+                else themeButtonLabels[i].text = $"{theme.displayName}\n{theme.cost} C";
+            }
+
+            if (themeButtons != null && i < themeButtons.Length && themeButtons[i] != null)
+            {
+                themeButtons[i].interactable = !active && (unlocked || d.coins >= theme.cost);
+            }
+        }
+    }
+
+    private void RefreshLeaderboardPanel(ProgressionSaveData d)
+    {
         if (leaderboardText != null)
         {
             List<LeaderboardEntry> entries = ProgressionManager.GetLeaderboard();
@@ -191,8 +327,8 @@ public class ShopAndMetaUI : MonoBehaviour
                 for (int i = 0; i < entries.Count; i++)
                 {
                     LeaderboardEntry e = entries[i];
-                    string colorHex = i == 0 ? "#FFD23F" : (i == 1 ? "#7DF2FF" : "#E8F0FF");
-                    sb.AppendLine($"<color={colorHex}>#{i + 1}   {e.playerName.ToUpperInvariant()}</color>   —   <b>{e.score} PKT</b>");
+                    string colorHex = i == 0 ? "#F5A623" : (i == 1 ? "#2EC4B6" : "#F2E9D8");
+                    sb.AppendLine($"<color={colorHex}>#{i + 1}  {e.playerName.ToUpperInvariant()}</color>  —  <b>{e.score} PKT</b>");
                 }
             }
             leaderboardText.text = sb.ToString().TrimEnd();
@@ -200,7 +336,39 @@ public class ShopAndMetaUI : MonoBehaviour
 
         if (leaderboardStatsText != null)
         {
-            leaderboardStatsText.text = $"RUNS: {d.totalRuns}   |   SNACKS GEFANGEN: {d.totalSnacksCaught}";
+            int achCount = ProgressionManager.GetUnlockedAchievementCount();
+            leaderboardStatsText.text = $"RUNS: {d.totalRuns}  |  SNACKS: {d.totalSnacksCaught}  |  ERFOLGE: {achCount}/{ProgressionManager.Achievements.Length}";
+        }
+
+        if (dailyMissionsText != null)
+        {
+            List<DailyMissionProgress> dailies = ProgressionManager.GetDailyMissions();
+            var sb = new StringBuilder();
+            sb.AppendLine($"<color=#F5A623>RUN-MISSION (+{ProgressionManager.GetCurrentMissionReward()} C)</color>");
+            sb.AppendLine(ProgressionManager.GetCurrentMissionDescription());
+            sb.AppendLine();
+            sb.AppendLine("<color=#2EC4B6>TAGES-AUFGABEN</color>");
+            for (int i = 0; i < dailies.Count; i++)
+            {
+                DailyMissionProgress dm = dailies[i];
+                string status = dm.completed ? "<color=#24F070>[OK]</color>" : $"[{dm.progress}/{dm.target}]";
+                sb.AppendLine($"{status}  {dm.description} (+{dm.rewardCoins} C)");
+            }
+            dailyMissionsText.text = sb.ToString().TrimEnd();
+        }
+
+        if (achievementsText != null)
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < ProgressionManager.Achievements.Length; i++)
+            {
+                AchievementDefinition ach = ProgressionManager.Achievements[i];
+                bool unlocked = ProgressionManager.IsAchievementUnlocked(ach.id);
+                string tag = unlocked ? "<color=#24F070>[OK]</color>" : "<color=#6F8594>[--]</color>";
+                string titleCol = unlocked ? "#F5A623" : "#93A8B6";
+                sb.AppendLine($"{tag}  <color={titleCol}>{ach.title}</color>  —  {ach.description} (+{ach.rewardCoins} C)");
+            }
+            achievementsText.text = sb.ToString().TrimEnd();
         }
     }
 }

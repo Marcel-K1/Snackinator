@@ -6,9 +6,15 @@ public class MenuRobotCatcher : MonoBehaviour
     [Header("Robot States & Sprites")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite idleSprite;
+    [SerializeField] private Sprite blinkSprite;
     [SerializeField] private Sprite happySprite;
     [SerializeField] private Sprite missSprite;
     [SerializeField] private Sprite sleepSprite;
+
+    [Header("Friendly Blinking")]
+    [Min(1f)] [SerializeField] private float blinkMinInterval = 2.6f;
+    [Min(1.5f)] [SerializeField] private float blinkMaxInterval = 4.8f;
+    [Min(0.05f)] [SerializeField] private float blinkDuration = 0.14f;
 
     [Header("Movement & Idle")]
     [SerializeField] private float baseY = -1.65f;
@@ -47,14 +53,16 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private GameObject[] blockingPanels;
 
     [Header("Visual Juice (No Highscore Change!)")]
-    [SerializeField] private Color popupColor = new Color(1f, 0.88f, 0.24f, 1f);
-    [SerializeField] private Color resetPopupColor = new Color(0.32f, 0.96f, 1f, 1f);
+    [SerializeField] private Color popupColor = new Color(0.961f, 0.651f, 0.137f, 1f);      // #F5A623
+    [SerializeField] private Color resetPopupColor = new Color(0.180f, 0.769f, 0.714f, 1f); // #2EC4B6
 
     private Vector3 baseScale = Vector3.one;
     private float velX;
     private float popTimer;
     private float happyTimer;
     private float missTimer;
+    private float blinkCooldown;
+    private float blinkTimer;
     private float idlePhase;
     private float currentChubbyFactor;
     private float currentSitBlend;
@@ -92,6 +100,20 @@ public class MenuRobotCatcher : MonoBehaviour
         transform.position = new Vector3(p.x, baseY, p.z);
 
         ApplySpriteState("Idle", idleSprite);
+        blinkCooldown = Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
+    }
+
+    private void Start()
+    {
+        RefreshSkin();
+    }
+
+    public void RefreshSkin()
+    {
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = ProgressionManager.GetSelectedSkin().color;
+        }
     }
 
     private void OnEnable()
@@ -216,7 +238,25 @@ public class MenuRobotCatcher : MonoBehaviour
         }
         else
         {
-            ApplySpriteState("Idle", idleSprite);
+            if (blinkTimer > 0f)
+            {
+                blinkTimer = Mathf.Max(0f, blinkTimer - dt);
+                ApplySpriteState("Idle", blinkSprite != null ? blinkSprite : idleSprite);
+            }
+            else
+            {
+                blinkCooldown -= dt;
+                if (blinkCooldown <= 0f && blinkSprite != null)
+                {
+                    blinkTimer = blinkDuration;
+                    blinkCooldown = Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
+                    ApplySpriteState("Idle", blinkSprite);
+                }
+                else
+                {
+                    ApplySpriteState("Idle", idleSprite);
+                }
+            }
         }
 
         CheckMouthCatches();

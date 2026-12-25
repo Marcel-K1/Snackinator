@@ -5,14 +5,18 @@ using UnityEngine;
 public class SnackShelfVisuals : MonoBehaviour
 {
     [Header("Shelf Columns (World X)")]
-    [SerializeField] private float[] columnXs = { -7.54f, -1.50f, 4.54f };
+    [SerializeField] private float[] columnXs = { -7.2f, -1.5f, 4.2f };
 
     [Header("Advancing Snack Animation (Small Back -> Full Front)")]
-    [Min(0.2f)] [SerializeField] private float advanceDuration = 0.78f;
-    [Range(0.1f, 0.8f)] [SerializeField] private float startScaleFactor = 0.24f;
-    [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.88f);
-    [Range(0.1f, 1f)] [SerializeField] private float startBrightness = 0.34f;
+    [Min(0.2f)] [SerializeField] private float advanceDuration = 0.72f;
+    [Range(0.1f, 0.8f)] [SerializeField] private float startScaleFactor = 0.28f;
+    [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.85f);
+    [Range(0.1f, 1f)] [SerializeField] private float startBrightness = 0.42f;
     [SerializeField] private int previewSortingOrder = 3;
+
+    [Header("Telegraph Highlight for High-Value & Bonus Items")]
+    [SerializeField] private float highValueThreshold = 10f;
+    [SerializeField] private float highValueScalePulse = 1.08f;
 
     private class AdvancingItem
     {
@@ -23,6 +27,7 @@ public class SnackShelfVisuals : MonoBehaviour
         public float duration;
         public Vector3 targetScale;
         public Color baseTint;
+        public bool isHighlighted;
         public GameObject obj;
         public SpriteRenderer sr;
         public SpriteRenderer glowSr;
@@ -33,17 +38,46 @@ public class SnackShelfVisuals : MonoBehaviour
     private readonly List<AdvancingItem> activeItems = new List<AdvancingItem>();
     private readonly HashSet<int> occupiedSlots = new HashSet<int>();
     private readonly Stack<GameObject> previewPool = new Stack<GameObject>();
-    private Sprite glowSprite;
 
     public float[] ColumnXs => columnXs;
     public int ActiveAdvanceCount => activeItems.Count;
 
-    private void Awake()
+    public int GetClosestColumnIndex(float worldX)
     {
-        // Load glow sprite fallback from existing bonus prefabs if needed later
+        if (columnXs == null || columnXs.Length == 0)
+        {
+            return 0;
+        }
+        int bestIdx = 0;
+        float bestDist = float.MaxValue;
+        for (int i = 0; i < columnXs.Length; i++)
+        {
+            float d = Mathf.Abs(worldX - columnXs[i]);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                bestIdx = i;
+            }
+        }
+        return bestIdx;
+    }
+
+    public bool IsColumnFree(float spawnY, int colIdx)
+    {
+        if (columnXs == null || colIdx < 0 || colIdx >= columnXs.Length)
+        {
+            return false;
+        }
+        int shelfKey = Mathf.RoundToInt(spawnY * 10f);
+        return !occupiedSlots.Contains(shelfKey * 16 + colIdx);
     }
 
     public bool TryStartAdvance(SnackConfig config, Action<float, float> onComplete)
+    {
+        return TryStartAdvanceInColumn(config, -1, onComplete);
+    }
+
+    public bool TryStartAdvanceInColumn(SnackConfig config, int preferredColumn, Action<float, float> onComplete)
     {
         if (config == null || config.prefab == null || columnXs == null || columnXs.Length == 0)
         {
@@ -51,22 +85,35 @@ public class SnackShelfVisuals : MonoBehaviour
         }
 
         int shelfKey = Mathf.RoundToInt(config.spawnY * 10f);
-        var freeCols = new List<int>(columnXs.Length);
-        for (int i = 0; i < columnXs.Length; i++)
+        int pickedCol = -1;
+
+        if (preferredColumn >= 0 && preferredColumn < columnXs.Length)
         {
-            int key = shelfKey * 16 + i;
-            if (!occupiedSlots.Contains(key))
+            int prefKey = shelfKey * 16 + preferredColumn;
+            if (!occupiedSlots.Contains(prefKey))
             {
-                freeCols.Add(i);
+                pickedCol = preferredColumn;
             }
         }
 
-        if (freeCols.Count == 0)
+        if (pickedCol < 0)
         {
-            return false;
+            var freeCols = new List<int>(columnXs.Length);
+            for (int i = 0; i < columnXs.Length; i++)
+            {
+                int key = shelfKey * 16 + i;
+                if (!occupiedSlots.Contains(key))
+                {
+                    freeCols.Add(i);
+                }
+            }
+            if (freeCols.Count == 0)
+            {
+                return false;
+            }
+            pickedCol = freeCols[UnityEngine.Random.Range(0, freeCols.Count)];
         }
 
-        int pickedCol = freeCols[UnityEngine.Random.Range(0, freeCols.Count)];
         int slotKey = shelfKey * 16 + pickedCol;
         float x = columnXs[pickedCol];
         float targetY = config.spawnY;
@@ -83,7 +130,7 @@ public class SnackShelfVisuals : MonoBehaviour
         sr.sortingLayerName = prefabSr.sortingLayerName;
         sr.sortingOrder = previewSortingOrder;
 
-        // Optional bonus glow preview matching real item aura!
+        // Matching emerald/crimson bonus glow telegraph during shelf advance
         Transform glowChild = go.transform.Find("PreviewGlow");
         SpriteRenderer glowSr = null;
         Color glowCol = Color.clear;
@@ -102,7 +149,7 @@ public class SnackShelfVisuals : MonoBehaviour
             glowChild.localPosition = Vector3.zero;
             glowChild.localScale = prefabGlow.transform.localScale;
             glowSr = glowChild.GetComponent<SpriteRenderer>();
-            glowSr.sprite = pgSr != null ? pgSr.sprite : glowSprite;
+            glowSr.sprite = pgSr != null ? pgSr.sprite : null;
             glowSr.sortingLayerName = prefabSr.sortingLayerName;
             glowSr.sortingOrder = previewSortingOrder - 1;
             glowCol = prefabGlow.GlowColor;
@@ -111,6 +158,8 @@ public class SnackShelfVisuals : MonoBehaviour
         {
             glowChild.gameObject.SetActive(false);
         }
+
+        bool highlight = config.points >= highValueThreshold || config.itemType != SnackItemType.Regular || config.IsHazardItem;
 
         var item = new AdvancingItem
         {
@@ -121,6 +170,7 @@ public class SnackShelfVisuals : MonoBehaviour
             duration = Mathf.Max(0.2f, advanceDuration),
             targetScale = config.prefab.transform.localScale,
             baseTint = config.tintColor,
+            isHighlighted = highlight,
             obj = go,
             sr = sr,
             glowSr = glowSr,
@@ -155,7 +205,6 @@ public class SnackShelfVisuals : MonoBehaviour
 
             item.elapsed += dt;
             float rawT = Mathf.Clamp01(item.elapsed / item.duration);
-            // Smooth EaseOutCubic: smoothly emerges from the back toward the viewer!
             float inv = 1f - rawT;
             float eased = 1f - inv * inv * inv;
             ApplyItemProgress(item, eased);
@@ -182,16 +231,21 @@ public class SnackShelfVisuals : MonoBehaviour
         item.obj.transform.position = new Vector3(posX, posY, 0f);
 
         float scaleF = Mathf.Lerp(startScaleFactor, 1f, eased);
+        if (item.isHighlighted && eased > 0.65f)
+        {
+            float pulseT = Mathf.Sin(((eased - 0.65f) / 0.35f) * Mathf.PI);
+            scaleF *= Mathf.Lerp(1f, highValueScalePulse, pulseT);
+        }
         item.obj.transform.localScale = item.targetScale * scaleF;
 
-        float br = Mathf.Lerp(startBrightness, 1f, eased);
-        float alpha = Mathf.Lerp(0.42f, 1f, eased);
+        float br = Mathf.Lerp(item.isHighlighted ? Mathf.Min(1f, startBrightness + 0.16f) : startBrightness, 1f, eased);
+        float alpha = Mathf.Lerp(item.isHighlighted ? 0.62f : 0.48f, 1f, eased);
         item.sr.color = new Color(item.baseTint.r * br, item.baseTint.g * br, item.baseTint.b * br, alpha);
 
         if (item.glowSr != null && item.glowSr.gameObject.activeSelf)
         {
             Color gc = item.glowColor;
-            gc.a = item.glowColor.a * Mathf.Lerp(0.25f, 0.95f, eased);
+            gc.a = item.glowColor.a * Mathf.Lerp(0.45f, 1.0f, eased);
             item.glowSr.color = gc;
         }
     }

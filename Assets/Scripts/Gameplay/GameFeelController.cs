@@ -205,12 +205,12 @@ public class GameFeelController : MonoBehaviour
             }
             else if (PowerUpController.Instance != null && PowerUpController.Instance.IsMagnetActive)
             {
-                playerSprite.color = new Color(0.45f, 0.96f, 1f, 1f);
+                playerSprite.color = new Color(0.494f, 0.910f, 0.875f, 1f); // #7EE8DF
             }
             else if (feverActive)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f);
-                playerSprite.color = Color.Lerp(basePlayerColor, new Color(1f, 0.88f, 0.35f), pulse * 0.45f);
+                playerSprite.color = Color.Lerp(basePlayerColor, new Color(0.961f, 0.651f, 0.137f), pulse * 0.45f); // #F5A623
             }
             else
             {
