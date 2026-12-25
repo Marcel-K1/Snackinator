@@ -2,162 +2,174 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+[ExecuteAlways]
 [RequireComponent(typeof(RectTransform))]
 public class UIAnimatedLedBorder : MonoBehaviour
 {
-    [Header("LED Light Chain (Lichterkette)")]
-    [SerializeField] private float bulbSize = 9f;
-    [SerializeField] private float bulbSpacing = 28f;
-    [SerializeField] private float outset = 5f;
-    [SerializeField] private float chaseSpeed = 3.2f;
-    [SerializeField] private float waveDensity = 0.18f;
+    [Header("Smooth Continuous LED Strip Frame (No Bulbs!)")]
+    [SerializeField] private float stripThickness = 6f;
+    [SerializeField] private float outset = 4f;
+    [Min(1)] [SerializeField] private int segmentsPerLongEdge = 5;
+    [Min(1)] [SerializeField] private int segmentsPerShortEdge = 2;
+    [SerializeField] private float chaseSpeed = 0.65f;
     [SerializeField] private float phaseOffset = 0f;
-    [SerializeField] private float minAlpha = 0.42f;
+    [SerializeField] private float minAlpha = 0.62f;
     [SerializeField] private float maxAlpha = 1.0f;
-    [SerializeField] private float beatPulseStrength = 0.40f;
-    [SerializeField] private Sprite bulbSprite;
+    [SerializeField] private float beatPulseStrength = 0.35f;
+    [SerializeField] private Sprite stripSprite;
 
-    [Header("80s Neon Palette (Red, Purple, Blue + Amber & Mint)")]
+    [Header("80s Synth-Neon Palette (Hot Pink, Violet, Cyan-Blue)")]
     [SerializeField] private Color[] neonColors =
     {
-        new Color(1.000f, 0.180f, 0.333f, 1f), // Signal Red #FF2E55
-        new Color(0.710f, 0.216f, 0.949f, 1f), // Electric Purple #B537F2
-        new Color(0.180f, 0.545f, 1.000f, 1f), // Retro Neon Blue #2E8BFF
-        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Amber #FFB82E
-        new Color(0.157f, 0.898f, 0.753f, 1f), // Crisp Mint #28E5C0
+        new Color(1.000f, 0.176f, 0.584f, 1f), // Hot Pink #FF2D95
+        new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
+        new Color(0.118f, 0.784f, 1.000f, 1f), // Neon Cyan-Blue #1EC8FF
+        new Color(0.161f, 0.384f, 1.000f, 1f), // Deep Neon Blue #2962FF
     };
 
-    private readonly List<Image> bulbs = new List<Image>();
-    private readonly List<Vector3> bulbBaseScales = new List<Vector3>();
-    private RectTransform targetRect;
-    private Vector2 lastBuiltSize;
+    private readonly List<Image> segments = new List<Image>();
 
     private void Awake()
     {
-        targetRect = GetComponent<RectTransform>();
-        // Clean up legacy flat bar border if present
-        Transform legacy = transform.Find("AnimatedLedBorder");
-        if (legacy != null)
-        {
-            Destroy(legacy.gameObject);
-        }
-        RebuildChain();
+        CleanupLegacy();
+        BuildSmoothFrame();
     }
 
     private void OnEnable()
     {
-        if (bulbs.Count == 0)
+        CleanupLegacy();
+        if (segments.Count == 0)
         {
-            RebuildChain();
+            BuildSmoothFrame();
+        }
+        UpdateColors(0f);
+    }
+
+    private void CleanupLegacy()
+    {
+        foreach (string oldName in new[] { "LedLightChain", "AnimatedLedBorder" })
+        {
+            Transform old = transform.Find(oldName);
+            if (old != null)
+            {
+                if (Application.isPlaying) Destroy(old.gameObject);
+                else DestroyImmediate(old.gameObject);
+            }
         }
     }
 
-    public void RebuildChain()
+    public void BuildSmoothFrame()
     {
-        if (targetRect == null) targetRect = GetComponent<RectTransform>();
-        Rect r = targetRect.rect;
-        float w = Mathf.Max(40f, r.width + outset * 2f);
-        float h = Mathf.Max(30f, r.height + outset * 2f);
-        lastBuiltSize = new Vector2(r.width, r.height);
-
-        Transform holder = transform.Find("LedLightChain");
-        if (holder != null)
+        Transform existing = transform.Find("SmoothLedFrame");
+        if (existing != null)
         {
-            Destroy(holder.gameObject);
+            if (Application.isPlaying) Destroy(existing.gameObject);
+            else DestroyImmediate(existing.gameObject);
         }
 
-        var holderGo = new GameObject("LedLightChain", typeof(RectTransform));
-        holderGo.transform.SetParent(transform, false);
-        holderGo.transform.SetAsLastSibling();
-        var hrt = holderGo.GetComponent<RectTransform>();
-        hrt.anchorMin = Vector2.zero;
-        hrt.anchorMax = Vector2.one;
-        hrt.offsetMin = new Vector2(-outset, -outset);
-        hrt.offsetMax = new Vector2(outset, outset);
+        var frameGo = new GameObject("SmoothLedFrame", typeof(RectTransform));
+        frameGo.transform.SetParent(transform, false);
+        frameGo.transform.SetAsLastSibling();
+        var frt = frameGo.GetComponent<RectTransform>();
+        frt.anchorMin = Vector2.zero;
+        frt.anchorMax = Vector2.one;
+        frt.offsetMin = new Vector2(-outset, -outset);
+        frt.offsetMax = new Vector2(outset, outset);
 
-        bulbs.Clear();
-        bulbBaseScales.Clear();
+        segments.Clear();
 
-        float step = Mathf.Max(14f, bulbSpacing);
-        int topCount = Mathf.Max(4, Mathf.RoundToInt(w / step));
-        int sideCount = Mathf.Max(2, Mathf.RoundToInt(h / step));
-
-        // Walk perimeter clockwise: Top (L->R), Right (T->B), Bottom (R->L), Left (B->T)
-        for (int i = 0; i < topCount; i++)
+        // Walk clockwise perimeter with seamless overlapping smooth LED bars
+        // 1. Top edge (L -> R)
+        for (int i = 0; i < segmentsPerLongEdge; i++)
         {
-            float tx = i / (float)topCount;
-            CreateBulb(holderGo.transform, new Vector2(tx, 1f), bulbs.Count);
+            float x0 = i / (float)segmentsPerLongEdge;
+            float x1 = (i + 1) / (float)segmentsPerLongEdge;
+            CreateBar(frameGo.transform, $"T_{i}", new Vector2(x0, 1f), new Vector2(x1, 1f), new Vector2(0.5f, 1f), new Vector2(4f, stripThickness));
         }
-        for (int i = 0; i < sideCount; i++)
+        // 2. Right edge (T -> B)
+        for (int i = 0; i < segmentsPerShortEdge; i++)
         {
-            float ty = 1f - i / (float)sideCount;
-            CreateBulb(holderGo.transform, new Vector2(1f, ty), bulbs.Count);
+            float y1 = 1f - i / (float)segmentsPerShortEdge;
+            float y0 = 1f - (i + 1) / (float)segmentsPerShortEdge;
+            CreateBar(frameGo.transform, $"R_{i}", new Vector2(1f, y0), new Vector2(1f, y1), new Vector2(1f, 0.5f), new Vector2(stripThickness, 4f));
         }
-        for (int i = 0; i < topCount; i++)
+        // 3. Bottom edge (R -> L)
+        for (int i = 0; i < segmentsPerLongEdge; i++)
         {
-            float tx = 1f - i / (float)topCount;
-            CreateBulb(holderGo.transform, new Vector2(tx, 0f), bulbs.Count);
+            float x1 = 1f - i / (float)segmentsPerLongEdge;
+            float x0 = 1f - (i + 1) / (float)segmentsPerLongEdge;
+            CreateBar(frameGo.transform, $"B_{i}", new Vector2(x0, 0f), new Vector2(x1, 0f), new Vector2(0.5f, 0f), new Vector2(4f, stripThickness));
         }
-        for (int i = 0; i < sideCount; i++)
+        // 4. Left edge (B -> T)
+        for (int i = 0; i < segmentsPerShortEdge; i++)
         {
-            float ty = i / (float)sideCount;
-            CreateBulb(holderGo.transform, new Vector2(0f, ty), bulbs.Count);
+            float y0 = i / (float)segmentsPerShortEdge;
+            float y1 = (i + 1) / (float)segmentsPerShortEdge;
+            CreateBar(frameGo.transform, $"L_{i}", new Vector2(0f, y0), new Vector2(0f, y1), new Vector2(0f, 0.5f), new Vector2(stripThickness, 4f));
         }
     }
 
-    private void CreateBulb(Transform parent, Vector2 anchor, int index)
+    private void CreateBar(Transform parent, string name, Vector2 min, Vector2 max, Vector2 pivot, Vector2 sizeDelta)
     {
-        var go = new GameObject($"Bulb_{index}", typeof(RectTransform), typeof(Image));
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
         var rt = go.GetComponent<RectTransform>();
-        rt.anchorMin = rt.anchorMax = anchor;
-        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchorMin = min;
+        rt.anchorMax = max;
+        rt.pivot = pivot;
         rt.anchoredPosition = Vector2.zero;
-        rt.sizeDelta = new Vector2(bulbSize, bulbSize);
+        rt.sizeDelta = sizeDelta;
 
         var img = go.GetComponent<Image>();
         img.raycastTarget = false;
-        if (bulbSprite != null)
+        if (stripSprite != null)
         {
-            img.sprite = bulbSprite;
+            img.sprite = stripSprite;
+            img.type = Image.Type.Simple;
         }
-        bulbs.Add(img);
-        bulbBaseScales.Add(Vector3.one);
+        segments.Add(img);
     }
 
     private void Update()
     {
-        if (targetRect != null && (Mathf.Abs(targetRect.rect.width - lastBuiltSize.x) > 4f || Mathf.Abs(targetRect.rect.height - lastBuiltSize.y) > 4f))
+        if (segments.Count == 0)
         {
-            if (targetRect.rect.width > 10f && targetRect.rect.height > 10f)
+            Transform frame = transform.Find("SmoothLedFrame");
+            if (frame != null)
             {
-                RebuildChain();
+                for (int i = 0; i < frame.childCount; i++)
+                {
+                    if (frame.GetChild(i).TryGetComponent(out Image im)) segments.Add(im);
+                }
             }
+            if (segments.Count == 0) return;
         }
 
-        int count = bulbs.Count;
+        float time = Application.isPlaying ? Time.unscaledTime : 0f;
+        UpdateColors(time);
+    }
+
+    private void UpdateColors(float time)
+    {
+        int count = segments.Count;
         if (count == 0) return;
 
-        float beat = MenuMusicReactiveLights.Instance != null ? MenuMusicReactiveLights.Instance.BeatFlash : 0f;
-        float energy = MenuMusicReactiveLights.Instance != null ? MenuMusicReactiveLights.Instance.NormalizedEnergy : 0.4f;
-        float t = Time.unscaledTime * chaseSpeed + phaseOffset * 10f;
+        float beat = (Application.isPlaying && MenuMusicReactiveLights.Instance != null) ? MenuMusicReactiveLights.Instance.BeatFlash : 0f;
+        float energy = (Application.isPlaying && MenuMusicReactiveLights.Instance != null) ? MenuMusicReactiveLights.Instance.NormalizedEnergy : 0.45f;
+        float basePhase = time * chaseSpeed + phaseOffset;
 
         for (int i = 0; i < count; i++)
         {
-            Image img = bulbs[i];
+            Image img = segments[i];
             if (img == null) continue;
-
-            // Smooth marquee chase + alternating bright diode peak
-            float wave = 0.5f + 0.5f * Mathf.Sin((i * 0.9f) - t);
-            float sharp = Mathf.Pow(wave, 2.2f);
-            float palT = Mathf.Repeat(i * waveDensity - t * 0.045f + phaseOffset, 1f);
-            Color c = EvaluateNeon(palT);
-            c = Color.Lerp(c, Color.white, sharp * 0.35f + beat * 0.25f);
-            c.a = Mathf.Clamp01(Mathf.Lerp(minAlpha, maxAlpha, sharp * 0.72f + energy * 0.22f + beat * beatPulseStrength));
+            float norm = i / (float)count;
+            // Seamless clockwise neon wave + bright chaser highlight
+            float comet = 0.5f + 0.5f * Mathf.Sin((norm - basePhase) * Mathf.PI * 2f);
+            float lift = Mathf.Pow(comet, 2.0f);
+            Color c = EvaluateNeon(Mathf.Repeat(norm - basePhase * 0.45f, 1f));
+            c = Color.Lerp(c, Color.white, lift * 0.28f + beat * 0.24f);
+            c.a = Mathf.Clamp01(Mathf.Lerp(minAlpha, maxAlpha, 0.35f + lift * 0.50f + energy * 0.25f + beat * beatPulseStrength));
             img.color = c;
-
-            float sc = Mathf.Lerp(0.76f, 1.32f, sharp * 0.78f + beat * 0.28f);
-            img.transform.localScale = bulbBaseScales[i] * sc;
         }
     }
 

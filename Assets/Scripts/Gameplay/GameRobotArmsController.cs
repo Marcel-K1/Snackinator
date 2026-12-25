@@ -8,6 +8,17 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private SpriteRenderer leftArmRenderer;
     [SerializeField] private SpriteRenderer rightArmRenderer;
 
+    [Header("Neon Arm Edge Glow (Music & Action Reactive)")]
+    [SerializeField] private SpriteRenderer leftArmGlow;
+    [SerializeField] private SpriteRenderer rightArmGlow;
+    [SerializeField] private Color primaryGlowColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan-Blue #1EC8FF
+    [SerializeField] private Color secondaryGlowColor = new Color(1.000f, 0.176f, 0.584f, 1f); // Hot Pink #FF2D95
+    [SerializeField] private Color hazardGlowColor = new Color(1.000f, 0.180f, 0.333f, 1f);    // Signal Red #FF2E55
+    [SerializeField] private float glowMinAlpha = 0.30f;
+    [SerializeField] private float glowMaxAlpha = 0.90f;
+    [SerializeField] private float catchGlowSpike = 0.48f;
+    [SerializeField] private float musicGlowWeight = 0.45f;
+
     [Header("Movement Sources")]
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private AutomaticMovement armMovement;
@@ -154,6 +165,22 @@ public class GameRobotArmsController : MonoBehaviour
             float rrot = rightBaseRotZ - smoothNormX * maxTiltDegrees + kickT * catchKickAngle - recoilT * 12f;
             rightArm.localPosition = new Vector3(rx, ry, rightBasePos.z);
             rightArm.localEulerAngles = new Vector3(0f, 0f, rrot);
+        }
+
+        // Music- & action-reactive neon edge glow along both robot arms
+        if (leftArmGlow != null || rightArmGlow != null)
+        {
+            float musicEnergy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0.35f;
+            float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.0f);
+            float alpha = Mathf.Clamp01(Mathf.Lerp(glowMinAlpha, glowMaxAlpha, (musicEnergy * musicGlowWeight + beat * 0.45f + pulse * 0.2f)) + kickT * catchGlowSpike);
+
+            Color leftCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(primaryGlowColor, secondaryGlowColor, pulse * 0.55f);
+            Color rightCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(secondaryGlowColor, primaryGlowColor, pulse * 0.55f);
+            leftCol.a = alpha;
+            rightCol.a = alpha;
+            if (leftArmGlow != null) leftArmGlow.color = leftCol;
+            if (rightArmGlow != null) rightArmGlow.color = rightCol;
         }
     }
 }

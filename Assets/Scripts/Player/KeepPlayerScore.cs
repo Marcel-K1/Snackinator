@@ -11,12 +11,12 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private TextMeshProUGUI keypadMiniDisplayText;
     [SerializeField] private ScoreData scoreData;
 
-    [Header("Feedback Colors (80s Disco Palette)")]
-    [SerializeField] private Color amberColor = new Color(1.000f, 0.722f, 0.180f, 1f);  // #FFB82E
-    [SerializeField] private Color turqColor = new Color(0.157f, 0.898f, 0.753f, 1f);   // #28E5C0
-    [SerializeField] private Color coralColor = new Color(1.000f, 0.353f, 0.306f, 1f);  // #FF5A4E
-    [SerializeField] private Color signalRed = new Color(1.000f, 0.200f, 0.267f, 1f);   // #FF3344
-    [SerializeField] private Color creamColor = new Color(1.000f, 0.957f, 0.839f, 1f);  // #FFF4D6
+    [Header("Feedback Colors (80s Synth-Neon Palette)")]
+    [SerializeField] private Color amberColor = new Color(1.000f, 0.176f, 0.584f, 1f);  // Hot Pink #FF2D95
+    [SerializeField] private Color turqColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan-Blue #1EC8FF
+    [SerializeField] private Color coralColor = new Color(0.616f, 0.306f, 0.867f, 1f);  // Electric Violet #9D4EDD
+    [SerializeField] private Color signalRed = new Color(1.000f, 0.180f, 0.333f, 1f);   // Signal Red #FF2E55
+    [SerializeField] private Color creamColor = new Color(0.961f, 0.969f, 1.000f, 1f);  // Ice White #F5F7FF
 
     private float lastDisplayedScore = float.MinValue;
     private int lastStatusKey = int.MinValue;

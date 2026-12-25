@@ -13,14 +13,14 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [SerializeField] private SpriteRenderer[] worldGlowLights;
     [SerializeField] private bool preserveIndividualTint = true;
 
-    [Header("80s Neon Palette (Red, Purple, Blue + Warm Amber & Mint)")]
+    [Header("80s Synth-Neon Palette (Hot Pink, Violet, Cyan-Blue)")]
     [SerializeField] private Color[] discoPalette =
     {
-        new Color(1.000f, 0.180f, 0.333f, 1f), // Signal Red #FF2E55
-        new Color(0.710f, 0.216f, 0.949f, 1f), // Electric Purple #B537F2
-        new Color(0.180f, 0.545f, 1.000f, 1f), // Retro Neon Blue #2E8BFF
-        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Amber #FFB82E
-        new Color(0.157f, 0.898f, 0.753f, 1f), // Crisp Mint #28E5C0
+        new Color(1.000f, 0.176f, 0.584f, 1f), // Hot Pink #FF2D95
+        new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
+        new Color(0.118f, 0.784f, 1.000f, 1f), // Cyan-Blue #1EC8FF
+        new Color(0.161f, 0.384f, 1.000f, 1f), // Deep Neon Blue #2962FF
+        new Color(1.000f, 0.376f, 0.659f, 1f), // Neon Rose #FF60A8
     };
 
     [Header("Beat & Pulse Tuning")]

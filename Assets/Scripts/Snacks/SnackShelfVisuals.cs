@@ -11,10 +11,11 @@ public class SnackShelfVisuals : MonoBehaviour
     [SerializeField] private float[] shelfYs = { 13.55f, 8.55f, 3.45f, -1.60f, -6.70f };
     [SerializeField] private float globalShelfYOffset = 0f;
 
-    [Header("Advancing Snack Animation (Visible Early -> Front-Edge Drop)")]
+    [Header("Advancing Snack Animation (Visible Early -> Perspective Rail Glide -> Drop)")]
     [Min(0.4f)] [SerializeField] private float advanceDuration = 1.65f;
     [Range(0.2f, 0.85f)] [SerializeField] private float startScaleFactor = 0.46f;
-    [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.58f);
+    [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.68f);
+    [SerializeField] private float perspectiveConvergeX = 0.24f;
     [Range(0.2f, 1f)] [SerializeField] private float startBrightness = 0.62f;
     [SerializeField] private int previewSortingOrder = 3;
 
@@ -233,7 +234,10 @@ public class SnackShelfVisuals : MonoBehaviour
 
     private void ApplyItemProgress(AdvancingItem item, float rawT, float eased)
     {
-        float posX = item.x + Mathf.Lerp(startOffset.x, 0f, eased);
+        // Perspective rail convergence: outer columns start slightly angled toward central vanishing X
+        float vanishX = (columnXs != null && columnXs.Length >= 2) ? (columnXs[0] + columnXs[columnXs.Length - 1]) * 0.5f : -1.70f;
+        float railBackShiftX = (vanishX - item.x) * perspectiveConvergeX * 0.22f;
+        float posX = item.x + Mathf.Lerp(startOffset.x + railBackShiftX, 0f, eased);
         float posY = item.targetY + Mathf.Lerp(startOffset.y, 0f, eased);
         item.obj.transform.position = new Vector3(posX, posY, 0f);
 

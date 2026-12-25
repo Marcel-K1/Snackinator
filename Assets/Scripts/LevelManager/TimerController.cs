@@ -25,8 +25,8 @@ public class TimerController : MonoBehaviour
         new Keyframe(1.00f, 1.00f));
 
     [Header("Timer Display Palette")]
-    [SerializeField] private Color normalTimeColor = new Color(1.000f, 0.957f, 0.839f, 1f); // #FFF4D6
-    [SerializeField] private Color urgentTimeColor = new Color(1.000f, 0.200f, 0.267f, 1f); // #FF3344
+    [SerializeField] private Color normalTimeColor = new Color(0.961f, 0.969f, 1.000f, 1f); // Ice White #F5F7FF
+    [SerializeField] private Color urgentTimeColor = new Color(1.000f, 0.180f, 0.333f, 1f); // Signal Red #FF2E55
     [SerializeField] private float urgentThresholdSeconds = 10f;
 
     private bool timerGoing;

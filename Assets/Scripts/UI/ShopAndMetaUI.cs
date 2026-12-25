@@ -48,12 +48,12 @@ public class ShopAndMetaUI : MonoBehaviour
     [SerializeField] private Image[] tabButtonBackgrounds;
 
     [Header("Palette Colors")]
-    [SerializeField] private Color activeAccent = new Color(0.157f, 0.898f, 0.753f, 1f);  // Mint #28E5C0
-    [SerializeField] private Color secondaryFill = new Color(0.125f, 0.188f, 0.235f, 1f); // #20303C
-    [SerializeField] private Color lockedFill = new Color(0.094f, 0.133f, 0.165f, 1f);    // #18222A
-    [SerializeField] private Color darkInk = new Color(0.071f, 0.106f, 0.133f, 1f);       // #121B22
-    [SerializeField] private Color creamInk = new Color(0.949f, 0.914f, 0.847f, 1f);      // #F2E9D8
-    [SerializeField] private Color mutedInk = new Color(0.576f, 0.659f, 0.714f, 1f);      // #93A8B6
+    [SerializeField] private Color activeAccent = new Color(0.616f, 0.306f, 0.867f, 1f);  // Electric Violet #9D4EDD
+    [SerializeField] private Color secondaryFill = new Color(0.078f, 0.110f, 0.227f, 1f); // Deep Indigo #141C3A
+    [SerializeField] private Color lockedFill = new Color(0.051f, 0.075f, 0.157f, 1f);    // #0D1328
+    [SerializeField] private Color darkInk = new Color(0.961f, 0.969f, 1.000f, 1f);       // Ice White #F5F7FF
+    [SerializeField] private Color creamInk = new Color(0.961f, 0.969f, 1.000f, 1f);      // Ice White #F5F7FF
+    [SerializeField] private Color mutedInk = new Color(0.545f, 0.588f, 0.761f, 1f);      // Lavender Grey #8B96C2
 
     private int activeRekordeTab;
 

@@ -123,6 +123,8 @@ public static class LocalizationManager
         { "hud_combo_fmt",    ("COMBO {0}  •  x{1}", "COMBO {0}  •  x{1}") },
         { "hud_tut_banner",   ("DRAG TO CATCH  •  SCORE = RECORD  •  COINS = SHOP", "ZIEHE ZUM FANGEN  •  PUNKTE = REKORD  •  COINS = SHOP") },
         { "info_coins_vs_score", ("BEST = UNLOCKS MODES  •  COINS = SCORE + COMBO -> SHOP", "REKORD = SCHALTET MODI FREI  •  COINS = PUNKTE + COMBO -> SHOP") },
+        { "mini_modes",       ("MODES", "MODI") },
+        { "mini_shop",        ("SHOP", "SHOP") },
         { "shop_coins_hint",  ("EARN COINS EVERY RUN FROM SCORE, COMBOS & MISSIONS", "VERDIENE COINS PRO RUN DURCH PUNKTE, COMBOS & MISSIONEN") },
 
         // Floating Texts
