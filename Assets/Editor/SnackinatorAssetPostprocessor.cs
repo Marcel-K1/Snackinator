@@ -23,6 +23,7 @@ public class SnackinatorAssetPostprocessor : AssetPostprocessor
         "robot_arm_",
         "icon_",
         "vfx_",
+        "menu_lights_",
     };
 
     private void OnPreprocessTexture()
@@ -79,6 +80,11 @@ public class SnackinatorAssetPostprocessor : AssetPostprocessor
         importer.ReadTextureSettings(settings);
         settings.spriteAlignment = (int)SpriteAlignment.Center;
         settings.spritePivot = new Vector2(0.5f, 0.5f);
+        if (fileName.StartsWith("menu_lights_"))
+        {
+            // Keep full 1080x1920 rect so additive UI light masks align pixel-for-pixel with menu_alley_bg!
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+        }
         importer.SetTextureSettings(settings);
     }
 }

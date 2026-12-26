@@ -14,6 +14,20 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private Sprite blinkSprite;
     [SerializeField] private Sprite happySprite;
     [SerializeField] private Sprite missSprite;
+    [SerializeField] private Sprite lookUpSprite;
+
+    [Header("Look-Up Anticipation State (Inspector)")]
+    [Min(0.1f)] [SerializeField] private float lookUpAfterReactionDuration = 0.72f;
+    [SerializeField] private float lookUpHeightThresholdY = 2.6f;
+    [SerializeField] private float lookUpScaleLiftY = 1.045f;
+    [SerializeField] private float lookUpPosLiftY = 0.09f;
+
+    [Header("Visual Economy Catch Flights (NEVER Persisted!)")]
+    [SerializeField] private RectTransform bestTargetRect;
+    [SerializeField] private RectTransform coinsTargetRect;
+    [SerializeField] private Sprite scoreIcon;
+    [SerializeField] private Sprite coinIcon;
+    [SerializeField] private Color coinPopupColor = new Color(1.000f, 0.722f, 0.180f, 1f); // Gold #FFB82E
 
     [Header("Friendly Blinking")]
     [Min(1f)] [SerializeField] private float blinkMinInterval = 2.6f;
@@ -50,12 +64,22 @@ public class MenuRobotCatcher : MonoBehaviour
     private float popTimer;
     private float happyTimer;
     private float missTimer;
+    private float lookUpTimer;
+    private bool wasReacting;
     private float blinkCooldown;
     private float blinkTimer;
     private float idlePhase;
 
     public int VisualCatchCount { get; private set; }
     public string CurrentExpression { get; private set; } = "Idle";
+
+    public void TriggerLookUp(float duration = -1f)
+    {
+        lookUpTimer = duration > 0f ? duration : lookUpAfterReactionDuration;
+        happyTimer = 0f;
+        missTimer = 0f;
+        ApplySpriteState("LookUp", lookUpSprite != null ? lookUpSprite : idleSprite);
+    }
 
     private void Awake()
     {
@@ -109,11 +133,23 @@ public class MenuRobotCatcher : MonoBehaviour
         float dt = Time.deltaTime;
         idlePhase += dt;
 
+        bool reactingNow = happyTimer > 0f || missTimer > 0f;
         if (happyTimer > 0f) happyTimer = Mathf.Max(0f, happyTimer - dt);
         if (missTimer > 0f) missTimer = Mathf.Max(0f, missTimer - dt);
+        if (lookUpTimer > 0f) lookUpTimer = Mathf.Max(0f, lookUpTimer - dt);
         if (popTimer > 0f) popTimer = Mathf.Max(0f, popTimer - dt);
 
+        // Transition right after Happy/Miss reaction into an unmistakable Look-Up anticipation pose!
+        if (wasReacting && happyTimer <= 0f && missTimer <= 0f)
+        {
+            lookUpTimer = lookUpAfterReactionDuration;
+        }
+        wasReacting = reactingNow;
+
         MenuFallingSnack target = FindBestAirborneSnack();
+        bool incomingHigh = target != null && target.transform.position.y > transform.position.y + lookUpHeightThresholdY;
+        bool isLookingUp = lookUpTimer > 0f || (incomingHigh && happyTimer <= 0f && missTimer <= 0f);
+
         float desiredX = target != null
             ? Mathf.Clamp(target.transform.position.x, minX, maxX)
             : Mathf.Sin(idlePhase * 0.8f) * 1.15f;
@@ -121,6 +157,7 @@ public class MenuRobotCatcher : MonoBehaviour
         float newX = Mathf.SmoothDamp(transform.position.x, desiredX, ref velX, smoothTime, moveSpeed, dt);
         float moveFactor = Mathf.Clamp01(Mathf.Abs(velX) / Mathf.Max(0.1f, moveSpeed));
         float bobY = Mathf.Sin(idlePhase * walkBobFreq) * walkBobAmplitude * moveFactor + Mathf.Sin(idlePhase * 2.0f) * 0.035f;
+        if (isLookingUp) bobY += lookUpPosLiftY;
 
         transform.position = new Vector3(newX, baseY + bobY, transform.position.z);
 
@@ -132,7 +169,7 @@ public class MenuRobotCatcher : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, tilt);
 
         float popSx = 1f;
-        float popSy = 1f;
+        float popSy = isLookingUp ? lookUpScaleLiftY : 1f;
         if (popTimer > 0f)
         {
             float t = popTimer / Mathf.Max(0.01f, catchPopDuration);
@@ -149,6 +186,10 @@ public class MenuRobotCatcher : MonoBehaviour
         else if (missTimer > 0f)
         {
             ApplySpriteState("Miss", missSprite != null ? missSprite : idleSprite);
+        }
+        else if (isLookingUp && lookUpSprite != null)
+        {
+            ApplySpriteState("LookUp", lookUpSprite);
         }
         else if (blinkTimer > 0f)
         {
@@ -261,6 +302,17 @@ public class MenuRobotCatcher : MonoBehaviour
 
         // Purely visual feedback — NEVER touches HighScore, ScoreData, or PlayerPrefs!
         FloatingTextPool.Instance?.SpawnAtWorld(fxPos, $"+{pts}", popupColor, 1.08f);
+        if (FlyingDeltaPool.Instance != null)
+        {
+            if (bestTargetRect != null)
+            {
+                FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos, scoreIcon, $"+{pts}", popupColor, bestTargetRect, 0.92f);
+            }
+            if (coinsTargetRect != null)
+            {
+                FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos + new Vector3(0.45f, 0.35f, 0f), coinIcon, "+1", coinPopupColor, coinsTargetRect, 0.90f);
+            }
+        }
         if (CatchSunburstPool.Instance != null)
         {
             CatchSunburstPool.Instance.SpawnAt(fxPos, CatchSunburstPool.Instance.RegularColor, 0.92f);

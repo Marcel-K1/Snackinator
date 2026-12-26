@@ -73,6 +73,11 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     private float chaserPhase;
     private float themePhaseBias;
 
+    private int beatColorIndex;
+    private float fallbackBeatTimer;
+    private Color currentBeatColor = new Color(0.118f, 0.784f, 1.000f, 1f);
+    private Color complementaryBeatColor = new Color(1.000f, 0.176f, 0.584f, 1f);
+
     public float BassEnergy => smoothedBass;
     public float MidEnergy => smoothedMid;
     public float TrebleEnergy => smoothedTreble;
@@ -80,6 +85,8 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     public float BeatFlash => beatFlash;
     public bool IsBeatPeak { get; private set; }
     public bool HasLiveAudioSpectrum { get; private set; }
+    public Color CurrentBeatColor => currentBeatColor;
+    public Color ComplementaryBeatColor => complementaryBeatColor;
     public Color PrimaryColor => discoPalette != null && discoPalette.Length > 2 ? discoPalette[2] : Color.cyan;
     public Color SecondaryColor => discoPalette != null && discoPalette.Length > 0 ? discoPalette[0] : Color.magenta;
     public Color FeverColor => new Color(1.000f, 0.240f, 0.420f, 1f);
@@ -203,6 +210,33 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
             IsBeatPeak = true;
             beatTimer = beatCooldown;
             beatFlash = 1.0f;
+            fallbackBeatTimer = 0f;
+            if (discoPalette != null && discoPalette.Length > 0)
+            {
+                beatColorIndex = (beatColorIndex + 1) % discoPalette.Length;
+            }
+        }
+        else if (!hasLive)
+        {
+            fallbackBeatTimer += dt;
+            if (fallbackBeatTimer >= 1.15f)
+            {
+                fallbackBeatTimer = 0f;
+                beatFlash = 0.72f;
+                if (discoPalette != null && discoPalette.Length > 0)
+                {
+                    beatColorIndex = (beatColorIndex + 1) % discoPalette.Length;
+                }
+            }
+        }
+
+        if (discoPalette != null && discoPalette.Length > 0)
+        {
+            Color targetA = discoPalette[beatColorIndex % discoPalette.Length];
+            Color targetB = discoPalette[(beatColorIndex + Mathf.Max(1, discoPalette.Length / 2)) % discoPalette.Length];
+            float snap = Mathf.Clamp01(dt * 12f);
+            currentBeatColor = Color.Lerp(currentBeatColor, targetA, snap);
+            complementaryBeatColor = Color.Lerp(complementaryBeatColor, targetB, snap);
         }
 
         bool isFever = ComboSystem.Instance != null && ComboSystem.Instance.IsFeverActive;
@@ -296,10 +330,10 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
             }
         }
 
-        // 5. Additive interior wash
+        // 5. Keep interior wash disabled/minimal so sharp LED strips, displays & arm spotlights lead contrast!
         if (interiorDiscoWash != null)
         {
-            Color wc = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + 0.12f, 1f));
+            Color wc = currentBeatColor;
             wc.a = Mathf.Lerp(washMinAlpha, washMaxAlpha, energyDrive);
             interiorDiscoWash.color = wc;
         }

@@ -185,16 +185,18 @@ public class MenuMusicReactiveLights : MonoBehaviour
 
     private void ApplyLight(int idx, int count, Color originalTint, out Color outColor, out float outScale)
     {
-        float t = Mathf.Repeat(colorPhase + idx / (float)Mathf.Max(1, count), 1f);
+        // Crisp per-layer shape-matched pulsing (signs/vending/windows stay exact geometry!)
+        float t = Mathf.Repeat(colorPhase + idx * 0.25f, 1f);
         Color neonCol = EvaluatePalette(t);
         Color baseCol = preserveIndividualTint
-            ? Color.Lerp(originalTint, neonCol, colorShiftAmount + beatFlash * 0.20f)
+            ? Color.Lerp(originalTint, neonCol, colorShiftAmount + beatFlash * 0.14f)
             : neonCol;
-        float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.8f + idx * 1.15f);
-        float intensity = Mathf.Clamp01(smoothedEnergy * 0.65f + beatFlash * 0.45f + wave * 0.25f);
-        outColor = Color.Lerp(baseCol, Color.white, beatFlash * 0.22f);
+        // Alternate layers subtly between bass & mid energy so city feels rhythmically alive
+        float band = (idx % 3 == 0) ? smoothedBass : (idx % 3 == 1 ? smoothedEnergy : (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.6f + idx * 1.4f)));
+        float intensity = Mathf.Clamp01(band * 0.72f + beatFlash * 0.42f);
+        outColor = Color.Lerp(baseCol, Color.white, beatFlash * 0.12f);
         outColor.a = Mathf.Lerp(minAlpha, maxAlpha, intensity);
-        outScale = 1f + (smoothedBass * 0.55f + beatFlash * 0.45f) * scalePulse;
+        outScale = 1f + (smoothedBass * 0.35f + beatFlash * 0.35f) * scalePulse;
     }
 
     public Color EvaluatePalette(float t)

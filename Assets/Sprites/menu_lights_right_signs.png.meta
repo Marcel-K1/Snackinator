@@ -1,0 +1,991 @@
+fileFormatVersion: 2
+guid: 483f9b8a3eb3ebc208fc022b4089f300
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6357622620296519679
+    second: menu_lights_right_signs_0
+  - first:
+      213: -5433061328404282821
+    second: menu_lights_right_signs_1
+  - first:
+      213: 7469545240759549312
+    second: menu_lights_right_signs_2
+  - first:
+      213: 6778642917779387816
+    second: menu_lights_right_signs_3
+  - first:
+      213: -1873510434778117861
+    second: menu_lights_right_signs_4
+  - first:
+      213: -4333906053945629658
+    second: menu_lights_right_signs_5
+  - first:
+      213: -7625590834052394117
+    second: menu_lights_right_signs_6
+  - first:
+      213: 4942359506550291362
+    second: menu_lights_right_signs_7
+  - first:
+      213: -5633093440798363334
+    second: menu_lights_right_signs_8
+  - first:
+      213: 1494343144735007586
+    second: menu_lights_right_signs_9
+  - first:
+      213: -3867133385071181157
+    second: menu_lights_right_signs_10
+  - first:
+      213: 2463557008905950952
+    second: menu_lights_right_signs_11
+  - first:
+      213: 2793270887728857325
+    second: menu_lights_right_signs_12
+  - first:
+      213: -5292559672337022619
+    second: menu_lights_right_signs_13
+  - first:
+      213: -416871731131495018
+    second: menu_lights_right_signs_14
+  - first:
+      213: -6682480061826497894
+    second: menu_lights_right_signs_15
+  - first:
+      213: 1752905210253711287
+    second: menu_lights_right_signs_16
+  - first:
+      213: -5978700073198890666
+    second: menu_lights_right_signs_17
+  - first:
+      213: -7915867371181890533
+    second: menu_lights_right_signs_18
+  - first:
+      213: -6163030066279065252
+    second: menu_lights_right_signs_19
+  - first:
+      213: 8163977952700172058
+    second: menu_lights_right_signs_20
+  - first:
+      213: 3151637215739825798
+    second: menu_lights_right_signs_21
+  - first:
+      213: 4153771486930624629
+    second: menu_lights_right_signs_22
+  - first:
+      213: -6505014502119262002
+    second: menu_lights_right_signs_23
+  - first:
+      213: -139392290253731354
+    second: menu_lights_right_signs_24
+  - first:
+      213: 4794384636776174599
+    second: menu_lights_right_signs_25
+  - first:
+      213: 8498990373468511116
+    second: menu_lights_right_signs_26
+  - first:
+      213: -3963763255357118674
+    second: menu_lights_right_signs_27
+  - first:
+      213: 2597110332354210849
+    second: menu_lights_right_signs_28
+  - first:
+      213: 7369689455433890216
+    second: menu_lights_right_signs_29
+  - first:
+      213: 2718424217130537563
+    second: menu_lights_right_signs_30
+  - first:
+      213: 2660459614360870782
+    second: menu_lights_right_signs_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: menu_lights_right_signs_0
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1373
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100ec3539ef25c7a0800000000000000
+      internalID: -6357622620296519679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_1
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1328
+        width: 25
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b320d85e183e994b0800000000000000
+      internalID: -5433061328404282821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_2
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1280
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08dbe2532d729a760800000000000000
+      internalID: 7469545240759549312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_3
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 1208
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a53575a1d3921e50800000000000000
+      internalID: 6778642917779387816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_4
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 1148
+        width: 44
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1900149f24fff5e0800000000000000
+      internalID: -1873510434778117861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_5
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 1071
+        width: 71
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624e7ace76fdad3c0800000000000000
+      internalID: -4333906053945629658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_6
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1127
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7315ddd9857c2690800000000000000
+      internalID: -7625590834052394117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_7
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 1108
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab743419c9c69440800000000000000
+      internalID: 4942359506550291362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_8
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1111
+        width: 26
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3171aa6c5b33d1b0800000000000000
+      internalID: -5633093440798363334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 900
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263687a3c29fcb410800000000000000
+      internalID: 1494343144735007586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_10
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 861
+        width: 151
+        height: 201
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9247cbdcae255ac0800000000000000
+      internalID: -3867133385071181157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_11
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 852
+        width: 195
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e653cf0c00503220800000000000000
+      internalID: 2463557008905950952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_12
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 860
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0c480b211b3c620800000000000000
+      internalID: 2793270887728857325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_13
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 868
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5614bc9e40d0d86b0800000000000000
+      internalID: -5292559672337022619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_14
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 824
+        width: 111
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d41058e59f63af0800000000000000
+      internalID: -416871731131495018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_15
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 771
+        width: 46
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9283300acf0343a0800000000000000
+      internalID: -6682480061826497894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_16
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 828
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b79a1e5002935810800000000000000
+      internalID: 1752905210253711287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_17
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 828
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651d06eb5f3670da0800000000000000
+      internalID: -5978700073198890666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_18
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 757
+        width: 81
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b142993e090352290800000000000000
+      internalID: -7915867371181890533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_19
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 760
+        width: 44
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59526fcec4887aa0800000000000000
+      internalID: -6163030066279065252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_20
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 767
+        width: 47
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1780d081b64c4170800000000000000
+      internalID: 8163977952700172058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_21
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 744
+        width: 28
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ec211895ddcbb20800000000000000
+      internalID: 3151637215739825798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_22
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 786
+        width: 60
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57065a4e82925a930800000000000000
+      internalID: 4153771486930624629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_23
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 755
+        width: 30
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8ba6e76cb89b5a0800000000000000
+      internalID: -6505014502119262002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_24
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 685
+        width: 77
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e98ff65377c01ef0800000000000000
+      internalID: -139392290253731354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_25
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 745
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70452a7ec63198240800000000000000
+      internalID: 4794384636776174599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_26
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 706
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b1e0017ba72f570800000000000000
+      internalID: 8498990373468511116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_27
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 707
+        width: 51
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2761b6f152edf8c0800000000000000
+      internalID: -3963763255357118674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_28
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 698
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c2872561aca0420800000000000000
+      internalID: 2597110332354210849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_29
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 634
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a934107385664660800000000000000
+      internalID: 7369689455433890216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_30
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 607
+        width: 114
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5292e23c68c9b520800000000000000
+      internalID: 2718424217130537563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_right_signs_31
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 650
+        width: 51
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f904d6ce9dbe420800000000000000
+      internalID: 2660459614360870782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      menu_lights_right_signs_0: -6357622620296519679
+      menu_lights_right_signs_1: -5433061328404282821
+      menu_lights_right_signs_10: -3867133385071181157
+      menu_lights_right_signs_11: 2463557008905950952
+      menu_lights_right_signs_12: 2793270887728857325
+      menu_lights_right_signs_13: -5292559672337022619
+      menu_lights_right_signs_14: -416871731131495018
+      menu_lights_right_signs_15: -6682480061826497894
+      menu_lights_right_signs_16: 1752905210253711287
+      menu_lights_right_signs_17: -5978700073198890666
+      menu_lights_right_signs_18: -7915867371181890533
+      menu_lights_right_signs_19: -6163030066279065252
+      menu_lights_right_signs_2: 7469545240759549312
+      menu_lights_right_signs_20: 8163977952700172058
+      menu_lights_right_signs_21: 3151637215739825798
+      menu_lights_right_signs_22: 4153771486930624629
+      menu_lights_right_signs_23: -6505014502119262002
+      menu_lights_right_signs_24: -139392290253731354
+      menu_lights_right_signs_25: 4794384636776174599
+      menu_lights_right_signs_26: 8498990373468511116
+      menu_lights_right_signs_27: -3963763255357118674
+      menu_lights_right_signs_28: 2597110332354210849
+      menu_lights_right_signs_29: 7369689455433890216
+      menu_lights_right_signs_3: 6778642917779387816
+      menu_lights_right_signs_30: 2718424217130537563
+      menu_lights_right_signs_31: 2660459614360870782
+      menu_lights_right_signs_4: -1873510434778117861
+      menu_lights_right_signs_5: -4333906053945629658
+      menu_lights_right_signs_6: -7625590834052394117
+      menu_lights_right_signs_7: 4942359506550291362
+      menu_lights_right_signs_8: -5633093440798363334
+      menu_lights_right_signs_9: 1494343144735007586
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

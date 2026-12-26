@@ -17,13 +17,13 @@ public class FlyingDeltaPool : MonoBehaviour
     [SerializeField] private TMP_FontAsset fontAsset;
 
     [Header("Flight Tuning (Inspector)")]
-    [Min(4)] [SerializeField] private int poolSize = 18;
-    [Min(0.2f)] [SerializeField] private float flightDuration = 0.72f;
-    [SerializeField] private float arcHeightPx = 105f;
-    [SerializeField] private float arcSideScatterPx = 95f;
-    [SerializeField] private float baseIconSize = 44f;
-    [SerializeField] private float targetPunchScale = 1.24f;
-    [Min(0.05f)] [SerializeField] private float targetPunchDuration = 0.18f;
+    [Min(4)] [SerializeField] private int poolSize = 20;
+    [Min(0.2f)] [SerializeField] private float flightDuration = 0.85f;
+    [SerializeField] private float arcHeightPx = 120f;
+    [SerializeField] private float arcSideScatterPx = 105f;
+    [SerializeField] private float baseIconSize = 56f;
+    [SerializeField] private float targetPunchScale = 1.32f;
+    [Min(0.05f)] [SerializeField] private float targetPunchDuration = 0.22f;
 
     private class FlyingItem
     {
@@ -86,12 +86,17 @@ public class FlyingDeltaPool : MonoBehaviour
             go.SetActive(false);
 
             var rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(180f, 54f);
+            rt.sizeDelta = new Vector2(210f, 68f);
+
+            // Subtle dark pill backing so flying icons & numbers pop sharply over neon LEDs
+            var bgImg = go.AddComponent<Image>();
+            bgImg.color = new Color(0.03f, 0.05f, 0.13f, 0.72f);
+            bgImg.raycastTarget = false;
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             iconGo.transform.SetParent(go.transform, false);
             var iconRt = iconGo.GetComponent<RectTransform>();
-            iconRt.anchoredPosition = new Vector2(-40f, 0f);
+            iconRt.anchoredPosition = new Vector2(-50f, 0f);
             iconRt.sizeDelta = new Vector2(baseIconSize, baseIconSize);
             var img = iconGo.GetComponent<Image>();
             img.preserveAspect = true;
@@ -100,11 +105,11 @@ public class FlyingDeltaPool : MonoBehaviour
             var txtGo = new GameObject("DeltaText", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             txtGo.transform.SetParent(go.transform, false);
             var txtRt = txtGo.GetComponent<RectTransform>();
-            txtRt.anchoredPosition = new Vector2(22f, 0f);
-            txtRt.sizeDelta = new Vector2(130f, 50f);
+            txtRt.anchoredPosition = new Vector2(28f, 0f);
+            txtRt.sizeDelta = new Vector2(140f, 58f);
             var tmp = txtGo.GetComponent<TextMeshProUGUI>();
             if (fontAsset != null) tmp.font = fontAsset;
-            tmp.fontSize = 32f;
+            tmp.fontSize = 38f;
             tmp.alignment = TextAlignmentOptions.MidlineLeft;
             tmp.raycastTarget = false;
             tmp.textWrappingMode = TextWrappingModes.NoWrap;

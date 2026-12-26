@@ -141,15 +141,15 @@ public class KeepPlayerScore : MonoBehaviour
                 break;
             case SnackItemType.TimeBonusPowerUp:
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), mintColor, 1.2f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", mintColor, timeTargetRect, 1.12f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", mintColor, timeTargetRect, 1.22f);
                 if (roundedGain > 0)
                 {
-                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 0.92f);
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 1.05f);
                 }
                 break;
             case SnackItemType.FeverPowerUp:
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_fever"), coralColor, 1.3f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, comboIcon, "x2!", coralColor, comboTargetRect, 1.12f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, comboIcon, "x2!", coralColor, comboTargetRect, 1.18f);
                 break;
             default:
                 string msg = mult > 1
@@ -157,10 +157,10 @@ public class KeepPlayerScore : MonoBehaviour
                     : $"+{roundedGain}";
                 Color col = mult >= 3 ? coralColor : amberColor;
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, msg, col, mult > 1 ? 1.12f : 0.95f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, $"+{roundedGain}", col, scoreTargetRect, mult > 1 ? 1.02f : 0.90f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, $"+{roundedGain}", col, scoreTargetRect, mult > 1 ? 1.12f : 1.02f);
                 if (mult >= 2)
                 {
-                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", coralColor, comboTargetRect, 0.90f);
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", coralColor, comboTargetRect, 0.98f);
                 }
                 break;
         }
@@ -169,7 +169,7 @@ public class KeepPlayerScore : MonoBehaviour
         RefreshScoreDisplay();
         if (lastLiveCoins > prevCoins)
         {
-            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.right * 0.45f, coinIcon, $"+{lastLiveCoins - prevCoins}", amberColor, coinsTargetRect, 0.95f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.right * 0.50f, coinIcon, $"+{lastLiveCoins - prevCoins}", amberColor, coinsTargetRect, 1.08f);
         }
     }
 

@@ -1,0 +1,1719 @@
+fileFormatVersion: 2
+guid: acd39ae7c9808ddcf8fd19e820ebe0b2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3925590464915340718
+    second: menu_lights_windows_0
+  - first:
+      213: 5335036912907853004
+    second: menu_lights_windows_1
+  - first:
+      213: 9153194953802903422
+    second: menu_lights_windows_2
+  - first:
+      213: -623870942021193144
+    second: menu_lights_windows_3
+  - first:
+      213: 2326638013804825058
+    second: menu_lights_windows_4
+  - first:
+      213: -7154420836788127324
+    second: menu_lights_windows_5
+  - first:
+      213: -4571663987780771817
+    second: menu_lights_windows_6
+  - first:
+      213: 8642890488604942558
+    second: menu_lights_windows_7
+  - first:
+      213: 8693275057883905009
+    second: menu_lights_windows_8
+  - first:
+      213: -7303571670433484811
+    second: menu_lights_windows_9
+  - first:
+      213: 879449478345673671
+    second: menu_lights_windows_10
+  - first:
+      213: -4559981748735321588
+    second: menu_lights_windows_11
+  - first:
+      213: -1056178943801412108
+    second: menu_lights_windows_12
+  - first:
+      213: -9135414082100535808
+    second: menu_lights_windows_13
+  - first:
+      213: 5176639236422925889
+    second: menu_lights_windows_14
+  - first:
+      213: -1351205658377643906
+    second: menu_lights_windows_15
+  - first:
+      213: -5216448848631435261
+    second: menu_lights_windows_16
+  - first:
+      213: 4676282255049117754
+    second: menu_lights_windows_17
+  - first:
+      213: 4408733967444021644
+    second: menu_lights_windows_18
+  - first:
+      213: -1867228758590798503
+    second: menu_lights_windows_19
+  - first:
+      213: 742632120814855976
+    second: menu_lights_windows_20
+  - first:
+      213: -5293622575440013916
+    second: menu_lights_windows_21
+  - first:
+      213: -1192276244053576403
+    second: menu_lights_windows_22
+  - first:
+      213: 5482509925561609626
+    second: menu_lights_windows_23
+  - first:
+      213: -1063169137417579170
+    second: menu_lights_windows_24
+  - first:
+      213: -1890973431496609615
+    second: menu_lights_windows_25
+  - first:
+      213: -8619424944450264087
+    second: menu_lights_windows_26
+  - first:
+      213: 890436229889409821
+    second: menu_lights_windows_27
+  - first:
+      213: -2824273954480622124
+    second: menu_lights_windows_28
+  - first:
+      213: -4255783235126342039
+    second: menu_lights_windows_29
+  - first:
+      213: -6501425821101738350
+    second: menu_lights_windows_30
+  - first:
+      213: -106035400259525307
+    second: menu_lights_windows_31
+  - first:
+      213: -8207469587148444586
+    second: menu_lights_windows_32
+  - first:
+      213: -2481092225025130870
+    second: menu_lights_windows_33
+  - first:
+      213: 348908989374892240
+    second: menu_lights_windows_34
+  - first:
+      213: 1174959888953732110
+    second: menu_lights_windows_35
+  - first:
+      213: 4301429008057496262
+    second: menu_lights_windows_36
+  - first:
+      213: 5073915862928957762
+    second: menu_lights_windows_37
+  - first:
+      213: 8155504921246419882
+    second: menu_lights_windows_38
+  - first:
+      213: 2212295614169825545
+    second: menu_lights_windows_39
+  - first:
+      213: 44277025396999520
+    second: menu_lights_windows_40
+  - first:
+      213: -6331140152959401212
+    second: menu_lights_windows_41
+  - first:
+      213: -7989187091452416371
+    second: menu_lights_windows_42
+  - first:
+      213: -3543678036819910493
+    second: menu_lights_windows_43
+  - first:
+      213: -2329567010982334454
+    second: menu_lights_windows_44
+  - first:
+      213: 8003766945646342715
+    second: menu_lights_windows_45
+  - first:
+      213: 251150824545358353
+    second: menu_lights_windows_46
+  - first:
+      213: 4241056930775323802
+    second: menu_lights_windows_47
+  - first:
+      213: -2550554401006287744
+    second: menu_lights_windows_48
+  - first:
+      213: -6880449780237553080
+    second: menu_lights_windows_49
+  - first:
+      213: 2773082150474433257
+    second: menu_lights_windows_50
+  - first:
+      213: -8644339566884211824
+    second: menu_lights_windows_51
+  - first:
+      213: 1796238499070364982
+    second: menu_lights_windows_52
+  - first:
+      213: 7644348625262024606
+    second: menu_lights_windows_53
+  - first:
+      213: 5844473202157701257
+    second: menu_lights_windows_54
+  - first:
+      213: -8386894509492306745
+    second: menu_lights_windows_55
+  - first:
+      213: 570250324651223347
+    second: menu_lights_windows_56
+  - first:
+      213: -5249019305463578649
+    second: menu_lights_windows_57
+  - first:
+      213: 3865693171054906513
+    second: menu_lights_windows_58
+  - first:
+      213: -5012648029400111293
+    second: menu_lights_windows_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: menu_lights_windows_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1467
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2528f0555408589c0800000000000000
+      internalID: -3925590464915340718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_1
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 1367
+        width: 42
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc18795ecbd90a40800000000000000
+      internalID: 5335036912907853004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_2
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 1327
+        width: 39
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fe155905ea60f70800000000000000
+      internalID: 9153194953802903422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_3
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 1250
+        width: 45
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84273230fa09757f0800000000000000
+      internalID: -623870942021193144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_4
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1323
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9c1cd42f0e94020800000000000000
+      internalID: 2326638013804825058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_5
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1257
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a93799972466bc90800000000000000
+      internalID: -7154420836788127324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_6
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 1160
+        width: 43
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710a1e723df2e80c0800000000000000
+      internalID: -4571663987780771817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_7
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1192
+        width: 28
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed066ed7b17b1f770800000000000000
+      internalID: 8642890488604942558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_8
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1149
+        width: 26
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbfeef2b97b4a870800000000000000
+      internalID: 8693275057883905009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_9
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 1242
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ffa430034084aa90800000000000000
+      internalID: -7303571670433484811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_10
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1209
+        width: 28
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb42ba14ae643c00800000000000000
+      internalID: 879449478345673671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_11
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 1065
+        width: 35
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0add5462c0b7b0c0800000000000000
+      internalID: -4559981748735321588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_12
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 1019
+        width: 58
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f53873b8d2b751f0800000000000000
+      internalID: -1056178943801412108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_13
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1172
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00edb483b4d783180800000000000000
+      internalID: -9135414082100535808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_14
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1152
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e765165fd17d740800000000000000
+      internalID: 5176639236422925889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_15
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 1110
+        width: 27
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7817e9dc9d8f3de0800000000000000
+      internalID: -1351205658377643906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_16
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 1136
+        width: 38
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300f35cf8637b97b0800000000000000
+      internalID: -5216448848631435261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_17
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 1141
+        width: 35
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a305aa95fed75e040800000000000000
+      internalID: 4676282255049117754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_18
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 1121
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8113b65f28fe2d30800000000000000
+      internalID: 4408733967444021644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_19
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 1081
+        width: 24
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9554dc946554616e0800000000000000
+      internalID: -1867228758590798503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 947
+        width: 248
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827e6ffaafb5e4a00800000000000000
+      internalID: 742632120814855976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_21
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1103
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a5d8ef70564986b0800000000000000
+      internalID: -5293622575440013916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_22
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 1052
+        width: 19
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25bc0fa21f247fe0800000000000000
+      internalID: -1192276244053576403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_23
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 981
+        width: 26
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d27aecab9c51c40800000000000000
+      internalID: 5482509925561609626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_24
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1017
+        width: 20
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55111c6d4dde31f0800000000000000
+      internalID: -1063169137417579170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_25
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1075
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b071ffcea9e1c5e0800000000000000
+      internalID: -1890973431496609615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_26
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 957
+        width: 45
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3a6e14ea6a16880800000000000000
+      internalID: -8619424944450264087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_27
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1010
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1342b988077b5c00800000000000000
+      internalID: 890436229889409821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_28
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 954
+        width: 62
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d57bc25dc92ec8d0800000000000000
+      internalID: -2824273954480622124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_29
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 900
+        width: 50
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e4b3d12bb60f4c0800000000000000
+      internalID: -4255783235126342039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_30
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 939
+        width: 25
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296bda769ab46c5a0800000000000000
+      internalID: -6501425821101738350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_31
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 862
+        width: 196
+        height: 203
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5452ae18d59478ef0800000000000000
+      internalID: -106035400259525307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_32
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 844
+        width: 174
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ce13145e5391e80800000000000000
+      internalID: -8207469587148444586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_33
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 937
+        width: 21
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8eb46844c3619dd0800000000000000
+      internalID: -2481092225025130870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_34
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 919
+        width: 20
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d881a290e297d400800000000000000
+      internalID: 348908989374892240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_35
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 923
+        width: 25
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0c6b663bcb4e4010800000000000000
+      internalID: 1174959888953732110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_36
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 864
+        width: 91
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2f3d394eeb1bb30800000000000000
+      internalID: 4301429008057496262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_37
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 861
+        width: 20
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241a916389b2a6640800000000000000
+      internalID: 5073915862928957762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_38
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 828
+        width: 42
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabc7d2248c2e2170800000000000000
+      internalID: 8155504921246419882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_39
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 812
+        width: 46
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9014fbcc327a3be10800000000000000
+      internalID: 2212295614169825545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_40
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 893
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065cf7258bd4d9000800000000000000
+      internalID: 44277025396999520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_41
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 858
+        width: 48
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40384af13954328a0800000000000000
+      internalID: -6331140152959401212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_42
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 880
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ea7d93ba4b02190800000000000000
+      internalID: -7989187091452416371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_43
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 839
+        width: 64
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0eef8c99352dec0800000000000000
+      internalID: -3543678036819910493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_44
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 681
+        width: 91
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00fde56527bbafd0800000000000000
+      internalID: -2329567010982334454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_45
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 846
+        width: 26
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32734c91a7131f60800000000000000
+      internalID: 8003766945646342715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_46
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 860
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112921228544c7300800000000000000
+      internalID: 251150824545358353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_47
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 827
+        width: 56
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a945217fec24bda30800000000000000
+      internalID: 4241056930775323802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_48
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 682
+        width: 73
+        height: 206
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08406b3294c9a9cd0800000000000000
+      internalID: -2550554401006287744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_49
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 820
+        width: 84
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 842b60a016bb380a0800000000000000
+      internalID: -6880449780237553080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_50
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 727
+        width: 81
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e241000687fb7620800000000000000
+      internalID: 2773082150474433257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_51
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 651
+        width: 49
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093330ea6f2290880800000000000000
+      internalID: -8644339566884211824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_52
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 748
+        width: 42
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d48f4e5658de810800000000000000
+      internalID: 1796238499070364982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_53
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 764
+        width: 84
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e971dfbb29e261a60800000000000000
+      internalID: 7644348625262024606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_54
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 709
+        width: 74
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98846e9796dbb1150800000000000000
+      internalID: 5844473202157701257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_55
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 626
+        width: 118
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc790911e3cb9b80800000000000000
+      internalID: -8386894509492306745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_56
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 647
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33923e126afe9e700800000000000000
+      internalID: 570250324651223347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_57
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 639
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7effcae80ccb727b0800000000000000
+      internalID: -5249019305463578649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_58
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 641
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c816f2573b5a530800000000000000
+      internalID: 3865693171054906513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_lights_windows_59
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 610
+        width: 97
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3476b87ec2f7f6ab0800000000000000
+      internalID: -5012648029400111293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      menu_lights_windows_0: -3925590464915340718
+      menu_lights_windows_1: 5335036912907853004
+      menu_lights_windows_10: 879449478345673671
+      menu_lights_windows_11: -4559981748735321588
+      menu_lights_windows_12: -1056178943801412108
+      menu_lights_windows_13: -9135414082100535808
+      menu_lights_windows_14: 5176639236422925889
+      menu_lights_windows_15: -1351205658377643906
+      menu_lights_windows_16: -5216448848631435261
+      menu_lights_windows_17: 4676282255049117754
+      menu_lights_windows_18: 4408733967444021644
+      menu_lights_windows_19: -1867228758590798503
+      menu_lights_windows_2: 9153194953802903422
+      menu_lights_windows_20: 742632120814855976
+      menu_lights_windows_21: -5293622575440013916
+      menu_lights_windows_22: -1192276244053576403
+      menu_lights_windows_23: 5482509925561609626
+      menu_lights_windows_24: -1063169137417579170
+      menu_lights_windows_25: -1890973431496609615
+      menu_lights_windows_26: -8619424944450264087
+      menu_lights_windows_27: 890436229889409821
+      menu_lights_windows_28: -2824273954480622124
+      menu_lights_windows_29: -4255783235126342039
+      menu_lights_windows_3: -623870942021193144
+      menu_lights_windows_30: -6501425821101738350
+      menu_lights_windows_31: -106035400259525307
+      menu_lights_windows_32: -8207469587148444586
+      menu_lights_windows_33: -2481092225025130870
+      menu_lights_windows_34: 348908989374892240
+      menu_lights_windows_35: 1174959888953732110
+      menu_lights_windows_36: 4301429008057496262
+      menu_lights_windows_37: 5073915862928957762
+      menu_lights_windows_38: 8155504921246419882
+      menu_lights_windows_39: 2212295614169825545
+      menu_lights_windows_4: 2326638013804825058
+      menu_lights_windows_40: 44277025396999520
+      menu_lights_windows_41: -6331140152959401212
+      menu_lights_windows_42: -7989187091452416371
+      menu_lights_windows_43: -3543678036819910493
+      menu_lights_windows_44: -2329567010982334454
+      menu_lights_windows_45: 8003766945646342715
+      menu_lights_windows_46: 251150824545358353
+      menu_lights_windows_47: 4241056930775323802
+      menu_lights_windows_48: -2550554401006287744
+      menu_lights_windows_49: -6880449780237553080
+      menu_lights_windows_5: -7154420836788127324
+      menu_lights_windows_50: 2773082150474433257
+      menu_lights_windows_51: -8644339566884211824
+      menu_lights_windows_52: 1796238499070364982
+      menu_lights_windows_53: 7644348625262024606
+      menu_lights_windows_54: 5844473202157701257
+      menu_lights_windows_55: -8386894509492306745
+      menu_lights_windows_56: 570250324651223347
+      menu_lights_windows_57: -5249019305463578649
+      menu_lights_windows_58: 3865693171054906513
+      menu_lights_windows_59: -5012648029400111293
+      menu_lights_windows_6: -4571663987780771817
+      menu_lights_windows_7: 8642890488604942558
+      menu_lights_windows_8: 8693275057883905009
+      menu_lights_windows_9: -7303571670433484811
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

@@ -39,10 +39,16 @@ public class PipelineV5VerificationTests
             "Assets/Sprites/vendingmachine_neon.png",
             "Assets/Sprites/vfx_led_strip.png",
             "Assets/Sprites/vfx_item_glow.png",
+            "Assets/Sprites/vfx_arm_tip_beam.png",
             "Assets/Sprites/menu_robot_idle.png",
             "Assets/Sprites/menu_robot_blink.png",
             "Assets/Sprites/menu_robot_happy.png",
             "Assets/Sprites/menu_robot_miss.png",
+            "Assets/Sprites/menu_robot_lookup.png",
+            "Assets/Sprites/menu_lights_left_signs.png",
+            "Assets/Sprites/menu_lights_right_signs.png",
+            "Assets/Sprites/menu_lights_vending.png",
+            "Assets/Sprites/menu_lights_windows.png",
             "Assets/Sprites/robot_arm_left.png",
             "Assets/Sprites/robot_arm_right.png",
             "Assets/Sprites/robot_arm_left_glow.png",
@@ -125,6 +131,28 @@ public class PipelineV5VerificationTests
         finally
         {
             LocalizationManager.SetLanguage(prev);
+        }
+    }
+
+    [Test]
+    public void V7_LookUpPoseAndGrayscaleShader_ExistAndWork()
+    {
+        var shader = Shader.Find("Sprites/SnackDesaturate");
+        Assert.IsNotNull(shader, "Missing shader Sprites/SnackDesaturate");
+        var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/SnackShelfGrayscale_M.mat");
+        Assert.IsNotNull(mat, "Missing material Assets/Materials/SnackShelfGrayscale_M.mat");
+
+        var go = new GameObject("LookUpTest");
+        try
+        {
+            go.AddComponent<SpriteRenderer>();
+            var catcher = go.AddComponent<MenuRobotCatcher>();
+            catcher.TriggerLookUp(0.5f);
+            Assert.AreEqual("LookUp", catcher.CurrentExpression);
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
         }
     }
 }

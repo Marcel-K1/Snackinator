@@ -25,6 +25,15 @@ public class SnackShelfVisuals : MonoBehaviour
     [SerializeField] private float highValueThreshold = 10f;
     [SerializeField] private float highValueScalePulse = 1.07f;
 
+    [Header("Queued Grayscale State (Full Vibrant Color On Drop)")]
+    [SerializeField] private Material shelfGrayscaleMaterial;
+    [Range(0f, 1f)] [SerializeField] private float queuedDesaturation = 0.92f;
+    [Range(0.3f, 1f)] [SerializeField] private float queuedBrightness = 0.72f;
+    [SerializeField] private bool dimPreviewGlowWhileQueued = true;
+
+    private static readonly int DesatId = Shader.PropertyToID("_Desaturate");
+    private static readonly int BrightId = Shader.PropertyToID("_Brightness");
+
     private class AdvancingItem
     {
         public int slotKey;
@@ -139,6 +148,16 @@ public class SnackShelfVisuals : MonoBehaviour
         sr.sprite = prefabSr.sprite;
         sr.sortingLayerName = prefabSr.sortingLayerName;
         sr.sortingOrder = previewSortingOrder;
+        if (shelfGrayscaleMaterial != null)
+        {
+            shelfGrayscaleMaterial.SetFloat(DesatId, queuedDesaturation);
+            shelfGrayscaleMaterial.SetFloat(BrightId, queuedBrightness);
+            sr.sharedMaterial = shelfGrayscaleMaterial;
+        }
+        else
+        {
+            sr.sharedMaterial = prefabSr.sharedMaterial;
+        }
 
         Transform glowChild = go.transform.Find("PreviewGlow");
         SpriteRenderer glowSr = null;
@@ -254,15 +273,31 @@ public class SnackShelfVisuals : MonoBehaviour
         item.obj.transform.localScale = item.targetScale * scaleF;
         item.obj.transform.localEulerAngles = new Vector3(0f, 0f, angleZ);
 
-        float br = Mathf.Lerp(item.isHighlighted ? Mathf.Min(1f, startBrightness + 0.14f) : startBrightness, 1f, eased);
-        float alpha = Mathf.Lerp(item.isHighlighted ? 0.78f : 0.66f, 1f, eased);
-        item.sr.color = new Color(item.baseTint.r * br, item.baseTint.g * br, item.baseTint.b * br, alpha);
+        float br = Mathf.Lerp(item.isHighlighted ? Mathf.Min(1f, startBrightness + 0.10f) : startBrightness, 1f, eased);
+        float alpha = Mathf.Lerp(item.isHighlighted ? 0.80f : 0.72f, 1f, eased);
+        // While queued in the shelf before dropping, stay clearly grayed-out/desaturated!
+        if (shelfGrayscaleMaterial != null)
+        {
+            item.sr.color = new Color(br, br, br, alpha);
+        }
+        else
+        {
+            float gray = (item.baseTint.r * 0.299f + item.baseTint.g * 0.587f + item.baseTint.b * 0.114f) * br;
+            item.sr.color = new Color(gray, gray, gray, alpha);
+        }
 
         if (item.glowSr != null && item.glowSr.gameObject.activeSelf)
         {
-            Color gc = item.glowColor;
-            gc.a = item.glowColor.a * Mathf.Lerp(0.55f, 1.0f, eased);
-            item.glowSr.color = gc;
+            if (dimPreviewGlowWhileQueued)
+            {
+                item.glowSr.color = new Color(0.68f, 0.72f, 0.78f, item.glowColor.a * Mathf.Lerp(0.18f, 0.34f, eased));
+            }
+            else
+            {
+                Color gc = item.glowColor;
+                gc.a = item.glowColor.a * Mathf.Lerp(0.55f, 1.0f, eased);
+                item.glowSr.color = gc;
+            }
         }
     }
 

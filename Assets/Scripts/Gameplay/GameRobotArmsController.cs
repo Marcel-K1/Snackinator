@@ -14,10 +14,21 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private Color primaryGlowColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan-Blue #1EC8FF
     [SerializeField] private Color secondaryGlowColor = new Color(1.000f, 0.176f, 0.584f, 1f); // Hot Pink #FF2D95
     [SerializeField] private Color hazardGlowColor = new Color(1.000f, 0.180f, 0.333f, 1f);    // Signal Red #FF2E55
-    [SerializeField] private float glowMinAlpha = 0.18f;
-    [SerializeField] private float glowMaxAlpha = 0.58f;
-    [SerializeField] private float catchGlowSpike = 0.32f;
-    [SerializeField] private float musicGlowWeight = 0.30f;
+    [SerializeField] private float glowMinAlpha = 0.22f;
+    [SerializeField] private float glowMaxAlpha = 0.72f;
+    [SerializeField] private float catchGlowSpike = 0.34f;
+    [SerializeField] private float musicGlowWeight = 0.35f;
+
+    [Header("Directed Arm-Tip Spotlights (Onto Vending Machine)")]
+    [SerializeField] private Light leftTipSpotLight;
+    [SerializeField] private Light rightTipSpotLight;
+    [SerializeField] private SpriteRenderer leftTipBeam;
+    [SerializeField] private SpriteRenderer rightTipBeam;
+    [SerializeField] private float tipSpotBaseIntensity = 12f;
+    [SerializeField] private float tipSpotBeatBoost = 10f;
+    [SerializeField] private float tipBeamMinAlpha = 0.08f;
+    [SerializeField] private float tipBeamMaxAlpha = 0.24f;
+    [SerializeField] private bool syncSpotColorWithMusic = true;
 
     [Header("Movement Sources")]
     [SerializeField] private PlayerMovement playerMovement;
@@ -167,20 +178,41 @@ public class GameRobotArmsController : MonoBehaviour
             rightArm.localEulerAngles = new Vector3(0f, 0f, rrot);
         }
 
-        // Subtle music- & action-reactive neon edge glow along both cel-shaded 2D robot arms
+        float musicEnergy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0.35f;
+        float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
+        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.4f);
+
+        Color beatPrimary = (syncSpotColorWithMusic && MusicReactiveVendingLEDs.Instance != null)
+            ? MusicReactiveVendingLEDs.Instance.CurrentBeatColor
+            : primaryGlowColor;
+        Color beatSecondary = (syncSpotColorWithMusic && MusicReactiveVendingLEDs.Instance != null)
+            ? MusicReactiveVendingLEDs.Instance.ComplementaryBeatColor
+            : secondaryGlowColor;
+
+        // Subtle music- & action-reactive neon edge glow along both mascot-matched 2D robot arms
         if (leftArmGlow != null || rightArmGlow != null)
         {
-            float musicEnergy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0.35f;
-            float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.4f);
-
-            float alpha = Mathf.Clamp01(Mathf.Lerp(glowMinAlpha, glowMaxAlpha, (musicEnergy * musicGlowWeight + beat * 0.28f + pulse * 0.18f)) + kickT * catchGlowSpike);
-            Color leftCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(primaryGlowColor, secondaryGlowColor, pulse * 0.45f);
-            Color rightCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(secondaryGlowColor, primaryGlowColor, pulse * 0.45f);
+            float alpha = Mathf.Clamp01(Mathf.Lerp(glowMinAlpha, glowMaxAlpha, (musicEnergy * musicGlowWeight + beat * 0.35f + pulse * 0.18f)) + kickT * catchGlowSpike);
+            Color leftCol = recoilT > 0.05f ? hazardGlowColor : beatPrimary;
+            Color rightCol = recoilT > 0.05f ? hazardGlowColor : beatSecondary;
             leftCol.a = alpha;
             rightCol.a = alpha;
             if (leftArmGlow != null) leftArmGlow.color = leftCol;
             if (rightArmGlow != null) rightArmGlow.color = rightCol;
+        }
+
+        // Directed arm-tip spotlights & sleek narrow beams aimed onto the vending machine
+        if (leftTipSpotLight != null || rightTipSpotLight != null || leftTipBeam != null || rightTipBeam != null)
+        {
+            float drive = Mathf.Clamp01(musicEnergy * 0.55f + beat * 0.55f + kickT * 0.5f);
+            float intensity = tipSpotBaseIntensity + drive * tipSpotBeatBoost + kickT * 4.5f;
+            float beamAlpha = Mathf.Clamp01(Mathf.Lerp(tipBeamMinAlpha, tipBeamMaxAlpha, drive));
+            Color lc = recoilT > 0.05f ? hazardGlowColor : beatPrimary;
+            Color rc = recoilT > 0.05f ? hazardGlowColor : beatSecondary;
+            if (leftTipSpotLight != null) { leftTipSpotLight.color = lc; leftTipSpotLight.intensity = intensity; }
+            if (rightTipSpotLight != null) { rightTipSpotLight.color = rc; rightTipSpotLight.intensity = intensity; }
+            if (leftTipBeam != null) { var c = lc; c.a = beamAlpha; leftTipBeam.color = c; }
+            if (rightTipBeam != null) { var c = rc; c.a = beamAlpha; rightTipBeam.color = c; }
         }
     }
 }
