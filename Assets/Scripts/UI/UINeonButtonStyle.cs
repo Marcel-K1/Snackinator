@@ -40,7 +40,9 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [SerializeField] private float cycleSpeed = 0.22f;
     [SerializeField] private Vector2 innerOutlineDistance = new Vector2(2.4f, -2.4f);
     [SerializeField] private float musicBreathWeight = 0.14f;
-    [SerializeField] private float colorLerpSpeed = 16f;
+    [SerializeField] private float colorLerpSpeed = 24f;
+
+    private static UINeonButtonStyle activeHoveredButton;
 
     private Image targetImage;
     private Image neonRimImage;
@@ -54,8 +56,11 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public bool HighlightOutlineByDefault => highlightOutlineByDefault;
     public bool IsHovered => isHovered;
     public bool IsPressed => isPressed;
+    public bool IsOutlineLitNow { get; private set; }
     public Sprite NeonRimSprite => neonRimSprite;
     public Image NeonRimImage => neonRimImage;
+
+    public static void ResetHoveredForTest() => activeHoveredButton = null;
 
     private void Awake()
     {
@@ -79,6 +84,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         isHovered = false;
         isPressed = false;
+        if (activeHoveredButton == this) activeHoveredButton = null;
     }
 
     private void EnsureRefs()
@@ -159,7 +165,9 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
-        bool glowOutline = interactable && (highlightOutlineByDefault || isHovered || isPressed);
+        bool otherHovered = activeHoveredButton != null && activeHoveredButton != this && activeHoveredButton.isActiveAndEnabled;
+        bool glowOutline = interactable && (isHovered || isPressed || (highlightOutlineByDefault && !otherHovered));
+        IsOutlineLitNow = glowOutline;
 
         if (glowOutline)
         {
@@ -204,7 +212,9 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
-        bool glowOutline = interactable && (highlightOutlineByDefault || isHovered || isPressed);
+        bool otherHovered = activeHoveredButton != null && activeHoveredButton != this && activeHoveredButton.isActiveAndEnabled;
+        bool glowOutline = interactable && (isHovered || isPressed || (highlightOutlineByDefault && !otherHovered));
+        IsOutlineLitNow = glowOutline;
 
         targetImage.color = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : normalFillColor);
         innerOutline.effectDistance = innerOutlineDistance;
@@ -232,8 +242,19 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         }
     }
 
-    public void OnPointerEnter(PointerEventData eventData) => isHovered = true;
-    public void OnPointerExit(PointerEventData eventData) { isHovered = false; isPressed = false; }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHovered = true;
+        activeHoveredButton = this;
+        ApplyImmediate();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        isHovered = false;
+        isPressed = false;
+        if (activeHoveredButton == this) activeHoveredButton = null;
+    }
     public void OnPointerDown(PointerEventData eventData)
     {
         if (button != null && !button.interactable) return;

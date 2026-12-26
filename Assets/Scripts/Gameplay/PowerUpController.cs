@@ -14,9 +14,10 @@ public class PowerUpController : MonoBehaviour
     [Header("Tray-Length Malus Tuning (Inspector)")]
     [Range(0.35f, 0.9f)] [SerializeField] private float shrinkWidthMultiplier = 0.56f;
     [Min(1f)] [SerializeField] private float shrinkDefaultDuration = 6.5f;
-    [Range(0.45f, 0.95f)] [SerializeField] private float skewWidthMultiplier = 0.72f;
-    [Range(4f, 25f)] [SerializeField] private float skewTiltDegrees = 14f;
-    [Min(1f)] [SerializeField] private float skewDefaultDuration = 6.0f;
+    [Range(0.60f, 0.98f)] [SerializeField] private float skewWidthMultiplier = 0.86f;
+    [Range(4f, 20f)] [SerializeField] private float skewTiltDegrees = 11.5f;
+    [Min(1f)] [SerializeField] private float skewDefaultDuration = 4.5f;
+    [Range(0f, 8f)] [SerializeField] private float skewSidewaysDriftSpeed = 2.6f;
     [Min(2f)] [SerializeField] private float trayMorphLerpSpeed = 9.0f;
 
     [Header("Return-Catch PowerUp (Inspector)")]
@@ -41,6 +42,11 @@ public class PowerUpController : MonoBehaviour
     public float SkewMalusRemaining => skewTimeRemaining;
     public float CurrentTrayWidthMultiplier => currentTrayWidthMult;
     public float CurrentTrayTiltDeg => currentTrayTiltDeg;
+    public float SkewTiltDirection => IsSkewMalusActive ? skewSign : 0f;
+    public float SkewSidewaysDrift => IsSkewMalusActive ? (-skewSign * skewSidewaysDriftSpeed) : 0f;
+    public float SkewWidthMultiplier => skewWidthMultiplier;
+    public float SkewTiltDegrees => skewTiltDegrees;
+    public float SkewDefaultDuration => skewDefaultDuration;
 
     public void ActivateReturnCatchForTest(float duration)
     {

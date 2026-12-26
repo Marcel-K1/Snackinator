@@ -68,10 +68,10 @@ public class SnackSpawner : MonoBehaviour
     [SerializeField] private bool tutorialSingleBonusAtATime = true;
 
     [Header("Snack Size & Color Variation (Inspector)")]
-    [Range(0.55f, 1.15f)] [SerializeField] private float regularMinScaleMultiplier = 0.80f;
-    [Range(0.85f, 1.50f)] [SerializeField] private float regularMaxScaleMultiplier = 1.22f;
-    [Range(0.75f, 1.10f)] [SerializeField] private float specialMinScaleMultiplier = 0.90f;
-    [Range(0.95f, 1.25f)] [SerializeField] private float specialMaxScaleMultiplier = 1.12f;
+    [Range(0.55f, 1.15f)] [SerializeField] private float regularMinScaleMultiplier = 0.78f;
+    [Range(0.85f, 1.50f)] [SerializeField] private float regularMaxScaleMultiplier = 1.24f;
+    [Range(0.75f, 1.10f)] [SerializeField] private float specialMinScaleMultiplier = 0.88f;
+    [Range(0.95f, 1.25f)] [SerializeField] private float specialMaxScaleMultiplier = 1.14f;
     [SerializeField] private bool enableRegularColorVariation = true;
     [Range(0f, 1f)] [SerializeField] private float regularColorVariationStrength = 0.44f;
     [SerializeField] private Color[] regularColorVariationPalette =

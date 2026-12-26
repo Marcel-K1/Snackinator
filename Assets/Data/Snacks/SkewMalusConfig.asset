@@ -20,7 +20,7 @@ MonoBehaviour:
   points: 0
   isHazard: 0
   timeDelta: 0
-  effectDuration: 6
+  effectDuration: 4.5
   poolSize: 2
   spawnY: 3.45
   minX: -7.85

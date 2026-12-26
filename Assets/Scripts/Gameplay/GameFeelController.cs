@@ -197,11 +197,12 @@ public class GameFeelController : MonoBehaviour
             }
             if (puCtrl != null && (puCtrl.IsShrinkMalusActive || puCtrl.IsSkewMalusActive))
             {
-                float warnPulse = 1f + Mathf.Sin(Time.unscaledTime * 12f) * 0.045f;
+                float warnPulse = 1f + Mathf.Sin(Time.unscaledTime * 10f) * 0.04f;
                 scaleY *= warnPulse;
             }
+            float sway = (puCtrl != null && puCtrl.IsSkewMalusActive) ? Mathf.Sin(Time.unscaledTime * 6.5f) * 1.4f : 0f;
             playerVisual.localScale = new Vector3(basePlayerScale.x * scaleX * malusWidth, basePlayerScale.y * scaleY, basePlayerScale.z);
-            playerVisual.localEulerAngles = new Vector3(0f, 0f, malusTilt);
+            playerVisual.localEulerAngles = new Vector3(0f, 0f, malusTilt + sway);
         }
 
         // 2. Tray Tint Feedback (Hazard / Malus / Magnet / Fever)
@@ -213,11 +214,14 @@ public class GameFeelController : MonoBehaviour
             }
             else if (puCtrl != null && (puCtrl.IsShrinkMalusActive || puCtrl.IsSkewMalusActive))
             {
-                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 11f);
+                bool skewExpiring = puCtrl.IsSkewMalusActive && !puCtrl.IsShrinkMalusActive && puCtrl.SkewMalusRemaining < 1.0f;
+                float freq = skewExpiring ? 18f : 8.5f;
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * freq);
                 Color warnCol = puCtrl.IsShrinkMalusActive
                     ? new Color(1.000f, 0.200f, 0.267f, 1f)  // Signal Red #FF3344
-                    : new Color(1.000f, 0.722f, 0.180f, 1f); // Amber #FFB82E
-                playerSprite.color = Color.Lerp(basePlayerColor, warnCol, 0.35f + pulse * 0.40f);
+                    : new Color(1.000f, 0.624f, 0.110f, 1f); // Amber-Orange #FF9F1C
+                float strength = skewExpiring ? (0.18f + pulse * 0.62f) : (0.38f + pulse * 0.36f);
+                playerSprite.color = Color.Lerp(basePlayerColor, warnCol, strength);
             }
             else if (puCtrl != null && puCtrl.IsMagnetActive)
             {

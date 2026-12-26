@@ -17,6 +17,10 @@ public class OptionMenu : MonoBehaviour
     [SerializeField] private Button m_languageButton;
     [SerializeField] private TextMeshProUGUI m_languageButtonLabel;
 
+    [Header("Bonus & Malus Item Guide (Settings)")]
+    [SerializeField] private Button m_itemGuideButton;
+    [SerializeField] private ItemGuidePanelUI m_itemGuidePanel;
+
     [Header("SFX Slider Preview")]
     [SerializeField] private float sfxPreviewCooldown = 0.16f;
 
@@ -86,6 +90,18 @@ public class OptionMenu : MonoBehaviour
         if (m_muteToggle != null)
         {
             m_muteToggle.onValueChanged.AddListener(MuteMaster);
+        }
+        if (m_itemGuideButton != null)
+        {
+            m_itemGuideButton.onClick.AddListener(OpenItemGuide);
+        }
+    }
+
+    public void OpenItemGuide()
+    {
+        if (m_itemGuidePanel != null)
+        {
+            m_itemGuidePanel.Open();
         }
     }
 

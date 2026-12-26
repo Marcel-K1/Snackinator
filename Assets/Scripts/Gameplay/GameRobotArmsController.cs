@@ -26,12 +26,18 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private Light2D rightTipLight2D;
     [SerializeField] private SpriteRenderer leftTipBeam;
     [SerializeField] private SpriteRenderer rightTipBeam;
-    [SerializeField] private float tipSpotBaseIntensity = 3.4f;
-    [SerializeField] private float tipSpotBeatBoost = 1.6f;
-    [SerializeField] private float tipBeamMinAlpha = 0.24f;
-    [SerializeField] private float tipBeamMaxAlpha = 0.50f;
+    [SerializeField] private float tipSpotBaseIntensity = 4.8f;
+    [SerializeField] private float tipSpotBeatBoost = 2.2f;
+    [SerializeField] private float tipBeamMinAlpha = 0.32f;
+    [SerializeField] private float tipBeamMaxAlpha = 0.66f;
     [SerializeField] private float spotAimTrackAngle = 14f;
     [SerializeField] private bool syncSpotColorWithMusic = true;
+
+    [Header("Organic Vertical Spotlight Wander (Smooth, Zero Jitter)")]
+    [SerializeField] private float randomSweepAngleRange = 22f;
+    [SerializeField] private float randomSweepRetargetMin = 1.6f;
+    [SerializeField] private float randomSweepRetargetMax = 3.2f;
+    [SerializeField] private float randomSweepSmoothSpeed = 2.1f;
 
     [Header("Movement Sources")]
     [SerializeField] private PlayerMovement playerMovement;
@@ -62,6 +68,14 @@ public class GameRobotArmsController : MonoBehaviour
     private float rightBaseRotZ;
     private float leftLightBaseRotZ;
     private float rightLightBaseRotZ;
+    private float leftBeamBaseRotZ;
+    private float rightBeamBaseRotZ;
+    private float leftWanderAngle;
+    private float rightWanderAngle;
+    private float leftWanderTarget;
+    private float rightWanderTarget;
+    private float leftWanderTimer;
+    private float rightWanderTimer;
     private float catchKickTimer;
     private float hazardKickTimer;
     private float smoothNormX;
@@ -87,6 +101,10 @@ public class GameRobotArmsController : MonoBehaviour
         }
         if (leftTipLight2D != null) leftLightBaseRotZ = leftTipLight2D.transform.localEulerAngles.z;
         if (rightTipLight2D != null) rightLightBaseRotZ = rightTipLight2D.transform.localEulerAngles.z;
+        if (leftTipBeam != null) leftBeamBaseRotZ = leftTipBeam.transform.localEulerAngles.z;
+        if (rightTipBeam != null) rightBeamBaseRotZ = rightTipBeam.transform.localEulerAngles.z;
+        leftWanderTimer = Random.Range(0.4f, randomSweepRetargetMin);
+        rightWanderTimer = Random.Range(0.4f, randomSweepRetargetMin);
     }
 
     private void Start()
@@ -209,31 +227,52 @@ public class GameRobotArmsController : MonoBehaviour
             float colorLerp = Mathf.Clamp01(dt * 4.5f);
             float intLerp = Mathf.Clamp01(dt * 5.0f);
 
+            // Smooth independent random up/down spotlight wander (zero jitter)
+            float udt = Time.unscaledDeltaTime;
+            leftWanderTimer -= udt;
+            if (leftWanderTimer <= 0f)
+            {
+                leftWanderTarget = Random.Range(-randomSweepAngleRange, randomSweepAngleRange);
+                leftWanderTimer = Random.Range(randomSweepRetargetMin, Mathf.Max(randomSweepRetargetMin, randomSweepRetargetMax));
+            }
+            rightWanderTimer -= udt;
+            if (rightWanderTimer <= 0f)
+            {
+                rightWanderTarget = Random.Range(-randomSweepAngleRange, randomSweepAngleRange);
+                rightWanderTimer = Random.Range(randomSweepRetargetMin, Mathf.Max(randomSweepRetargetMin, randomSweepRetargetMax));
+            }
+            float wanderBlend = Mathf.Clamp01(udt * randomSweepSmoothSpeed);
+            leftWanderAngle = Mathf.Lerp(leftWanderAngle, leftWanderTarget, wanderBlend);
+            rightWanderAngle = Mathf.Lerp(rightWanderAngle, rightWanderTarget, wanderBlend);
+
+            float leftDelta = (smoothNormY - 0.35f) * spotAimTrackAngle + leftWanderAngle;
+            float rightDelta = -(smoothNormY - 0.35f) * spotAimTrackAngle + rightWanderAngle;
+
             if (leftTipLight2D != null)
             {
                 leftTipLight2D.color = Color.Lerp(leftTipLight2D.color, lc, colorLerp);
                 leftTipLight2D.intensity = Mathf.Lerp(leftTipLight2D.intensity, targetIntensity, intLerp);
-                float trackZ = (smoothNormY - 0.35f) * spotAimTrackAngle;
-                leftTipLight2D.transform.localEulerAngles = new Vector3(0f, 0f, leftLightBaseRotZ + trackZ);
+                leftTipLight2D.transform.localEulerAngles = new Vector3(0f, 0f, leftLightBaseRotZ + leftDelta);
             }
             if (rightTipLight2D != null)
             {
                 rightTipLight2D.color = Color.Lerp(rightTipLight2D.color, rc, colorLerp);
                 rightTipLight2D.intensity = Mathf.Lerp(rightTipLight2D.intensity, targetIntensity, intLerp);
-                float trackZ = -(smoothNormY - 0.35f) * spotAimTrackAngle;
-                rightTipLight2D.transform.localEulerAngles = new Vector3(0f, 0f, rightLightBaseRotZ + trackZ);
+                rightTipLight2D.transform.localEulerAngles = new Vector3(0f, 0f, rightLightBaseRotZ + rightDelta);
             }
             if (leftTipBeam != null)
             {
                 var c = lc; c.a = beamAlpha;
                 leftTipBeam.color = c;
                 leftTipBeam.SetPropertyBlock(mpb);
+                leftTipBeam.transform.localEulerAngles = new Vector3(0f, 0f, leftBeamBaseRotZ + leftDelta);
             }
             if (rightTipBeam != null)
             {
                 var c = rc; c.a = beamAlpha;
                 rightTipBeam.color = c;
                 rightTipBeam.SetPropertyBlock(mpb);
+                rightTipBeam.transform.localEulerAngles = new Vector3(0f, 0f, rightBeamBaseRotZ + rightDelta);
             }
         }
     }

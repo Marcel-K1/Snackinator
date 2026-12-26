@@ -295,7 +295,6 @@ public class PipelineV5VerificationTests
         Assert.IsNotNull(thr, "MenuRobotThrusters must be attached to MenuRobot in MainMenu.");
         Assert.IsNotNull(thr.LeftPlume, "LeftPlume missing.");
         Assert.IsNotNull(thr.RightPlume, "RightPlume missing.");
-        Assert.IsNotNull(thr.GroundRing, "GroundRing missing.");
         Assert.IsNotNull(thr.ThrusterLight2D, "ThrusterLight2D missing.");
 
         var mrs = Object.FindAnyObjectByType<MenuRainSpawner>();
@@ -308,5 +307,92 @@ public class PipelineV5VerificationTests
         Assert.IsNotNull(ss);
         Assert.Less(ss.RegularMinScaleMultiplier, ss.RegularMaxScaleMultiplier);
         Assert.IsTrue(ss.EnableRegularColorVariation);
+    }
+
+    [Test]
+    public void V10_ExclusiveHoverOutline_TurnsOffStartWhenHoveringOtherButton()
+    {
+        UINeonButtonStyle.ResetHoveredForTest();
+        var sGo = new GameObject("Start", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        var oGo = new GameObject("Other", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        try
+        {
+            var start = sGo.GetComponent<UINeonButtonStyle>();
+            var other = oGo.GetComponent<UINeonButtonStyle>();
+            start.SetHighlightOutlineByDefault(true);
+            other.SetHighlightOutlineByDefault(false);
+            Assert.IsTrue(start.IsOutlineLitNow, "START should glow by default when nothing else is hovered.");
+
+            other.OnPointerEnter(null);
+            Assert.IsTrue(other.IsOutlineLitNow, "Hovered button MUST light up.");
+            start.SetHighlightOutlineByDefault(true); // triggers ApplyImmediate
+            Assert.IsFalse(start.IsOutlineLitNow, "START outline MUST turn off when hovering another button.");
+
+            other.OnPointerExit(null);
+            start.SetHighlightOutlineByDefault(true);
+            Assert.IsTrue(start.IsOutlineLitNow, "START outline returns when hover exits other button.");
+        }
+        finally
+        {
+            UINeonButtonStyle.ResetHoveredForTest();
+            Object.DestroyImmediate(sGo);
+            Object.DestroyImmediate(oGo);
+        }
+    }
+
+    [Test]
+    public void V10_ThrustersAlignedNoGroundRing_CleanLookUpVisor_And_SnackGlowMaterials()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        Assert.IsNull(GameObject.Find("MenuRobot/ThrustersRoot/ThrusterGroundRing"), "Ground ring MUST be removed.");
+
+        var plumeSpr = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/vfx_thruster_plume.png");
+        Assert.IsNotNull(plumeSpr);
+        float pivotNormY = plumeSpr.pivot.y / plumeSpr.rect.height;
+        Assert.GreaterOrEqual(pivotNormY, 0.90f, "Thruster plume pivot must be at top nozzle.");
+
+        var menuMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/MenuSnackLitGlow_M.mat");
+        var gameMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/GameSnackLitGlow_M.mat");
+        Assert.IsNotNull(menuMat);
+        Assert.IsNotNull(gameMat);
+        Assert.AreEqual("Custom/URP2D_SnackLitGlow", menuMat.shader.name);
+        Assert.AreEqual("Custom/URP2D_SnackLitGlow", gameMat.shader.name);
+    }
+
+    [Test]
+    public void V10_SkewRebalance_ThickerAds_And_SettingsItemGuideExist()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var pu = Object.FindAnyObjectByType<PowerUpController>();
+        Assert.IsNotNull(pu);
+        Assert.AreEqual(0.86f, pu.SkewWidthMultiplier, 0.02f);
+        Assert.AreEqual(11.5f, pu.SkewTiltDegrees, 0.2f);
+        Assert.AreEqual(4.5f, pu.SkewDefaultDuration, 0.1f);
+
+        var topAd = GameObject.Find("Canvas/TopMockAdBillboard")?.GetComponent<RectTransform>();
+        var botAd = GameObject.Find("Canvas/BottomMockAdBillboard")?.GetComponent<RectTransform>();
+        Assert.IsNotNull(topAd);
+        Assert.IsNotNull(botAd);
+        Assert.AreEqual(new Vector2(1040f, 138f), topAd.sizeDelta);
+        Assert.AreEqual(topAd.sizeDelta, botAd.sizeDelta);
+
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var guide = Object.FindAnyObjectByType<ItemGuidePanelUI>(FindObjectsInactive.Include);
+        Assert.IsNotNull(guide, "ItemGuidePanelUI must exist in MainMenu.");
+        Assert.AreEqual(6, guide.Rows.Length);
+
+        GameLanguage prev = LocalizationManager.CurrentLanguage;
+        try
+        {
+            string[] keys = { "btn_items_guide", "title_items_guide", "guide_magnet_d", "guide_time_d", "guide_return_d", "guide_hazard_d", "guide_shrink_d", "guide_skew_d" };
+            LocalizationManager.SetLanguage(GameLanguage.English);
+            foreach (var k in keys) Assert.AreNotEqual(k, LocalizationManager.Get(k));
+            LocalizationManager.SetLanguage(GameLanguage.German);
+            foreach (var k in keys) Assert.AreNotEqual(k, LocalizationManager.Get(k));
+        }
+        finally
+        {
+            LocalizationManager.SetLanguage(prev);
+        }
     }
 }

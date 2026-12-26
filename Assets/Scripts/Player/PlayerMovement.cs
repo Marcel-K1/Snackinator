@@ -142,6 +142,12 @@ public class PlayerMovement : MonoBehaviour
             vx = keyboardInput * m_speedPlayer;
         }
 
+        // Tactile, fair sideways pull matching the visible tilt angle of SCHIEFER KORB
+        if (PowerUpController.Instance != null && PowerUpController.Instance.IsSkewMalusActive)
+        {
+            vx += PowerUpController.Instance.SkewSidewaysDrift;
+        }
+
         if (rigidbodyPlayer.position.x <= minX && vx < 0f)
         {
             vx = 0f;

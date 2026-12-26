@@ -148,7 +148,7 @@ public static class LocalizationManager
         { "flt_skew",         ("TILTED!", "SCHIEF!") },
         { "flt_hazard_fmt",   ("SCORE {0}\n-3s  COMBO RESET", "PUNKTE {0}\n-3s  COMBO RESET") },
         { "flt_shrink_2l",    ("TRAY SIZE -\nMINI TRAY (6s)", "KORB-GRÖSSE -\nKLEINER KORB (6s)") },
-        { "flt_skew_2l",      ("TRAY TILT!\nCROOKED (6s)", "KORB SCHIEF!\nVERENGUNG (6s)") },
+        { "flt_skew_2l",      ("TRAY TILT!\nCROOKED (4.5s)", "KORB SCHIEF!\nDRIFT (4.5s)") },
         { "flt_wake",         ("CATCH!", "FANG!") },
 
         // Tutorial Popups
@@ -163,11 +163,23 @@ public static class LocalizationManager
         { "tut_shrink_t", ("MALUS: MINI TRAY!", "MALUS: KLEINER KORB!") },
         { "tut_shrink_b", ("Avoid the clamp icon! It shrinks your catcher tray width temporarily.", "Meide das Klammer-Item! Es verkürzt deinen Greifer/Korb vorübergehend.") },
         { "tut_skew_t",   ("MALUS: TILTED TRAY!", "MALUS: SCHIEFER KORB!") },
-        { "tut_skew_b",   ("Avoid the tilt icon! It narrows and tilts your tray unevenly for a few seconds.", "Meide das Kipp-Item! Es macht deinen Korb kurzzeitig schmaler und schief.") },
+        { "tut_skew_b",   ("Avoid the tilt icon! It tilts your tray slightly with a gentle sideways pull for 4.5s.", "Meide das Kipp-Item! Es neigt deinen Korb leicht und erzeugt 4,5s lang einen sanften Zug zur Seite.") },
         { "tut_return_t", ("BONUS: RETURN CATCH!", "BONUS: RUECKWEG-FANG!") },
         { "tut_return_b", ("Keeps your arm active on the way back down so you can catch snacks in both directions!", "Haelt deinen Greifarm auch auf dem Rueckweg aktiv, sodass du in beide Richtungen fangen kannst!") },
         { "tut_default_t",("SPECIAL ITEM", "SPEZIAL-ITEM") },
         { "tut_default_b",("Special item collected!", "Spezial-Item eingesammelt!") },
+
+        // Settings: Bonus & Malus Item Guide (EN + DE)
+        { "btn_items_guide",   ("ITEMS: BONUS & MALUS", "ITEMS: BONUS & MALUS") },
+        { "title_items_guide", ("BONUS & MALUS ITEMS", "BONUS- & MALUS-ITEMS") },
+        { "tag_bonus",         ("BONUS", "BONUS") },
+        { "tag_malus",         ("MALUS", "MALUS") },
+        { "guide_magnet_d",    ("Pulls nearby snacks onto your tray (6s + upgrades).", "Zieht nahe Snacks direkt auf den Korb (6s + Upgrades).") },
+        { "guide_time_d",      ("Adds +5s round time and +25 bonus points.", "Schenkt +5s Rundenzeit und +25 Bonuspunkte.") },
+        { "guide_return_d",    ("Arm stays active on the return trip down (8s).", "Greifarm fängt auch auf dem Rückweg nach unten (8s).") },
+        { "guide_hazard_d",    ("Toxic can: -15 score, -3s time & combo reset.", "Gammeldose: -15 Punkte, -3s Zeit & Combo-Reset.") },
+        { "guide_shrink_d",    ("Shrinks tray width to 56% temporarily (6.5s).", "Verkleinert die Korb-Breite auf 56% (6,5s).") },
+        { "guide_skew_d",      ("Tilts tray 11.5°, 86% width & gentle drift (4.5s).", "Neigt Korb um 11,5° (86% Breite) + sanfter Zug (4,5s).") },
 
         // End Screens (Win / Loose)
         { "win_title",        ("NEW HIGHSCORE!", "NEUER REKORD!") },

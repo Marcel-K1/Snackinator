@@ -104,6 +104,12 @@ public class SnackinatorAssetPostprocessor : AssetPostprocessor
             settings.spriteBorder = new Vector4(64f, 64f, 64f, 64f);
             settings.spriteMeshType = SpriteMeshType.FullRect;
         }
+        else if (fileName == "vfx_thruster_plume.png")
+        {
+            // Top-center nozzle pivot so scaling/pulsing keeps jets locked onto both boot soles!
+            settings.spriteAlignment = (int)SpriteAlignment.Custom;
+            settings.spritePivot = new Vector2(0.5f, 0.94f);
+        }
         importer.SetTextureSettings(settings);
     }
 }
