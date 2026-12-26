@@ -12,40 +12,40 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [SerializeField] private SpriteRenderer[] shelfLedStrips;
     [SerializeField] private int sideSegmentCount = 6;
 
-    [Header("Continuous LED Chaser (Lauflicht)")]
-    [SerializeField] private float chaserSpeed = 0.55f;
+    [Header("Continuous LED Chaser (Calm Lauflicht)")]
+    [SerializeField] private float chaserSpeed = 0.42f;
     [Range(1, 4)] [SerializeField] private int chaserCount = 2;
     [SerializeField] private float chaserTailWidth = 0.16f;
-    [SerializeField] private float chaserBoost = 0.65f;
+    [SerializeField] private float chaserBoost = 0.42f;
 
     [Header("Setting-Accurate Vending Spotlights & Rim Points")]
     [SerializeField] private Light[] discoPointLights;
     [SerializeField] private Light[] discoSpotLights;
     [SerializeField] private SpriteRenderer interiorDiscoWash;
-    [SerializeField] private float minLightIntensity = 2.8f;
-    [SerializeField] private float maxLightIntensity = 11.5f;
-    [SerializeField] private float spotBaseIntensity = 9.0f;
-    [SerializeField] private float spotBeatBoost = 18.0f;
-    [SerializeField] private float beatLightSpike = 4.0f;
-    [SerializeField] private float spotSweepAngle = 9f;
-    [SerializeField] private float spotSweepSpeed = 0.85f;
-    [SerializeField] private float washMinAlpha = 0.06f;
-    [SerializeField] private float washMaxAlpha = 0.24f;
+    [SerializeField] private float minLightIntensity = 2.4f;
+    [SerializeField] private float maxLightIntensity = 7.5f;
+    [SerializeField] private float spotBaseIntensity = 6.5f;
+    [SerializeField] private float spotBeatBoost = 10.5f;
+    [SerializeField] private float beatLightSpike = 2.2f;
+    [SerializeField] private float spotSweepAngle = 5f;
+    [SerializeField] private float spotSweepSpeed = 0.55f;
+    [SerializeField] private float washMinAlpha = 0.04f;
+    [SerializeField] private float washMaxAlpha = 0.14f;
 
     [Header("Reactivity & Beat Detection")]
-    [SerializeField] private float sensitivity = 15f;
-    [SerializeField] private float smoothAttack = 18f;
-    [SerializeField] private float smoothDecay = 6.0f;
-    [SerializeField] private float beatThresholdMultiplier = 1.22f;
-    [SerializeField] private float minBeatEnergy = 0.13f;
-    [SerializeField] private float beatCooldown = 0.23f;
-    [SerializeField] private float colorCycleSpeed = 0.24f;
+    [SerializeField] private float sensitivity = 12f;
+    [SerializeField] private float smoothAttack = 14f;
+    [SerializeField] private float smoothDecay = 5.0f;
+    [SerializeField] private float beatThresholdMultiplier = 1.26f;
+    [SerializeField] private float minBeatEnergy = 0.15f;
+    [SerializeField] private float beatCooldown = 0.28f;
+    [SerializeField] private float colorCycleSpeed = 0.16f;
 
-    [Header("Brightness & Pulse")]
-    [SerializeField] private float minAlpha = 0.42f;
-    [SerializeField] private float maxAlpha = 1.0f;
-    [SerializeField] private float widthPulseScale = 0.48f;
-    [SerializeField] private float beatFlashBoost = 0.40f;
+    [Header("Brightness & Pulse (Calm Readable Window)")]
+    [SerializeField] private float minAlpha = 0.34f;
+    [SerializeField] private float maxAlpha = 0.85f;
+    [SerializeField] private float widthPulseScale = 0.22f;
+    [SerializeField] private float beatFlashBoost = 0.20f;
 
     [Header("Colorful 80s Full-Spectrum Neon Palette")]
     [SerializeField] private Color[] discoPalette =

@@ -6,27 +6,23 @@ using UnityEngine;
 public class PipelineV5VerificationTests
 {
     [Test]
-    public void BlenderPipelineScripts_AllExist()
+    public void ArtAndOptionalBlenderPipelineScripts_AllExist()
     {
         string[] required =
         {
+            "Tools/Art/process_2d_assets.py",
             "Tools/Blender/README.md",
             "Tools/Blender/common.py",
             "Tools/Blender/snackinator_pipeline.py",
-            "Tools/Blender/gen_snacks.py",
-            "Tools/Blender/gen_vending.py",
-            "Tools/Blender/gen_robot.py",
-            "Tools/Blender/gen_menu_city.py",
-            "Tools/Blender/gen_ui_icons.py",
         };
         foreach (string rel in required)
         {
-            Assert.IsTrue(File.Exists(rel), $"Missing Blender pipeline file: {rel}");
+            Assert.IsTrue(File.Exists(rel), $"Missing art pipeline file: {rel}");
         }
     }
 
     [Test]
-    public void BlenderGeneratedSprites_AllExist()
+    public void Core2DAndVfxSprites_AllExist()
     {
         string[] expected =
         {
@@ -43,8 +39,6 @@ public class PipelineV5VerificationTests
             "Assets/Sprites/vendingmachine_neon.png",
             "Assets/Sprites/vfx_led_strip.png",
             "Assets/Sprites/vfx_item_glow.png",
-            "Assets/Sprites/ad_banner_top.png",
-            "Assets/Sprites/ad_banner_bottom.png",
             "Assets/Sprites/menu_robot_idle.png",
             "Assets/Sprites/menu_robot_blink.png",
             "Assets/Sprites/menu_robot_happy.png",
@@ -53,7 +47,6 @@ public class PipelineV5VerificationTests
             "Assets/Sprites/robot_arm_right.png",
             "Assets/Sprites/robot_arm_left_glow.png",
             "Assets/Sprites/robot_arm_right_glow.png",
-            "Assets/Sprites/vfx_arm_spot_cone.png",
             "Assets/Sprites/menu_alley_bg.png",
             "Assets/Sprites/icon_clock.png",
             "Assets/Sprites/icon_score.png",
@@ -65,12 +58,12 @@ public class PipelineV5VerificationTests
         };
         foreach (string rel in expected)
         {
-            Assert.IsTrue(File.Exists(rel), $"Missing Blender-rendered sprite: {rel}");
+            Assert.IsTrue(File.Exists(rel), $"Missing core sprite: {rel}");
         }
     }
 
     [Test]
-    public void AllSnackConfigs_DropImmediatelyAtFrontEdge()
+    public void AllSnackConfigs_DropImmediatelyAtFrontEdge_AndPrefabsAreLarge()
     {
         string[] guids = AssetDatabase.FindAssets("t:SnackConfig", new[] { "Assets/Data/Snacks" });
         Assert.AreEqual(10, guids.Length, "Expected 10 SnackConfig assets.");
@@ -80,6 +73,8 @@ public class PipelineV5VerificationTests
             SnackConfig cfg = AssetDatabase.LoadAssetAtPath<SnackConfig>(path);
             Assert.IsNotNull(cfg, $"Failed to load {path}");
             Assert.AreEqual(0f, cfg.hoverDelay, 0.0001f, $"Expected hoverDelay == 0 on {cfg.name}");
+            Assert.IsNotNull(cfg.prefab, $"Missing prefab on {cfg.name}");
+            Assert.GreaterOrEqual(cfg.prefab.transform.localScale.x, 1.0f, $"Expected enlarged prefab scale >= 1.0 on {cfg.prefab.name}");
         }
     }
 
@@ -110,12 +105,12 @@ public class PipelineV5VerificationTests
     }
 
     [Test]
-    public void Localization_NewV5Keys_ExistInBothLanguages()
+    public void Localization_KeysExistInBothLanguages()
     {
         GameLanguage prev = LocalizationManager.CurrentLanguage;
         try
         {
-            string[] keys = { "demo_score_fmt", "demo_coins_fmt", "ad_top_0", "ad_top_1", "ad_bot_0", "ad_bot_1" };
+            string[] keys = { "btn_start", "btn_shop", "btn_records", "hud_score", "hud_time", "hud_coins", "hud_best" };
             LocalizationManager.SetLanguage(GameLanguage.English);
             foreach (string k in keys)
             {

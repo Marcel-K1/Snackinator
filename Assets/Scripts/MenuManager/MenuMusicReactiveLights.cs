@@ -24,14 +24,14 @@ public class MenuMusicReactiveLights : MonoBehaviour
         new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
     };
 
-    [Header("Beat & Pulse Tuning")]
-    [SerializeField] private float sensitivity = 15f;
-    [SerializeField] private float minAlpha = 0.24f;
-    [SerializeField] private float maxAlpha = 0.88f;
-    [SerializeField] private float scalePulse = 0.06f;
-    [SerializeField] private float colorShiftAmount = 0.24f;
-    [SerializeField] private float colorCycleSpeed = 0.18f;
-    [SerializeField] private float beatCooldown = 0.24f;
+    [Header("Beat & Pulse Tuning (Subtle Atmosphere)")]
+    [SerializeField] private float sensitivity = 12f;
+    [SerializeField] private float minAlpha = 0.12f;
+    [SerializeField] private float maxAlpha = 0.36f;
+    [SerializeField] private float scalePulse = 0.03f;
+    [SerializeField] private float colorShiftAmount = 0.18f;
+    [SerializeField] private float colorCycleSpeed = 0.14f;
+    [SerializeField] private float beatCooldown = 0.28f;
 
     private readonly float[] spectrum = new float[128];
     private Vector3[] baseUiScales;

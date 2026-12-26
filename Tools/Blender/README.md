@@ -1,8 +1,8 @@
-# Snackinator — Mandatory Blender 5.3.1 Headless Asset Pipeline
+# Snackinator — Optional Blender 5.3.1 Headless Pipeline
 
-All new and overhauled 2D/2.5D visual assets for **Snackinator** (snacks, power-ups, hazards, malus items, vending machine cabinet + perspective shelves/rails + LED/glow VFX, mock ad banners, friendly mascot robot states, foreground robot arms + neon rim glow + spotlight cones, colorful 80s city menu background with sideways 3D vending machine, and HUD/button icons) are generated deterministically via **Blender 5.3.1 headless** (`CYCLES` on `CPU`).
-
-No ad-hoc manual exports or unversioned raster edits should replace assets in `Assets/Sprites/` without updating the matching generator here.
+> **Workflow-Hinweis (ab V6):** Der **strikte Blender-Zwang ist aufgehoben**.
+> - **Primärer Workflow** für Hintergrundbilder, Roboter, Arme, Snacks/Items und UI-Icons ist ein einheitlicher **2D-/Gemini-Cel-Shaded-80s-Workflow** + sauberes Pillow-Cutout über [`Tools/Art/process_2d_assets.py`](../Art/process_2d_assets.py).
+> - **Blender 5.3.1 (`blender --background`)** bleibt **optional/gezielt** für ausgewählte 3D-/Tiefen-/VFX-Assets im Einsatz (z. B. `vfx_led_strip.png`, `vfx_item_glow.png` oder optionale 3D-Prototypen).
 
 ## Requirements
 - **Blender 5.3.1** (tested with `/snap/bin/blender --background`)

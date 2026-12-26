@@ -8,30 +8,16 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private SpriteRenderer leftArmRenderer;
     [SerializeField] private SpriteRenderer rightArmRenderer;
 
-    [Header("Neon Arm Edge Glow (Music & Action Reactive)")]
+    [Header("Neon Arm Edge Glow (Subtle Music & Action Pulse)")]
     [SerializeField] private SpriteRenderer leftArmGlow;
     [SerializeField] private SpriteRenderer rightArmGlow;
     [SerializeField] private Color primaryGlowColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan-Blue #1EC8FF
     [SerializeField] private Color secondaryGlowColor = new Color(1.000f, 0.176f, 0.584f, 1f); // Hot Pink #FF2D95
     [SerializeField] private Color hazardGlowColor = new Color(1.000f, 0.180f, 0.333f, 1f);    // Signal Red #FF2E55
-    [SerializeField] private float glowMinAlpha = 0.30f;
-    [SerializeField] private float glowMaxAlpha = 0.90f;
-    [SerializeField] private float catchGlowSpike = 0.48f;
-    [SerializeField] private float musicGlowWeight = 0.45f;
-
-    [Header("Arm Headlight / Spotlight Cones (Aimed At Vending Machine)")]
-    [SerializeField] private SpriteRenderer leftArmSpotCone;
-    [SerializeField] private SpriteRenderer rightArmSpotCone;
-    [SerializeField] private Light leftArmSpotLight;
-    [SerializeField] private Light rightArmSpotLight;
-    [SerializeField] private Color leftSpotColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan #1EC8FF
-    [SerializeField] private Color rightSpotColor = new Color(1.000f, 0.176f, 0.584f, 1f);  // Hot Pink #FF2D95
-    [SerializeField] private Color warmSpotAccent = new Color(1.000f, 0.722f, 0.180f, 1f);  // Gold #FFB82E
-    [SerializeField] private float spotMinAlpha = 0.16f;
-    [SerializeField] private float spotMaxAlpha = 0.54f;
-    [SerializeField] private float spotBeatBoost = 0.25f;
-    [SerializeField] private float spotLightMinIntensity = 4.5f;
-    [SerializeField] private float spotLightMaxIntensity = 14.0f;
+    [SerializeField] private float glowMinAlpha = 0.18f;
+    [SerializeField] private float glowMaxAlpha = 0.58f;
+    [SerializeField] private float catchGlowSpike = 0.32f;
+    [SerializeField] private float musicGlowWeight = 0.30f;
 
     [Header("Movement Sources")]
     [SerializeField] private PlayerMovement playerMovement;
@@ -181,50 +167,20 @@ public class GameRobotArmsController : MonoBehaviour
             rightArm.localEulerAngles = new Vector3(0f, 0f, rrot);
         }
 
-        // Music- & action-reactive neon edge glow + headlight spotlight cones on both robot arms
-        float musicEnergy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0.35f;
-        float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
-        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 3.0f);
-
+        // Subtle music- & action-reactive neon edge glow along both cel-shaded 2D robot arms
         if (leftArmGlow != null || rightArmGlow != null)
         {
-            float alpha = Mathf.Clamp01(Mathf.Lerp(glowMinAlpha, glowMaxAlpha, (musicEnergy * musicGlowWeight + beat * 0.45f + pulse * 0.2f)) + kickT * catchGlowSpike);
-            Color leftCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(primaryGlowColor, secondaryGlowColor, pulse * 0.55f);
-            Color rightCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(secondaryGlowColor, primaryGlowColor, pulse * 0.55f);
+            float musicEnergy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0.35f;
+            float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.4f);
+
+            float alpha = Mathf.Clamp01(Mathf.Lerp(glowMinAlpha, glowMaxAlpha, (musicEnergy * musicGlowWeight + beat * 0.28f + pulse * 0.18f)) + kickT * catchGlowSpike);
+            Color leftCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(primaryGlowColor, secondaryGlowColor, pulse * 0.45f);
+            Color rightCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(secondaryGlowColor, primaryGlowColor, pulse * 0.45f);
             leftCol.a = alpha;
             rightCol.a = alpha;
             if (leftArmGlow != null) leftArmGlow.color = leftCol;
             if (rightArmGlow != null) rightArmGlow.color = rightCol;
-        }
-
-        if (leftArmSpotCone != null || rightArmSpotCone != null || leftArmSpotLight != null || rightArmSpotLight != null)
-        {
-            float drive = Mathf.Clamp01(musicEnergy * 0.65f + beat * 0.45f + kickT * 0.6f);
-            float coneAlpha = Mathf.Clamp01(Mathf.Lerp(spotMinAlpha, spotMaxAlpha, drive) + beat * spotBeatBoost + kickT * 0.24f);
-            Color lSpotCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(leftSpotColor, warmSpotAccent, pulse * 0.28f);
-            Color rSpotCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(rightSpotColor, warmSpotAccent, (1f - pulse) * 0.28f);
-
-            if (leftArmSpotCone != null)
-            {
-                Color c = lSpotCol; c.a = coneAlpha;
-                leftArmSpotCone.color = c;
-            }
-            if (rightArmSpotCone != null)
-            {
-                Color c = rSpotCol; c.a = coneAlpha;
-                rightArmSpotCone.color = c;
-            }
-            float spotInt = Mathf.Lerp(spotLightMinIntensity, spotLightMaxIntensity, drive) + beat * 4.5f + kickT * 5.0f;
-            if (leftArmSpotLight != null)
-            {
-                leftArmSpotLight.color = lSpotCol;
-                leftArmSpotLight.intensity = spotInt;
-            }
-            if (rightArmSpotLight != null)
-            {
-                rightArmSpotLight.color = rSpotCol;
-                rightArmSpotLight.intensity = spotInt;
-            }
         }
     }
 }
