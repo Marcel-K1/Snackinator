@@ -11,14 +11,29 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private TextMeshProUGUI keypadMiniDisplayText;
     [SerializeField] private ScoreData scoreData;
 
-    [Header("Feedback Colors (80s Synth-Neon Palette)")]
-    [SerializeField] private Color amberColor = new Color(1.000f, 0.176f, 0.584f, 1f);  // Hot Pink #FF2D95
-    [SerializeField] private Color turqColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan-Blue #1EC8FF
-    [SerializeField] private Color coralColor = new Color(0.616f, 0.306f, 0.867f, 1f);  // Electric Violet #9D4EDD
+    [Header("Flying Delta Targets & Icons (Inspector)")]
+    [SerializeField] private RectTransform scoreTargetRect;
+    [SerializeField] private RectTransform coinsTargetRect;
+    [SerializeField] private RectTransform timeTargetRect;
+    [SerializeField] private RectTransform comboTargetRect;
+    [SerializeField] private Sprite scoreIcon;
+    [SerializeField] private Sprite coinIcon;
+    [SerializeField] private Sprite clockIcon;
+    [SerializeField] private Sprite comboIcon;
+    [SerializeField] private Sprite magnetIcon;
+    [SerializeField] private Sprite shrinkIcon;
+    [SerializeField] private Sprite skewIcon;
+
+    [Header("Feedback Colors (Colorful 80s Neon Palette)")]
+    [SerializeField] private Color amberColor = new Color(1.000f, 0.722f, 0.180f, 1f);  // Gold #FFB82E
+    [SerializeField] private Color turqColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan #1EC8FF
+    [SerializeField] private Color coralColor = new Color(1.000f, 0.176f, 0.584f, 1f);  // Hot Pink #FF2D95
+    [SerializeField] private Color mintColor = new Color(0.157f, 0.898f, 0.753f, 1f);   // Mint #28E5C0
     [SerializeField] private Color signalRed = new Color(1.000f, 0.180f, 0.333f, 1f);   // Signal Red #FF2E55
     [SerializeField] private Color creamColor = new Color(0.961f, 0.969f, 1.000f, 1f);  // Ice White #F5F7FF
 
     private float lastDisplayedScore = float.MinValue;
+    private int lastLiveCoins;
     private int lastStatusKey = int.MinValue;
     private DifficultyDefinition activeDifficulty;
 
@@ -82,8 +97,14 @@ public class KeepPlayerScore : MonoBehaviour
 
         if (snack.IsHazard)
         {
+            int pen = Mathf.RoundToInt(snack.Points);
             scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Format("flt_hazard_fmt", Mathf.RoundToInt(snack.Points)), signalRed, 1.05f);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Format("flt_hazard_fmt", pen), signalRed, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, pen.ToString(), signalRed, scoreTargetRect, 0.95f);
+            if (snack.Config != null && Mathf.Abs(snack.Config.timeDelta) > 0.01f)
+            {
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.55f, clockIcon, $"{Mathf.RoundToInt(snack.Config.timeDelta)}s", signalRed, timeTargetRect, 1.0f);
+            }
             RefreshScoreDisplay();
             return;
         }
@@ -92,6 +113,7 @@ public class KeepPlayerScore : MonoBehaviour
         {
             if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
             FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink_2l"), signalRed, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, shrinkIcon != null ? shrinkIcon : comboIcon, "SIZE -", signalRed, comboTargetRect, 0.95f);
             RefreshScoreDisplay();
             return;
         }
@@ -100,6 +122,7 @@ public class KeepPlayerScore : MonoBehaviour
         {
             if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
             FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew_2l"), amberColor, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, skewIcon != null ? skewIcon : comboIcon, "TILT!", amberColor, comboTargetRect, 0.95f);
             RefreshScoreDisplay();
             return;
         }
@@ -107,29 +130,47 @@ public class KeepPlayerScore : MonoBehaviour
         int mult = ComboSystem.Instance != null ? ComboSystem.Instance.EffectiveMultiplier : 1;
         float diffMult = snack.ItemType == SnackItemType.Regular ? activeDifficulty.scoreMultiplier : 1f;
         float gained = snack.Points * (snack.ItemType == SnackItemType.Regular ? mult : 1) * diffMult;
+        int roundedGain = Mathf.RoundToInt(gained);
         scoreData.PlayerScore += gained;
 
         switch (snack.ItemType)
         {
             case SnackItemType.MagnetPowerUp:
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_magnet"), turqColor, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, magnetIcon != null ? magnetIcon : comboIcon, "MAGNET", turqColor, comboTargetRect, 1.05f);
                 break;
             case SnackItemType.TimeBonusPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), amberColor, 1.2f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), mintColor, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", mintColor, timeTargetRect, 1.12f);
+                if (roundedGain > 0)
+                {
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 0.92f);
+                }
                 break;
             case SnackItemType.FeverPowerUp:
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_fever"), coralColor, 1.3f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, comboIcon, "x2!", coralColor, comboTargetRect, 1.12f);
                 break;
             default:
                 string msg = mult > 1
-                    ? $"+{Mathf.RoundToInt(gained)} x{mult}"
-                    : $"+{Mathf.RoundToInt(gained)}";
+                    ? $"+{roundedGain} x{mult}"
+                    : $"+{roundedGain}";
                 Color col = mult >= 3 ? coralColor : amberColor;
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, msg, col, mult > 1 ? 1.12f : 0.95f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, $"+{roundedGain}", col, scoreTargetRect, mult > 1 ? 1.02f : 0.90f);
+                if (mult >= 2)
+                {
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", coralColor, comboTargetRect, 0.90f);
+                }
                 break;
         }
 
+        int prevCoins = lastLiveCoins;
         RefreshScoreDisplay();
+        if (lastLiveCoins > prevCoins)
+        {
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.right * 0.45f, coinIcon, $"+{lastLiveCoins - prevCoins}", amberColor, coinsTargetRect, 0.95f);
+        }
     }
 
     private void Update()
@@ -147,12 +188,13 @@ public class KeepPlayerScore : MonoBehaviour
         lastDisplayedScore = scoreData.PlayerScore;
         int roundedScore = Mathf.RoundToInt(lastDisplayedScore);
         if (currentScore != null) currentScore.text = roundedScore.ToString();
+        int bestCombo = ComboSystem.Instance != null ? ComboSystem.Instance.BestCombo : 0;
+        int scoreCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
+        int comboCoins = Mathf.Max(0, bestCombo / 3);
+        lastLiveCoins = scoreCoins + comboCoins;
         if (liveCoinsText != null)
         {
-            int bestCombo = ComboSystem.Instance != null ? ComboSystem.Instance.BestCombo : 0;
-            int scoreCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
-            int comboCoins = Mathf.Max(0, bestCombo / 3);
-            liveCoinsText.text = $"+{scoreCoins + comboCoins}";
+            liveCoinsText.text = $"+{lastLiveCoins}";
         }
     }
 

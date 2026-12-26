@@ -28,5 +28,5 @@ MonoBehaviour:
   startDelay: 1.2
   minSpawnInterval: 1.7
   maxSpawnInterval: 3.3
-  hoverDelay: 0.04
+  hoverDelay: 0
   gravityScale: 3

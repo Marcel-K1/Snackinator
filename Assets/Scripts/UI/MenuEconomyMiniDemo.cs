@@ -1,6 +1,11 @@
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Playful MainMenu mini-animation AND live visual Demo Preview Counters beneath BEST/COINS.
+/// When the menu robot catches a snack, flying icons+deltas launch straight into the
+/// Demo Score & Demo Coins pills without EVER modifying persisted scores, coins, or PlayerPrefs!
+/// </summary>
 public class MenuEconomyMiniDemo : MonoBehaviour
 {
     [Header("Left: BEST -> MODES Mini-Animation")]
@@ -17,9 +22,21 @@ public class MenuEconomyMiniDemo : MonoBehaviour
     [SerializeField] private TextMeshProUGUI coinSparkText;
     [SerializeField] private TextMeshProUGUI shopLabel;
 
+    [Header("Live Demo Preview Counters (Visual Only — NEVER Persisted!)")]
+    [SerializeField] private TextMeshProUGUI demoScoreText;
+    [SerializeField] private TextMeshProUGUI demoCoinsText;
+    [SerializeField] private RectTransform demoScoreTarget;
+    [SerializeField] private RectTransform demoCoinsTarget;
+    [SerializeField] private Sprite demoScoreIcon;
+    [SerializeField] private Sprite demoCoinIcon;
+    [SerializeField] private int demoScoreMaxBeforeReset = 990;
+    [SerializeField] private int demoCoinsMaxBeforeReset = 99;
+    [SerializeField] private Color demoScoreColor = new Color(1.000f, 0.176f, 0.584f, 1f); // Hot Pink #FF2D95
+    [SerializeField] private Color demoCoinColor = new Color(1.000f, 0.722f, 0.180f, 1f);  // Gold #FFB82E
+
     [Header("Animation Timing (Inspector)")]
     [Min(1f)] [SerializeField] private float cycleDuration = 2.6f;
-    [SerializeField] private float arcHeight = 22f;
+    [SerializeField] private float arcHeight = 20f;
     [SerializeField] private float flyStartX = -150f;
     [SerializeField] private float flyEndX = -16f;
     [SerializeField] private float pulseSpeed = 4.2f;
@@ -28,18 +45,101 @@ public class MenuEconomyMiniDemo : MonoBehaviour
     private float phase;
     private int lastStep = -1;
 
+    public int DemoScore { get; private set; }
+    public int DemoCoins { get; private set; }
+
     private void OnEnable()
     {
         LocalizationManager.OnLanguageChanged += HandleLangChanged;
+        MenuRobotCatcher.OnVisualSnackCaught += HandleVisualSnackCaught;
         RefreshLabels();
+        RefreshDemoCounters();
     }
 
     private void OnDisable()
     {
         LocalizationManager.OnLanguageChanged -= HandleLangChanged;
+        MenuRobotCatcher.OnVisualSnackCaught -= HandleVisualSnackCaught;
     }
 
-    private void HandleLangChanged(GameLanguage lang) => RefreshLabels();
+    private void HandleLangChanged(GameLanguage lang)
+    {
+        RefreshLabels();
+        RefreshDemoCounters();
+    }
+
+    private void HandleVisualSnackCaught(Vector3 worldPos, int pts)
+    {
+        RecordVisualCatch(worldPos, pts);
+    }
+
+    /// <summary>
+    /// Increments the visual-only demo counters (launching flying deltas if FlyingDeltaPool is present).
+    /// Guaranteed NEVER to read/write ProgressionManager.Data or PlayerPrefs.
+    /// </summary>
+    public void RecordVisualCatch(Vector3 worldPos, int pts)
+    {
+        int scoreAdd = Mathf.Max(1, pts);
+        int coinAdd = pts >= 10 ? 2 : 1;
+
+        if (FlyingDeltaPool.Instance != null && demoScoreTarget != null && demoCoinsTarget != null)
+        {
+            FlyingDeltaPool.Instance.SpawnWorldToTarget(
+                worldPos,
+                demoScoreIcon,
+                $"+{scoreAdd}",
+                demoScoreColor,
+                demoScoreTarget,
+                0.92f,
+                () => AddDemoScore(scoreAdd));
+
+            FlyingDeltaPool.Instance.SpawnWorldToTarget(
+                worldPos + new Vector3(0.45f, 0.35f, 0f),
+                demoCoinIcon,
+                $"+{coinAdd}",
+                demoCoinColor,
+                demoCoinsTarget,
+                0.90f,
+                () => AddDemoCoins(coinAdd));
+        }
+        else
+        {
+            AddDemoScore(scoreAdd);
+            AddDemoCoins(coinAdd);
+        }
+    }
+
+    private void AddDemoScore(int amount)
+    {
+        DemoScore += amount;
+        if (demoScoreMaxBeforeReset > 0 && DemoScore > demoScoreMaxBeforeReset)
+        {
+            DemoScore = amount;
+        }
+        RefreshDemoCounters();
+    }
+
+    private void AddDemoCoins(int amount)
+    {
+        DemoCoins += amount;
+        if (demoCoinsMaxBeforeReset > 0 && DemoCoins > demoCoinsMaxBeforeReset)
+        {
+            DemoCoins = amount;
+        }
+        RefreshDemoCounters();
+    }
+
+    private void RefreshDemoCounters()
+    {
+        if (demoScoreText != null)
+        {
+            demoScoreText.text = LocalizationManager.Format("demo_score_fmt", DemoScore);
+        }
+        if (demoCoinsText != null)
+        {
+            demoCoinsText.text = LocalizationManager.Format("demo_coins_fmt", DemoCoins);
+        }
+    }
 
     private void RefreshLabels()
     {
@@ -54,7 +154,6 @@ public class MenuEconomyMiniDemo : MonoBehaviour
         float t = Mathf.Repeat(phase, cycleDuration) / Mathf.Max(0.5f, cycleDuration);
         int step = Mathf.FloorToInt(phase / cycleDuration) % sampleScores.Length;
 
-        // --- LEFT: Trophy pulse + rising score + flowing >>> -> Mode Bolt ---
         float beatPulse = 0.5f + 0.5f * Mathf.Sin(phase * pulseSpeed);
         if (trophyIcon != null)
         {
@@ -81,10 +180,9 @@ public class MenuEconomyMiniDemo : MonoBehaviour
             Color c = bestPopupValue.color;
             c.a = popT < 0.7f ? 1f : Mathf.Lerp(1f, 0f, (popT - 0.7f) / 0.3f);
             bestPopupValue.color = c;
-            bestPopupValue.rectTransform.anchoredPosition = new Vector2(-100f, 14f + popT * 14f);
+            bestPopupValue.rectTransform.anchoredPosition = new Vector2(-100f, 16f + popT * 12f);
         }
 
-        // --- RIGHT: Flying Snack parabolic arc -> Coin pop -> Shop Bag pop ---
         if (flyingSnackIcon != null)
         {
             float flyT = Mathf.Clamp01(t / 0.55f);

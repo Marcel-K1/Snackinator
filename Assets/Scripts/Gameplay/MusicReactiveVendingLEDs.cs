@@ -47,14 +47,15 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [SerializeField] private float widthPulseScale = 0.48f;
     [SerializeField] private float beatFlashBoost = 0.40f;
 
-    [Header("80s Synth-Neon Palette (Hot Pink, Violet, Cyan-Blue)")]
+    [Header("Colorful 80s Full-Spectrum Neon Palette")]
     [SerializeField] private Color[] discoPalette =
     {
         new Color(1.000f, 0.176f, 0.584f, 1f), // Hot Pink #FF2D95
+        new Color(0.118f, 0.784f, 1.000f, 1f), // Neon Cyan #1EC8FF
+        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Gold #FFB82E
+        new Color(0.157f, 0.898f, 0.753f, 1f), // Emerald Mint #28E5C0
+        new Color(1.000f, 0.420f, 0.208f, 1f), // Coral Orange #FF6B35
         new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
-        new Color(0.118f, 0.784f, 1.000f, 1f), // Cyan-Blue #1EC8FF
-        new Color(0.161f, 0.384f, 1.000f, 1f), // Deep Neon Blue #2962FF
-        new Color(1.000f, 0.376f, 0.659f, 1f), // Neon Rose #FF60A8
     };
 
     private readonly float[] spectrum = new float[128];

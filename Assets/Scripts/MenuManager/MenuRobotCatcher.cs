@@ -1,7 +1,13 @@
+using System;
 using UnityEngine;
 
 public class MenuRobotCatcher : MonoBehaviour
 {
+    /// <summary>
+    /// Fires on purely visual menu catches (world pos, visual points).
+    /// Listeners MUST NEVER persist this to HighScore, Coins, or PlayerPrefs!
+    /// </summary>
+    public static event Action<Vector3, int> OnVisualSnackCaught;
     [Header("Robot States & Sprites")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite idleSprite;
@@ -63,7 +69,7 @@ public class MenuRobotCatcher : MonoBehaviour
         transform.position = new Vector3(p.x, baseY, p.z);
 
         ApplySpriteState("Idle", idleSprite);
-        blinkCooldown = Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
+        blinkCooldown = UnityEngine.Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
     }
 
     private void Start()
@@ -155,7 +161,7 @@ public class MenuRobotCatcher : MonoBehaviour
             if (blinkCooldown <= 0f && blinkSprite != null)
             {
                 blinkTimer = blinkDuration;
-                blinkCooldown = Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
+                blinkCooldown = UnityEngine.Random.Range(blinkMinInterval, Mathf.Max(blinkMinInterval, blinkMaxInterval));
                 ApplySpriteState("Idle", blinkSprite);
             }
             else
@@ -259,6 +265,7 @@ public class MenuRobotCatcher : MonoBehaviour
         {
             CatchSunburstPool.Instance.SpawnAt(fxPos, CatchSunburstPool.Instance.RegularColor, 0.92f);
         }
+        OnVisualSnackCaught?.Invoke(fxPos, pts);
         ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
     }
 }

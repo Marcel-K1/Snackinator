@@ -19,11 +19,11 @@ public class SnackShelfVisuals : MonoBehaviour
     [Range(0.2f, 1f)] [SerializeField] private float startBrightness = 0.62f;
     [SerializeField] private int previewSortingOrder = 3;
 
-    [Header("Front-Edge Telegraph Wobble Before Drop")]
-    [Range(0.5f, 0.95f)] [SerializeField] private float frontTeeterThreshold = 0.78f;
-    [SerializeField] private float frontTeeterAngleDeg = 5.5f;
+    [Header("Front-Edge Telegraph (Crisp Immediate Drop At Edge)")]
+    [Range(0.75f, 0.98f)] [SerializeField] private float frontTeeterThreshold = 0.90f;
+    [SerializeField] private float frontTeeterAngleDeg = 3.5f;
     [SerializeField] private float highValueThreshold = 10f;
-    [SerializeField] private float highValueScalePulse = 1.09f;
+    [SerializeField] private float highValueScalePulse = 1.07f;
 
     private class AdvancingItem
     {
@@ -212,11 +212,11 @@ public class SnackShelfVisuals : MonoBehaviour
 
             item.elapsed += dt;
             float rawT = Mathf.Clamp01(item.elapsed / item.duration);
-            // Smooth EaseInOut glide from back of compartment right up to the front lip
-            float eased = rawT * rawT * (3f - 2f * rawT);
+            // Crisp steady rail advance with slight acceleration right off the front lip — NO lingering!
+            float eased = Mathf.Pow(rawT, 1.15f);
             ApplyItemProgress(item, rawT, eased);
 
-            // ONLY release/drop once the snack has reached the very front of the shelf!
+            // Instant unambiguous drop the very frame the snack arrives at the front edge!
             if (rawT >= 1f)
             {
                 float fx = item.x;

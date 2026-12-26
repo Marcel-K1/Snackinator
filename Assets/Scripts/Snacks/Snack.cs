@@ -12,6 +12,7 @@ public class Snack : MonoBehaviour
 
     [SerializeField] private Rigidbody2D snackObject;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private float immediateDropKickVelocity = -3.2f;
 
     public SnackConfig Config { get; set; }
 
@@ -86,8 +87,24 @@ public class Snack : MonoBehaviour
         if (dropRoutine != null)
         {
             StopCoroutine(dropRoutine);
+            dropRoutine = null;
         }
-        dropRoutine = StartCoroutine(SetGravityScaleAfterSeconds());
+
+        // Instant unmistakable drop right when leaving the front edge of the shelf (no coroutine linger)
+        float delay = Config != null ? Config.hoverDelay : 0f;
+        float gravity = Config != null ? Config.gravityScale : 3f;
+        if (delay <= 0.001f)
+        {
+            if (snackObject != null)
+            {
+                snackObject.gravityScale = gravity * runtimeGravityMultiplier;
+                snackObject.linearVelocity = new Vector2(0f, immediateDropKickVelocity);
+            }
+        }
+        else
+        {
+            dropRoutine = StartCoroutine(SetGravityScaleAfterSeconds());
+        }
     }
 
     private void OnDisable()

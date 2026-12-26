@@ -183,6 +183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   snackObject: {fileID: 1300809134041524048}
   spriteRenderer: {fileID: 0}
+  immediateDropKickVelocity: -3.2
 --- !u!114 &120614492352133158
 MonoBehaviour:
   m_ObjectHideFlags: 0

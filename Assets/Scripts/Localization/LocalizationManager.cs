@@ -125,7 +125,18 @@ public static class LocalizationManager
         { "info_coins_vs_score", ("BEST = UNLOCKS MODES  •  COINS = SCORE + COMBO -> SHOP", "REKORD = SCHALTET MODI FREI  •  COINS = PUNKTE + COMBO -> SHOP") },
         { "mini_modes",       ("MODES", "MODI") },
         { "mini_shop",        ("SHOP", "SHOP") },
+        { "demo_score_fmt",   ("DEMO: {0}", "DEMO: {0}") },
+        { "demo_coins_fmt",   ("DEMO: {0}", "DEMO: {0}") },
         { "shop_coins_hint",  ("EARN COINS EVERY RUN FROM SCORE, COMBOS & MISSIONS", "VERDIENE COINS PRO RUN DURCH PUNKTE, COMBOS & MISSIONEN") },
+
+        // Mock 80s Retro Ad Billboards (Local fake ads — no Ad SDK)
+        { "ad_top_0",         ("TURBO COLA '86  *  ZERO GRAVITY FIZZ!", "TURBO COLA '86  *  EXTRA SPRUDEL POWER!") },
+        { "ad_top_1",         ("CHOMP-O-MATIC CHIPS  *  MEGA CRUNCH!", "CHOMP-O-MATIC CHIPS  *  MEGA KNUSPRIG!") },
+        { "ad_top_2",         ("HYPER NUTS  *  FUEL FOR FAST ROBOTS!", "HYPER NUTS  *  POWER FUER SCHNELLE ROBOS!") },
+        { "ad_top_3",         ("SNACKINATOR PRO  *  100% MORE NEON!", "SNACKINATOR PRO  *  100% MEHR NEON!") },
+        { "ad_bot_0",         ("FAKE AD * INSERT COIN FOR PURE 80s VIBES * NO REAL ADS", "FAKE-WERBUNG * COIN EINWERFEN FUER 80s-VIBES * KEINE ECHTEN ADS") },
+        { "ad_bot_1",         ("MOCK SPONSOR: NEON CANDY LABS  *  CATCH THEM ALL!", "MOCK-SPONSOR: NEON CANDY LABS  *  FANG SIE ALLE!") },
+        { "ad_bot_2",         ("ARCADE SPECIAL * HIGHSCORE UNLOCKS TURBO & CHAOS MODES", "ARCADE-SPEZIAL * REKORDE SCHALTEN TURBO & CHAOS FREI") },
 
         // Floating Texts
         { "flt_magnet",       ("MAGNET!", "MAGNET!") },
