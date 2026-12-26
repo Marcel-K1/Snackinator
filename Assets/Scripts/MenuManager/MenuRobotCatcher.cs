@@ -35,7 +35,7 @@ public class MenuRobotCatcher : MonoBehaviour
     [Min(0.05f)] [SerializeField] private float blinkDuration = 0.14f;
 
     [Header("Movement & Idle")]
-    [SerializeField] private float baseY = -0.35f;
+    [SerializeField] private float baseY = -0.72f;
     [SerializeField] private float minX = -3.4f;
     [SerializeField] private float maxX = 3.4f;
     [SerializeField] private float moveSpeed = 3.6f;

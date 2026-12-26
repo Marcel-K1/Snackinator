@@ -21,6 +21,7 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private Sprite clockIcon;
     [SerializeField] private Sprite comboIcon;
     [SerializeField] private Sprite magnetIcon;
+    [SerializeField] private Sprite returnCatchIcon;
     [SerializeField] private Sprite shrinkIcon;
     [SerializeField] private Sprite skewIcon;
 
@@ -139,6 +140,14 @@ public class KeepPlayerScore : MonoBehaviour
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_magnet"), turqColor, 1.2f);
                 FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, magnetIcon != null ? magnetIcon : comboIcon, "MAGNET", turqColor, comboTargetRect, 1.05f);
                 break;
+            case SnackItemType.ReturnCatchPowerUp:
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_return_catch"), mintColor, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, returnCatchIcon != null ? returnCatchIcon : comboIcon, LocalizationManager.Get("flt_return_catch"), mintColor, comboTargetRect, 1.12f);
+                if (roundedGain > 0)
+                {
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 1.0f);
+                }
+                break;
             case SnackItemType.TimeBonusPowerUp:
                 FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), mintColor, 1.2f);
                 FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", mintColor, timeTargetRect, 1.22f);
@@ -209,13 +218,15 @@ public class KeepPlayerScore : MonoBehaviour
         int feverSec = cs != null ? Mathf.CeilToInt(cs.FeverTimeRemaining) : 0;
         bool magnet = pu != null && pu.IsMagnetActive;
         int magnetSec = pu != null ? Mathf.CeilToInt(pu.MagnetTimeRemaining) : 0;
+        bool returnCatch = pu != null && pu.IsReturnCatchActive;
+        int returnCatchSec = pu != null ? Mathf.CeilToInt(pu.ReturnCatchTimeRemaining) : 0;
         bool shrink = pu != null && pu.IsShrinkMalusActive;
         int shrinkSec = pu != null ? Mathf.CeilToInt(pu.ShrinkMalusRemaining) : 0;
         bool skew = pu != null && pu.IsSkewMalusActive;
         int skewSec = pu != null ? Mathf.CeilToInt(pu.SkewMalusRemaining) : 0;
 
-        int key = combo + mult * 31 + feverSec * 131 + magnetSec * 1009 + shrinkSec * 4001 + skewSec * 8009
-                  + (fever ? 100000 : 0) + (magnet ? 200000 : 0) + (shrink ? 400000 : 0) + (skew ? 800000 : 0);
+        int key = combo + mult * 31 + feverSec * 131 + magnetSec * 1009 + returnCatchSec * 2029 + shrinkSec * 4001 + skewSec * 8009
+                  + (fever ? 100000 : 0) + (magnet ? 200000 : 0) + (shrink ? 400000 : 0) + (skew ? 800000 : 0) + (returnCatch ? 1600000 : 0);
         if (key == lastStatusKey) return;
         lastStatusKey = key;
 
@@ -223,6 +234,7 @@ public class KeepPlayerScore : MonoBehaviour
         {
             if (shrink) { keypadMiniDisplayText.text = $"SHK\n{shrinkSec}s"; keypadMiniDisplayText.color = signalRed; }
             else if (skew) { keypadMiniDisplayText.text = $"SKW\n{skewSec}s"; keypadMiniDisplayText.color = amberColor; }
+            else if (returnCatch) { keypadMiniDisplayText.text = $"RET\n{returnCatchSec}s"; keypadMiniDisplayText.color = mintColor; }
             else if (fever) { keypadMiniDisplayText.text = $"FVR\nx{mult}"; keypadMiniDisplayText.color = coralColor; }
             else if (magnet) { keypadMiniDisplayText.text = $"MAG\n{magnetSec}s"; keypadMiniDisplayText.color = turqColor; }
             else { keypadMiniDisplayText.text = $"x{mult}"; keypadMiniDisplayText.color = mult >= 2 ? amberColor : turqColor; }
@@ -239,6 +251,11 @@ public class KeepPlayerScore : MonoBehaviour
         {
             comboStatusText.text = LocalizationManager.Format("hud_skew_fmt", skewSec);
             comboStatusText.color = amberColor;
+        }
+        else if (returnCatch)
+        {
+            comboStatusText.text = LocalizationManager.Format("hud_return_catch_fmt", returnCatchSec);
+            comboStatusText.color = mintColor;
         }
         else if (fever)
         {

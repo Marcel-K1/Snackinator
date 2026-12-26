@@ -64,18 +64,21 @@ public class OptionMenu : MonoBehaviour
         // Clear duplicate persistent/runtime sync safely by adding idempotent wrappers
         if (m_masterVolumeSlider != null)
         {
+            EnsureSliderGeometryCalibrated(m_masterVolumeSlider);
             m_masterVolumeSlider.minValue = 0.0001f;
             m_masterVolumeSlider.maxValue = 1f;
             m_masterVolumeSlider.onValueChanged.AddListener(ChangeMasterVolume);
         }
         if (m_musicVolumeSlider != null)
         {
+            EnsureSliderGeometryCalibrated(m_musicVolumeSlider);
             m_musicVolumeSlider.minValue = 0.0001f;
             m_musicVolumeSlider.maxValue = 1f;
             m_musicVolumeSlider.onValueChanged.AddListener(ChangeMusicVolume);
         }
         if (m_effectsVolumeSlider != null)
         {
+            EnsureSliderGeometryCalibrated(m_effectsVolumeSlider);
             m_effectsVolumeSlider.minValue = 0.0001f;
             m_effectsVolumeSlider.maxValue = 1f;
             m_effectsVolumeSlider.onValueChanged.AddListener(ChangeEffectVolume);
@@ -83,6 +86,31 @@ public class OptionMenu : MonoBehaviour
         if (m_muteToggle != null)
         {
             m_muteToggle.onValueChanged.AddListener(MuteMaster);
+        }
+    }
+
+    /// <summary>
+    /// Safeguards against misaligned Handle Slide Area / Fill Area anchors
+    /// (e.g., MusicVolumeSlider historically having a broken top-left anchor!).
+    /// </summary>
+    public static void EnsureSliderGeometryCalibrated(Slider slider)
+    {
+        if (slider == null) return;
+        slider.direction = Slider.Direction.LeftToRight;
+        slider.wholeNumbers = false;
+        if (slider.handleRect != null && slider.handleRect.parent is RectTransform handleArea)
+        {
+            handleArea.anchorMin = new Vector2(0f, 0f);
+            handleArea.anchorMax = new Vector2(1f, 1f);
+            handleArea.offsetMin = new Vector2(10f, 0f);
+            handleArea.offsetMax = new Vector2(-10f, 0f);
+        }
+        if (slider.fillRect != null && slider.fillRect.parent is RectTransform fillArea)
+        {
+            fillArea.anchorMin = new Vector2(0f, 0.2f);
+            fillArea.anchorMax = new Vector2(1f, 0.8f);
+            fillArea.offsetMin = new Vector2(2f, 0f);
+            fillArea.offsetMax = new Vector2(-2f, 0f);
         }
     }
 

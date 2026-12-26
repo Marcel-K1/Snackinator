@@ -19,7 +19,11 @@ public class PowerUpController : MonoBehaviour
     [Min(1f)] [SerializeField] private float skewDefaultDuration = 6.0f;
     [Min(2f)] [SerializeField] private float trayMorphLerpSpeed = 9.0f;
 
+    [Header("Return-Catch PowerUp (Inspector)")]
+    [Min(1f)] [SerializeField] private float returnCatchDefaultDuration = 8.0f;
+
     private float magnetTimeRemaining;
+    private float returnCatchTimeRemaining;
     private float shrinkTimeRemaining;
     private float skewTimeRemaining;
     private float skewSign = 1f;
@@ -29,12 +33,20 @@ public class PowerUpController : MonoBehaviour
 
     public bool IsMagnetActive => magnetTimeRemaining > 0f;
     public float MagnetTimeRemaining => magnetTimeRemaining;
+    public bool IsReturnCatchActive => returnCatchTimeRemaining > 0f;
+    public float ReturnCatchTimeRemaining => returnCatchTimeRemaining;
     public bool IsShrinkMalusActive => shrinkTimeRemaining > 0f;
     public float ShrinkMalusRemaining => shrinkTimeRemaining;
     public bool IsSkewMalusActive => skewTimeRemaining > 0f;
     public float SkewMalusRemaining => skewTimeRemaining;
     public float CurrentTrayWidthMultiplier => currentTrayWidthMult;
     public float CurrentTrayTiltDeg => currentTrayTiltDeg;
+
+    public void ActivateReturnCatchForTest(float duration)
+    {
+        Instance = this;
+        returnCatchTimeRemaining = Mathf.Max(0f, duration);
+    }
 
     private void Awake()
     {
@@ -74,6 +86,7 @@ public class PowerUpController : MonoBehaviour
 
         float dt = Time.deltaTime;
         if (magnetTimeRemaining > 0f) magnetTimeRemaining = Mathf.Max(0f, magnetTimeRemaining - dt);
+        if (returnCatchTimeRemaining > 0f) returnCatchTimeRemaining = Mathf.Max(0f, returnCatchTimeRemaining - dt);
         if (shrinkTimeRemaining > 0f) shrinkTimeRemaining = Mathf.Max(0f, shrinkTimeRemaining - dt);
         if (skewTimeRemaining > 0f) skewTimeRemaining = Mathf.Max(0f, skewTimeRemaining - dt);
 
@@ -93,7 +106,7 @@ public class PowerUpController : MonoBehaviour
         {
             return;
         }
-        if (armMovement != null && armMovement.IsReturning)
+        if (armMovement != null && !armMovement.CanCatch)
         {
             return;
         }
@@ -103,7 +116,7 @@ public class PowerUpController : MonoBehaviour
 
         foreach (Snack snack in Snack.ActiveSnacks)
         {
-            if (snack == null || snack.IsHazard || snack.ItemType != SnackItemType.Regular)
+            if (snack == null || snack.IsHazard || snack.ItemType != SnackItemType.Regular || !snack.IsCatchableNow)
             {
                 continue;
             }
@@ -152,6 +165,11 @@ public class PowerUpController : MonoBehaviour
                 float skDur = snack.Config.effectDuration > 0f ? snack.Config.effectDuration : skewDefaultDuration;
                 skewSign = Random.value < 0.5f ? -1f : 1f;
                 skewTimeRemaining = Mathf.Max(skewTimeRemaining, skDur);
+                break;
+
+            case SnackItemType.ReturnCatchPowerUp:
+                float rcDur = snack.Config.effectDuration > 0f ? snack.Config.effectDuration : returnCatchDefaultDuration;
+                returnCatchTimeRemaining = Mathf.Max(returnCatchTimeRemaining, rcDur);
                 break;
         }
     }

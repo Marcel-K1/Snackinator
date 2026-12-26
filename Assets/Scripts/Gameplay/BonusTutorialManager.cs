@@ -99,6 +99,10 @@ public class BonusTutorialManager : MonoBehaviour
                 titleKey = "tut_skew_t"; bodyKey = "tut_skew_b";
                 titleColor = new Color(1.000f, 0.722f, 0.180f); // Amber
                 break;
+            case SnackItemType.ReturnCatchPowerUp:
+                titleKey = "tut_return_t"; bodyKey = "tut_return_b";
+                titleColor = new Color(0.157f, 0.898f, 0.753f); // Mint
+                break;
         }
 
         if (itemIconImage != null)

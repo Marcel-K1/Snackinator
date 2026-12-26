@@ -27,8 +27,11 @@ public class AutomaticMovement : MonoBehaviour
     [Range(0.25f, 3f)] [SerializeField] private float speedMultiplier = 1.06f;
     [SerializeField] private float maxVerticalVelocity = 38f;
 
-    [Header("Return-Trip Catch Lock Feedback")]
-    [SerializeField] private Color returningTint = new Color(0.58f, 0.66f, 0.80f, 0.50f);
+    [Header("Return-Trip Catch Lock & Grayscale Visuals")]
+    [SerializeField] private Color returningTint = new Color(0.70f, 0.74f, 0.80f, 0.62f);
+    [SerializeField] private Color returnCatchActiveTint = new Color(0.68f, 1.00f, 0.90f, 1.00f);
+    [SerializeField] private Material returningGrayscaleMaterial;
+    [SerializeField] private SpriteRenderer armRailRenderer;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D body;
@@ -38,6 +41,8 @@ public class AutomaticMovement : MonoBehaviour
     private ArmPhase phase = ArmPhase.BottomPause;
     private float phaseTime;
     private Color activeSkinColor = Color.white;
+    private Material defaultPlayerMat;
+    private Material defaultRailMat;
 
     public float SpeedMultiplier
     {
@@ -63,7 +68,8 @@ public class AutomaticMovement : MonoBehaviour
 
     public ArmPhase CurrentPhase => phase;
     public bool IsReturning => phase == ArmPhase.Returning;
-    public bool CanCatch => phase != ArmPhase.Returning;
+    public bool IsReturnCatchUnlocked => PowerUpController.Instance != null && PowerUpController.Instance.IsReturnCatchActive;
+    public bool CanCatch => phase != ArmPhase.Returning || IsReturnCatchUnlocked;
     public float BottomStartY => bottomStartY;
     public float TopEndY => topEndY;
 
@@ -89,6 +95,12 @@ public class AutomaticMovement : MonoBehaviour
                 playerSpriteRenderer = child.GetComponent<SpriteRenderer>();
             }
         }
+        if (armRailRenderer == null)
+        {
+            armRailRenderer = GetComponent<SpriteRenderer>();
+        }
+        if (playerSpriteRenderer != null) defaultPlayerMat = playerSpriteRenderer.sharedMaterial;
+        if (armRailRenderer != null) defaultRailMat = armRailRenderer.sharedMaterial;
     }
 
     private void Start()
@@ -192,17 +204,41 @@ public class AutomaticMovement : MonoBehaviour
 
     private void ApplyCatchState()
     {
-        bool canCatch = phase != ArmPhase.Returning;
+        bool canCatch = CanCatch;
+        bool boostedReturn = phase == ArmPhase.Returning && IsReturnCatchUnlocked;
+
         if (playerCatchCollider != null && playerCatchCollider.enabled != canCatch)
         {
             playerCatchCollider.enabled = canCatch;
         }
         if (playerSpriteRenderer != null)
         {
-            Color targetColor = canCatch ? activeSkinColor : new Color(activeSkinColor.r * returningTint.r, activeSkinColor.g * returningTint.g, activeSkinColor.b * returningTint.b, returningTint.a);
+            Material desiredMat = canCatch ? defaultPlayerMat : (returningGrayscaleMaterial != null ? returningGrayscaleMaterial : defaultPlayerMat);
+            if (desiredMat != null && playerSpriteRenderer.sharedMaterial != desiredMat)
+            {
+                playerSpriteRenderer.sharedMaterial = desiredMat;
+            }
+            Color targetColor = !canCatch
+                ? new Color(returningTint.r, returningTint.g, returningTint.b, returningTint.a)
+                : (boostedReturn ? new Color(activeSkinColor.r * returnCatchActiveTint.r, activeSkinColor.g * returnCatchActiveTint.g, activeSkinColor.b * returnCatchActiveTint.b, 1f) : activeSkinColor);
             if (playerSpriteRenderer.color != targetColor)
             {
                 playerSpriteRenderer.color = targetColor;
+            }
+        }
+        if (armRailRenderer != null)
+        {
+            Material desiredRailMat = canCatch ? defaultRailMat : (returningGrayscaleMaterial != null ? returningGrayscaleMaterial : defaultRailMat);
+            if (desiredRailMat != null && armRailRenderer.sharedMaterial != desiredRailMat)
+            {
+                armRailRenderer.sharedMaterial = desiredRailMat;
+            }
+            Color railColor = !canCatch
+                ? new Color(returningTint.r, returningTint.g, returningTint.b, returningTint.a)
+                : (boostedReturn ? returnCatchActiveTint : Color.white);
+            if (armRailRenderer.color != railColor)
+            {
+                armRailRenderer.color = railColor;
             }
         }
     }

@@ -14,6 +14,10 @@ public class Snack : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private float immediateDropKickVelocity = -3.2f;
 
+    [Header("True Fall Catch Threshold (No Hover-Over-Shelf Catch!)")]
+    [Min(0f)] [SerializeField] private float minFallDistanceBeforeCatch = 1.45f;
+    [Min(0f)] [SerializeField] private float minFallTimeBeforeCatch = 0.14f;
+
     public SnackConfig Config { get; set; }
 
     public SnackItemType ItemType => Config != null ? Config.itemType : SnackItemType.Regular;
@@ -41,6 +45,18 @@ public class Snack : MonoBehaviour
 
     private Coroutine dropRoutine;
     private float runtimeGravityMultiplier = 1f;
+    private float spawnWorldY;
+    private float spawnTime;
+
+    public bool IsCatchableNow =>
+        (spawnWorldY - transform.position.y) >= minFallDistanceBeforeCatch &&
+        (Time.time - spawnTime) >= minFallTimeBeforeCatch;
+
+    public void SetSpawnOriginForTest(float worldY, float startTime)
+    {
+        spawnWorldY = worldY;
+        spawnTime = startTime;
+    }
 
     public void SetRuntimeGravityMultiplier(float mult)
     {
@@ -62,6 +78,8 @@ public class Snack : MonoBehaviour
     private void OnEnable()
     {
         ActiveSnacks.Add(this);
+        spawnWorldY = transform.position.y;
+        spawnTime = Time.time;
 
         if (snackObject == null)
         {
@@ -126,10 +144,24 @@ public class Snack : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        TryHandleTrigger(other);
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        TryHandleTrigger(other);
+    }
+
+    private void TryHandleTrigger(Collider2D other)
+    {
         if (other.CompareTag("Player"))
         {
+            if (!IsCatchableNow)
+            {
+                return;
+            }
             AutomaticMovement arm = other.GetComponentInParent<AutomaticMovement>();
-            if (arm != null && arm.IsReturning)
+            if (arm != null && !arm.CanCatch)
             {
                 return;
             }

@@ -24,10 +24,10 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private Light rightTipSpotLight;
     [SerializeField] private SpriteRenderer leftTipBeam;
     [SerializeField] private SpriteRenderer rightTipBeam;
-    [SerializeField] private float tipSpotBaseIntensity = 12f;
-    [SerializeField] private float tipSpotBeatBoost = 10f;
-    [SerializeField] private float tipBeamMinAlpha = 0.08f;
-    [SerializeField] private float tipBeamMaxAlpha = 0.24f;
+    [SerializeField] private float tipSpotBaseIntensity = 26f;
+    [SerializeField] private float tipSpotBeatBoost = 18f;
+    [SerializeField] private float tipBeamMinAlpha = 0.14f;
+    [SerializeField] private float tipBeamMaxAlpha = 0.34f;
     [SerializeField] private bool syncSpotColorWithMusic = true;
 
     [Header("Movement Sources")]

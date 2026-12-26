@@ -18,12 +18,12 @@ public class UINeonTextOutline : MonoBehaviour
         new Color(0.157f, 0.898f, 0.753f, 1f), // Mint #28E5C0
         new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
     };
-    [SerializeField] private float cycleSpeed = 0.28f;
-    [Range(0.05f, 0.55f)] [SerializeField] private float outlineWidth = 0.26f;
-    [Range(0.0f, 1.0f)] [SerializeField] private float glowPowerMin = 0.45f;
-    [Range(0.0f, 1.0f)] [SerializeField] private float glowPowerMax = 0.85f;
-    [Range(0.05f, 1.0f)] [SerializeField] private float glowOuter = 0.40f;
-    [SerializeField] private float beatPulseBoost = 0.32f;
+    [SerializeField] private float cycleSpeed = 0.22f;
+    [Range(0.05f, 0.55f)] [SerializeField] private float outlineWidth = 0.16f;
+    [Range(0.0f, 1.0f)] [SerializeField] private float glowPowerMin = 0.18f;
+    [Range(0.0f, 1.0f)] [SerializeField] private float glowPowerMax = 0.34f;
+    [Range(0.05f, 1.0f)] [SerializeField] private float glowOuter = 0.20f;
+    [SerializeField] private float beatPulseBoost = 0.12f;
 
     private TextMeshProUGUI tmp;
     private Material runtimeMat;

@@ -8,7 +8,8 @@ public enum SnackItemType
     TimeBonusPowerUp = 3,
     FeverPowerUp = 4,
     ShrinkTrayMalus = 5,
-    SkewTrayMalus = 6
+    SkewTrayMalus = 6,
+    ReturnCatchPowerUp = 7
 }
 
 [CreateAssetMenu(fileName = "SnackConfig", menuName = "Snackinator/Snack Config")]

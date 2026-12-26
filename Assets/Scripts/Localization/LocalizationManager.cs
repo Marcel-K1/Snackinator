@@ -118,6 +118,7 @@ public static class LocalizationManager
         { "hud_pause",        ("PAUSE", "PAUSE") },
         { "hud_overdrive_fmt",("OVERDRIVE x{0} ({1}s)", "OVERDRIVE x{0} ({1}s)") },
         { "hud_magnet_fmt",   ("MAGNET ({0}s)", "MAGNET AKTIV ({0}s)") },
+        { "hud_return_catch_fmt", ("RETURN CATCH ({0}s)", "RUECKWEG-FANG ({0}s)") },
         { "hud_shrink_fmt",   ("MINI TRAY ({0}s)", "KLEINER KORB ({0}s)") },
         { "hud_skew_fmt",     ("TILTED TRAY ({0}s)", "SCHIEFER KORB ({0}s)") },
         { "hud_combo_fmt",    ("COMBO {0}  •  x{1}", "COMBO {0}  •  x{1}") },
@@ -140,6 +141,7 @@ public static class LocalizationManager
 
         // Floating Texts
         { "flt_magnet",       ("MAGNET!", "MAGNET!") },
+        { "flt_return_catch", ("RETURN CATCH!", "RUECKWEG-FANG!") },
         { "flt_time",         ("+5s!", "+5s!") },
         { "flt_fever",        ("FEVER x2!", "FEVER x2!") },
         { "flt_shrink",       ("MINI TRAY!", "KLEINER KORB!") },
@@ -162,6 +164,8 @@ public static class LocalizationManager
         { "tut_shrink_b", ("Avoid the clamp icon! It shrinks your catcher tray width temporarily.", "Meide das Klammer-Item! Es verkürzt deinen Greifer/Korb vorübergehend.") },
         { "tut_skew_t",   ("MALUS: TILTED TRAY!", "MALUS: SCHIEFER KORB!") },
         { "tut_skew_b",   ("Avoid the tilt icon! It narrows and tilts your tray unevenly for a few seconds.", "Meide das Kipp-Item! Es macht deinen Korb kurzzeitig schmaler und schief.") },
+        { "tut_return_t", ("BONUS: RETURN CATCH!", "BONUS: RUECKWEG-FANG!") },
+        { "tut_return_b", ("Keeps your arm active on the way back down so you can catch snacks in both directions!", "Haelt deinen Greifarm auch auf dem Rueckweg aktiv, sodass du in beide Richtungen fangen kannst!") },
         { "tut_default_t",("SPECIAL ITEM", "SPEZIAL-ITEM") },
         { "tut_default_b",("Special item collected!", "Spezial-Item eingesammelt!") },
 

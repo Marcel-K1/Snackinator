@@ -94,7 +94,7 @@ public class LocalizationAndAudioTests
     {
         float[] expectedShelves = { 13.55f, 8.55f, 3.45f, -1.60f, -6.70f };
         string[] guids = AssetDatabase.FindAssets("t:SnackConfig", new[] { "Assets/Data/Snacks" });
-        Assert.AreEqual(10, guids.Length);
+        Assert.AreEqual(11, guids.Length);
 
         foreach (string guid in guids)
         {

@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.59, y: -3.7, z: 0}
-  m_LocalScale: {x: 1.08, y: 1.08, z: 1}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6794966226926257892}
@@ -184,6 +184,8 @@ MonoBehaviour:
   snackObject: {fileID: 879907195783641545}
   spriteRenderer: {fileID: 0}
   immediateDropKickVelocity: -3.2
+  minFallDistanceBeforeCatch: 1.45
+  minFallTimeBeforeCatch: 0.14
 --- !u!1 &1390424159640148682
 GameObject:
   m_ObjectHideFlags: 0

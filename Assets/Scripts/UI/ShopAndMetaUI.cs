@@ -134,7 +134,9 @@ public class ShopAndMetaUI : MonoBehaviour
             {
                 if (tabButtonBackgrounds[i] != null)
                 {
-                    tabButtonBackgrounds[i].color = (i == activeRekordeTab) ? activeAccent : secondaryFill;
+                    Color col = (i == activeRekordeTab) ? activeAccent : secondaryFill;
+                    if (tabButtonBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs)) bs.SetBaseFillColor(col);
+                    else tabButtonBackgrounds[i].color = col;
                 }
             }
         }
@@ -239,7 +241,9 @@ public class ShopAndMetaUI : MonoBehaviour
 
             if (difficultyBackgrounds != null && i < difficultyBackgrounds.Length && difficultyBackgrounds[i] != null)
             {
-                difficultyBackgrounds[i].color = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
+                Color col = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
+                if (difficultyBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs)) bs.SetBaseFillColor(col);
+                else difficultyBackgrounds[i].color = col;
             }
 
             if (difficultyButtons != null && i < difficultyButtons.Length && difficultyButtons[i] != null)

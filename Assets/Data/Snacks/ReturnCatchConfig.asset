@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182b9af227c681e67b35e6b2f87491f5, type: 3}
+  m_Name: ReturnCatchConfig
+  m_EditorClassIdentifier: Snackinator.Runtime::SnackConfig
+  snackId: return_catch
+  displayName: Return Catch
+  prefab: {fileID: 1002827475742671941, guid: 73ffece47fce0c6678f433014658eef9, type: 3}
+  itemType: 7
+  tintColor: {r: 1, g: 1, b: 1, a: 1}
+  points: 20
+  isHazard: 0
+  timeDelta: 0
+  effectDuration: 8
+  poolSize: 2
+  spawnY: 8.55
+  minX: -7.85
+  maxX: 4.45
+  startDelay: 1
+  minSpawnInterval: 1.2
+  maxSpawnInterval: 3.2
+  hoverDelay: 0
+  gravityScale: 2.8

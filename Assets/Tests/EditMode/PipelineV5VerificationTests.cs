@@ -33,9 +33,12 @@ public class PipelineV5VerificationTests
             "Assets/Sprites/snack_candy.png",
             "Assets/Sprites/powerup_magnet.png",
             "Assets/Sprites/powerup_clock.png",
+            "Assets/Sprites/powerup_return_catch.png",
             "Assets/Sprites/hazard_toxic_can.png",
             "Assets/Sprites/malus_shrink.png",
             "Assets/Sprites/malus_skew.png",
+            "Assets/Sprites/ad_banner_top.png",
+            "Assets/Sprites/ad_banner_bottom.png",
             "Assets/Sprites/vendingmachine_neon.png",
             "Assets/Sprites/vfx_led_strip.png",
             "Assets/Sprites/vfx_item_glow.png",
@@ -69,10 +72,10 @@ public class PipelineV5VerificationTests
     }
 
     [Test]
-    public void AllSnackConfigs_DropImmediatelyAtFrontEdge_AndPrefabsAreLarge()
+    public void AllSnackConfigs_DropImmediatelyAtFrontEdge_AndPrefabsSizedCleanly()
     {
         string[] guids = AssetDatabase.FindAssets("t:SnackConfig", new[] { "Assets/Data/Snacks" });
-        Assert.AreEqual(10, guids.Length, "Expected 10 SnackConfig assets.");
+        Assert.AreEqual(11, guids.Length, "Expected 11 SnackConfig assets (incl. ReturnCatchConfig).");
         foreach (string guid in guids)
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -80,8 +83,72 @@ public class PipelineV5VerificationTests
             Assert.IsNotNull(cfg, $"Failed to load {path}");
             Assert.AreEqual(0f, cfg.hoverDelay, 0.0001f, $"Expected hoverDelay == 0 on {cfg.name}");
             Assert.IsNotNull(cfg.prefab, $"Missing prefab on {cfg.name}");
-            Assert.GreaterOrEqual(cfg.prefab.transform.localScale.x, 1.0f, $"Expected enlarged prefab scale >= 1.0 on {cfg.prefab.name}");
+            float sc = cfg.prefab.transform.localScale.x;
+            Assert.GreaterOrEqual(sc, 0.85f, $"Prefab too small on {cfg.prefab.name}");
+            Assert.LessOrEqual(sc, 0.96f, $"Prefab too large on {cfg.prefab.name}");
         }
+    }
+
+    [Test]
+    public void V8_FallThreshold_And_ReturnCatchBonus_WorkCorrectly()
+    {
+        // 1. Snack fall threshold
+        var sGo = new GameObject("TestSnack");
+        var puGo = new GameObject("TestPU");
+        var armGo = new GameObject("TestArm");
+        try
+        {
+            var snack = sGo.AddComponent<Snack>();
+            sGo.transform.position = new Vector3(0f, 10f, 0f);
+            snack.SetSpawnOriginForTest(10f, Time.time);
+            Assert.IsFalse(snack.IsCatchableNow, "Freshly spawned snack still on shelf must NOT be catchable!");
+
+            sGo.transform.position = new Vector3(0f, 8.0f, 0f);
+            snack.SetSpawnOriginForTest(10f, Time.time - 0.5f);
+            Assert.IsTrue(snack.IsCatchableNow, "Snack that dropped >= 1.45 units and >= 0.14s MUST be catchable!");
+
+            // 2. Return-path lock vs ReturnCatchPowerUp
+            var pu = puGo.AddComponent<PowerUpController>();
+            var arm = armGo.AddComponent<AutomaticMovement>();
+            arm.SetPhaseForTest(AutomaticMovement.ArmPhase.Returning);
+            Assert.IsFalse(arm.CanCatch, "Normal return trip MUST lock catching.");
+
+            pu.ActivateReturnCatchForTest(5f);
+            Assert.IsTrue(arm.CanCatch, "ReturnCatchPowerUp MUST allow catching during return trip.");
+        }
+        finally
+        {
+            Object.DestroyImmediate(sGo);
+            Object.DestroyImmediate(armGo);
+            Object.DestroyImmediate(puGo);
+        }
+    }
+
+    [Test]
+    public void V8_MusicSlider_And_ButtonRules_AreConfiguredInMainMenu()
+    {
+        var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        UnityEngine.UI.Slider musicSlider = null;
+        UINeonButtonStyle startStyle = null;
+        UINeonButtonStyle shopStyle = null;
+        foreach (var sl in Object.FindObjectsByType<UnityEngine.UI.Slider>(FindObjectsInactive.Include))
+        {
+            if (sl.name == "MusicVolumeSlider") musicSlider = sl;
+        }
+        Assert.IsNotNull(musicSlider, "MusicVolumeSlider not found in MainMenu.");
+        var handleArea = musicSlider.handleRect.parent as RectTransform;
+        Assert.AreEqual(Vector2.zero, handleArea.anchorMin, "MusicVolumeSlider Handle Slide Area anchorMin must be (0,0).");
+        Assert.AreEqual(Vector2.one, handleArea.anchorMax, "MusicVolumeSlider Handle Slide Area anchorMax must be (1,1).");
+
+        foreach (var bs in Object.FindObjectsByType<UINeonButtonStyle>(FindObjectsInactive.Include))
+        {
+            if (bs.name == "StartButton") startStyle = bs;
+            if (bs.name == "ShopButton") shopStyle = bs;
+        }
+        Assert.IsNotNull(startStyle, "StartButton must have UINeonButtonStyle.");
+        Assert.IsTrue(startStyle.HighlightOutlineByDefault, "StartButton outline must be highlighted by default.");
+        Assert.IsNotNull(shopStyle, "ShopButton must have UINeonButtonStyle.");
+        Assert.IsFalse(shopStyle.HighlightOutlineByDefault, "ShopButton outline must NOT be highlighted by default.");
     }
 
     [Test]
