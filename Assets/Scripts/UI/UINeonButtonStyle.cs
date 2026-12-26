@@ -4,9 +4,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Unified 3-state button styling across ALL menus, submenus, Win & Loose screens:
-/// - Normal: calm dark fill, quiet subtle outline (except highlightOutlineByDefault on START).
-/// - Hover:  calm dark fill stays dark; ONLY the outline glows subtly like the title.
-/// - Press:  fill turns Hot Pink (#FF2D95) + illuminated outline.
+/// - Normal: calm dark fill, subtle cool outline (except highlightOutlineByDefault on START).
+/// - Hover:  calm dark fill stays dark; ONLY the 9-sliced neon LED rim lights up brightly.
+/// - Press:  fill turns Hot Pink (#FF2D95) + bright neon LED rim, ONLY while pressed.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Image))]
@@ -15,25 +15,36 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [Header("Default State")]
     [SerializeField] private bool highlightOutlineByDefault = false;
 
-    [Header("Colors (Subtle Neon Matching Title Outline)")]
+    [Header("Fill Colors")]
     [SerializeField] private Color normalFillColor = new Color(0.075f, 0.105f, 0.220f, 0.96f); // Deep Indigo
     [SerializeField] private Color pressedFillColor = new Color(1.000f, 0.176f, 0.584f, 1.00f); // Hot Pink #FF2D95 (ONLY on Press!)
     [SerializeField] private Color disabledFillColor = new Color(0.045f, 0.062f, 0.130f, 0.72f);
-    [SerializeField] private Color normalOutlineColor = new Color(0.24f, 0.31f, 0.52f, 0.45f);
+
+    [Header("9-Sliced Pure-White Neon LED Rim (Inspector)")]
+    [SerializeField] private Sprite neonRimSprite;
+    [SerializeField] private Vector2 rimOutset = new Vector2(10f, 10f);
+    [Range(0f, 1f)] [SerializeField] private float defaultRimAlpha = 0.92f;
+    [Range(0f, 1f)] [SerializeField] private float hoverRimAlpha = 1.00f;
+    [Range(0f, 0.6f)] [SerializeField] private float neonCoreWhiten = 0.18f;
+
+    [Header("Subtle Base Outline & Palette")]
+    [SerializeField] private Color normalOutlineColor = new Color(0.26f, 0.34f, 0.58f, 0.55f);
     [SerializeField] private Color[] neonOutlinePalette =
     {
-        new Color(1.000f, 0.176f, 0.584f, 0.80f), // Hot Pink
-        new Color(0.118f, 0.784f, 1.000f, 0.80f), // Electric Cyan
-        new Color(1.000f, 0.722f, 0.180f, 0.78f), // Warm Gold
-        new Color(0.157f, 0.898f, 0.753f, 0.80f), // Mint
-        new Color(0.616f, 0.306f, 0.867f, 0.80f), // Violet
+        new Color(1.000f, 0.176f, 0.584f, 1.00f), // Hot Pink
+        new Color(0.118f, 0.784f, 1.000f, 1.00f), // Electric Cyan
+        new Color(1.000f, 0.722f, 0.180f, 1.00f), // Warm Gold
+        new Color(0.157f, 0.898f, 0.753f, 1.00f), // Mint
+        new Color(0.616f, 0.306f, 0.867f, 1.00f), // Violet
     };
-    [SerializeField] private float cycleSpeed = 0.26f;
-    [SerializeField] private Vector2 outlineDistance = new Vector2(3.0f, -3.0f);
+    [SerializeField] private float cycleSpeed = 0.22f;
+    [SerializeField] private Vector2 innerOutlineDistance = new Vector2(2.4f, -2.4f);
+    [SerializeField] private float musicBreathWeight = 0.14f;
     [SerializeField] private float colorLerpSpeed = 16f;
 
     private Image targetImage;
-    private Outline outline;
+    private Image neonRimImage;
+    private Outline innerOutline;
     private Button button;
     private bool isHovered;
     private bool isPressed;
@@ -43,11 +54,12 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public bool HighlightOutlineByDefault => highlightOutlineByDefault;
     public bool IsHovered => isHovered;
     public bool IsPressed => isPressed;
+    public Sprite NeonRimSprite => neonRimSprite;
+    public Image NeonRimImage => neonRimImage;
 
     private void Awake()
     {
         EnsureRefs();
-        // Disable built-in Button tint transitions so UINeonButtonStyle owns visual states cleanly!
         if (button != null && button.transition == Selectable.Transition.ColorTint)
         {
             button.transition = Selectable.Transition.None;
@@ -75,13 +87,55 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         initialized = true;
         targetImage = GetComponent<Image>();
         button = GetComponent<Button>();
-        outline = GetComponent<Outline>();
-        if (outline == null)
+
+        var outlines = GetComponents<Outline>();
+        if (outlines != null && outlines.Length >= 1)
         {
-            outline = gameObject.AddComponent<Outline>();
+            innerOutline = outlines[0];
         }
-        outline.effectDistance = outlineDistance;
-        outline.useGraphicAlpha = false;
+        else
+        {
+            innerOutline = gameObject.AddComponent<Outline>();
+        }
+        innerOutline.effectDistance = innerOutlineDistance;
+        innerOutline.useGraphicAlpha = false;
+
+        // Disable legacy second Outline if present from earlier version
+        if (outlines != null && outlines.Length >= 2)
+        {
+            outlines[1].enabled = false;
+        }
+
+        // Pure-white 9-sliced neon rim child so dark button borders NEVER darken the LED color!
+        Transform existingRim = transform.Find("NeonLedRim");
+        if (existingRim != null)
+        {
+            neonRimImage = existingRim.GetComponent<Image>();
+        }
+        if (neonRimImage == null)
+        {
+            var rimGo = new GameObject("NeonLedRim", typeof(RectTransform), typeof(Image));
+            rimGo.transform.SetParent(transform, false);
+            rimGo.transform.SetAsFirstSibling();
+            neonRimImage = rimGo.GetComponent<Image>();
+        }
+        else
+        {
+            neonRimImage.transform.SetAsFirstSibling();
+        }
+
+        var rimRt = neonRimImage.rectTransform;
+        rimRt.anchorMin = Vector2.zero;
+        rimRt.anchorMax = Vector2.one;
+        rimRt.offsetMin = new Vector2(-rimOutset.x, -rimOutset.y);
+        rimRt.offsetMax = new Vector2(rimOutset.x, rimOutset.y);
+        neonRimImage.raycastTarget = false;
+        neonRimImage.type = Image.Type.Sliced;
+        neonRimImage.pixelsPerUnitMultiplier = 1f;
+        if (neonRimSprite != null)
+        {
+            neonRimImage.sprite = neonRimSprite;
+        }
     }
 
     public void SetHighlightOutlineByDefault(bool value)
@@ -103,7 +157,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     private void Update()
     {
-        if (targetImage == null || outline == null) return;
+        if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
         bool glowOutline = interactable && (highlightOutlineByDefault || isHovered || isPressed);
 
@@ -112,22 +166,70 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
             phase = Mathf.Repeat(phase + Time.unscaledDeltaTime * cycleSpeed, 1f);
         }
 
+        float energy = 0f;
+        if (MenuMusicReactiveLights.Instance != null)
+        {
+            energy = MenuMusicReactiveLights.Instance.NormalizedEnergy;
+        }
+        else if (MusicReactiveVendingLEDs.Instance != null)
+        {
+            energy = MusicReactiveVendingLEDs.Instance.NormalizedEnergy;
+        }
+
+        float breath = 1f + energy * musicBreathWeight;
         Color targetFill = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : normalFillColor);
-        Color targetOutline = glowOutline ? EvaluateNeon(phase) : normalOutlineColor;
+        Color targetInner = normalOutlineColor;
+        Color targetRim = new Color(1f, 1f, 1f, 0f);
+
+        if (glowOutline)
+        {
+            Color baseNeon = EvaluateNeon(phase);
+            Color rimCol = Color.Lerp(baseNeon, Color.white, neonCoreWhiten);
+            float rimAlpha = (isHovered || isPressed) ? hoverRimAlpha : defaultRimAlpha;
+            rimCol.a = Mathf.Clamp01(rimAlpha * breath);
+            targetRim = rimCol;
+            targetInner = baseNeon;
+        }
 
         float blend = Mathf.Clamp01(Time.unscaledDeltaTime * colorLerpSpeed);
         targetImage.color = Color.Lerp(targetImage.color, targetFill, blend);
-        outline.effectColor = Color.Lerp(outline.effectColor, targetOutline, blend);
+        innerOutline.effectColor = Color.Lerp(innerOutline.effectColor, targetInner, blend);
+        if (neonRimImage != null && neonRimImage.sprite != null)
+        {
+            neonRimImage.color = Color.Lerp(neonRimImage.color, targetRim, blend);
+        }
     }
 
     private void ApplyImmediate()
     {
-        if (targetImage == null || outline == null) return;
+        if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
         bool glowOutline = interactable && (highlightOutlineByDefault || isHovered || isPressed);
+
         targetImage.color = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : normalFillColor);
-        outline.effectColor = glowOutline ? EvaluateNeon(phase) : normalOutlineColor;
-        outline.effectDistance = outlineDistance;
+        innerOutline.effectDistance = innerOutlineDistance;
+
+        if (glowOutline)
+        {
+            Color baseNeon = EvaluateNeon(phase);
+            Color rimCol = Color.Lerp(baseNeon, Color.white, neonCoreWhiten);
+            rimCol.a = (isHovered || isPressed) ? hoverRimAlpha : defaultRimAlpha;
+            innerOutline.effectColor = baseNeon;
+            if (neonRimImage != null)
+            {
+                neonRimImage.enabled = neonRimImage.sprite != null;
+                neonRimImage.color = rimCol;
+            }
+        }
+        else
+        {
+            innerOutline.effectColor = normalOutlineColor;
+            if (neonRimImage != null)
+            {
+                neonRimImage.enabled = neonRimImage.sprite != null;
+                neonRimImage.color = new Color(1f, 1f, 1f, 0f);
+            }
+        }
     }
 
     public void OnPointerEnter(PointerEventData eventData) => isHovered = true;

@@ -303,6 +303,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -311,7 +316,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &31226957
 GameObject:
@@ -381,7 +387,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -650,7 +656,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1226,7 +1232,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290831656
   m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1239,7 +1245,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1366,7 +1372,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1977,7 +1983,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4290831656
   m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1990,7 +1996,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2180,6 +2186,98 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &243119880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 243119881}
+  - component: {fileID: 243119882}
+  m_Layer: 0
+  m_Name: RightThrusterPlume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &243119881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243119880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.56, y: -2.55, z: 0}
+  m_LocalScale: {x: 0.54, y: 0.72, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1238788665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &243119882
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243119880}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: -288662875
+  m_SortingLayer: 1
+  m_SortingOrder: -6
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 2d6962cd0d2f62203aba0cc7db8be9f5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.56, y: 3.84}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &277408364
 GameObject:
   m_ObjectHideFlags: 0
@@ -2518,7 +2616,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280526581
+    rgba: 4294965237
   m_fontColor: {r: 0.9607843, g: 0.96862745, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2536,7 +2634,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 96
+  m_fontSize: 101.5
   m_fontSizeBase: 96
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3465,6 +3563,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -3473,7 +3576,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &408408974
 GameObject:
@@ -3659,6 +3763,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -3667,7 +3776,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &411983305
 GameObject:
@@ -3912,6 +4022,98 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &444587173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 444587174}
+  - component: {fileID: 444587175}
+  m_Layer: 0
+  m_Name: CityLights_LeftSigns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &444587174
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444587173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658146877}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &444587175
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 444587173}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1866876605
+  m_SortingLayer: -1
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: f169bb2ae2e22f51589d8c8dc2c8cc6d, type: 3}
+  m_Color: {r: 1, g: 0.25, b: 0.65, a: 0.42}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.8, y: 19.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &449229052
 GameObject:
   m_ObjectHideFlags: 0
@@ -4739,6 +4941,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -4747,7 +4954,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &493814130
 GameObject:
@@ -5314,6 +5522,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -5322,7 +5535,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &548355453
 GameObject:
@@ -5547,6 +5761,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -5555,7 +5774,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &587704563
 GameObject:
@@ -5662,7 +5882,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4281252095
   m_fontColor: {r: 1, g: 0.722, b: 0.18, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5675,7 +5895,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -5963,6 +6183,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 656989073}
   m_CullTransparentMesh: 1
+--- !u!1 &658146876
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 658146877}
+  m_Layer: 0
+  m_Name: MenuWorldLights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &658146877
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658146876}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 444587174}
+  - {fileID: 1770499280}
+  - {fileID: 1508481758}
+  - {fileID: 1955113794}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &664837370
 GameObject:
   m_ObjectHideFlags: 0
@@ -6836,6 +7091,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -6844,7 +7104,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &717015305
 GameObject:
@@ -6985,6 +7246,98 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 717015305}
   m_CullTransparentMesh: 1
+--- !u!1 &723299848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 723299850}
+  - component: {fileID: 723299849}
+  m_Layer: 0
+  m_Name: MenuAlleyBackground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &723299849
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723299848}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 30946e395bbbf6b12983d8a1d95e780d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1866876605
+  m_SortingLayer: -1
+  m_SortingOrder: -10
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a24a630ce8e7613268fefc66610edcfa, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.8, y: 19.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &723299850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723299848}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &730415651
 GameObject:
   m_ObjectHideFlags: 0
@@ -7556,6 +7909,110 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 826034403}
   m_CullTransparentMesh: 1
+--- !u!1 &827560942
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 827560943}
+  - component: {fileID: 827560944}
+  m_Layer: 0
+  m_Name: MenuVendingGlowLight2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &827560943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827560942}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.6, y: -1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924205065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &827560944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827560942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 7603145498386497659
+  m_FalloffIntensity: 0.55
+  m_Color: {r: 0.173, g: 0.91, b: 1, a: 1}
+  m_Intensity: 2.2
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: bd46466f00000000a55acbeei
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 1.5
+  m_NormalMapQuality: 0
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 7.2
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7603145498386497659
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
 --- !u!1 &841607611
 GameObject:
   m_ObjectHideFlags: 0
@@ -7986,7 +8443,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &882522277
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8031,6 +8488,17 @@ MonoBehaviour:
   - {fileID: 1756048907}
   worldGlowLights: []
   preserveIndividualTint: 1
+  globalLight2D: {fileID: 0}
+  alleySpotLights2D: []
+  vendingGlowLight2D: {fileID: 0}
+  globalBaseIntensity: 0.36
+  globalEnergyBoost: 0.08
+  spotBaseIntensity: 2.1
+  spotEnergyBoost: 1.1
+  spotSweepAngle: 10
+  spotSweepSpeed: 0.34
+  vendingBaseIntensity: 2.2
+  vendingEnergyBoost: 0.8
   discoPalette:
   - {r: 1, g: 0.176, b: 0.584, a: 1}
   - {r: 0.118, g: 0.784, b: 1, a: 1}
@@ -8045,6 +8513,9 @@ MonoBehaviour:
   colorShiftAmount: 0.14
   colorCycleSpeed: 0.18
   beatCooldown: 0.24
+  beatDecayRate: 2.2
+  emissionBase: 1.4
+  emissionBoost: 0.55
 --- !u!1 &882778207
 GameObject:
   m_ObjectHideFlags: 0
@@ -8229,6 +8700,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -8237,8 +8713,113 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
+--- !u!1 &885031884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 885031885}
+  - component: {fileID: 885031886}
+  m_Layer: 0
+  m_Name: MenuGlobalLight2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &885031885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885031884}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924205065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &885031886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885031884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 4
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 7603145498386497658
+  m_FalloffIntensity: 0.55
+  m_Color: {r: 0.29, g: 0.34, b: 0.58, a: 1}
+  m_Intensity: 0.38
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: bd46466f00000000a55acbeei
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 1.6
+  m_NormalMapQuality: 0
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7603145498386497658
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 4
+        m_SelectedSource:
+          rid: -2
 --- !u!1 &885977007
 GameObject:
   m_ObjectHideFlags: 0
@@ -8423,6 +9004,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -8431,7 +9017,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &889680298
 GameObject:
@@ -8653,7 +9240,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4281252095
   m_fontColor: {r: 1, g: 0.722, b: 0.18, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -8666,7 +9253,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -9017,6 +9604,41 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 200}
   m_SizeDelta: {x: 860, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &924205064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 924205065}
+  m_Layer: 0
+  m_Name: MenuLights2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &924205065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924205064}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 885031885}
+  - {fileID: 827560943}
+  - {fileID: 1839716563}
+  - {fileID: 1547299347}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &929198682
 GameObject:
   m_ObjectHideFlags: 0
@@ -9223,7 +9845,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294952990
   m_fontColor: {r: 0.118, g: 0.784, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9236,7 +9858,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -10228,7 +10850,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -10497,6 +11119,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -10505,8 +11132,113 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
+--- !u!1 &1043789508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1043789510}
+  - component: {fileID: 1043789509}
+  m_Layer: 0
+  m_Name: RobotThrusterLight2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1043789509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043789508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 7603145498386497657
+  m_FalloffIntensity: 0.55
+  m_Color: {r: 0.173, g: 0.91, b: 1, a: 1}
+  m_Intensity: 1.7
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: bd46466f00000000a55acbeei
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 1.4
+  m_NormalMapQuality: 0
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 4.2
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7603145498386497657
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
+--- !u!4 &1043789510
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043789508}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1238788665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1058868275
 GameObject:
   m_ObjectHideFlags: 0
@@ -10799,6 +11531,98 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1060873281}
   m_CullTransparentMesh: 1
+--- !u!1 &1079976993
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1079976994}
+  - component: {fileID: 1079976995}
+  m_Layer: 0
+  m_Name: LeftThrusterPlume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1079976994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079976993}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.56, y: -2.55, z: 0}
+  m_LocalScale: {x: 0.54, y: 0.72, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1238788665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1079976995
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1079976993}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: -288662875
+  m_SortingLayer: 1
+  m_SortingOrder: -6
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 2d6962cd0d2f62203aba0cc7db8be9f5, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.56, y: 3.84}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1118899738
 GameObject:
   m_ObjectHideFlags: 0
@@ -10983,6 +11807,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -10991,7 +11820,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1120454000
 GameObject:
@@ -11294,7 +12124,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292277503
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11557,7 +12387,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1168381587
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11574,9 +12404,9 @@ RectTransform:
   m_Father: {fileID: 872959895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0.2755127}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1168381588
 MonoBehaviour:
@@ -11814,6 +12644,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -11822,7 +12657,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1171313727
 GameObject:
@@ -12154,6 +12990,41 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1238788664
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1238788665}
+  m_Layer: 0
+  m_Name: ThrustersRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1238788665
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238788664}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1079976994}
+  - {fileID: 243119881}
+  - {fileID: 1778635802}
+  - {fileID: 1043789510}
+  m_Father: {fileID: 1278575014}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1253200086
 GameObject:
   m_ObjectHideFlags: 0
@@ -12339,6 +13210,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -12347,7 +13223,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1273602475
 GameObject:
@@ -12424,7 +13301,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -12501,6 +13378,7 @@ GameObject:
   - component: {fileID: 1278575012}
   - component: {fileID: 1278575011}
   - component: {fileID: 1278575015}
+  - component: {fileID: 1278575016}
   m_Layer: 0
   m_Name: MenuRobot
   m_TagString: Untagged
@@ -12604,7 +13482,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 30946e395bbbf6b12983d8a1d95e780d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12650,7 +13528,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -0.72, z: 0}
   m_LocalScale: {x: 0.84, y: 0.84, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1238788665}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1278575015
@@ -12699,6 +13578,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 3.1, y: 4.1}
   m_EdgeRadius: 0
+--- !u!114 &1278575016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278575010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19b47840d8147614ab38e68d148e9433, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::MenuRobotThrusters
+  leftPlume: {fileID: 1079976995}
+  rightPlume: {fileID: 243119882}
+  groundRing: {fileID: 1778635803}
+  thrusterLight2D: {fileID: 1043789509}
+  groundWorldY: -3.05
+  ringBaseScale: {x: 1.95, y: 1.15, z: 1}
+  coreColor: {r: 0.173, g: 0.91, b: 1, a: 1}
+  accentColor: {r: 1, g: 0.722, b: 0.18, a: 1}
+  plumeBaseScale: {x: 0.54, y: 0.72, z: 1}
+  pulseSpeed: 11
+  pulseAmplitude: 0.16
+  velocityStretchFactor: 0.08
+  velocityTiltFactor: 6
+  baseEmissionBoost: 1.15
+  baseLightIntensity: 1.65
+  musicLightBoost: 0.45
 --- !u!1 &1290410921
 GameObject:
   m_ObjectHideFlags: 0
@@ -12883,6 +13790,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -12891,7 +13803,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1299553899
 GameObject:
@@ -14020,6 +14933,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -14028,7 +14946,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1446512256
 GameObject:
@@ -14703,6 +15622,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -14711,7 +15635,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1482540081
 GameObject:
@@ -15071,6 +15996,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -15079,8 +16009,101 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
+--- !u!1 &1508481757
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1508481758}
+  - component: {fileID: 1508481759}
+  m_Layer: 0
+  m_Name: CityLights_Vending
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1508481758
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508481757}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658146877}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1508481759
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508481757}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1866876605
+  m_SortingLayer: -1
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 45e6d776b7021cabca4a92e0512ea22f, type: 3}
+  m_Color: {r: 0.2, g: 0.95, b: 0.85, a: 0.48}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.8, y: 19.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1520603423
 GameObject:
   m_ObjectHideFlags: 0
@@ -15359,6 +16382,110 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1547299346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1547299347}
+  - component: {fileID: 1547299348}
+  m_Layer: 0
+  m_Name: MenuAlleySpotRight2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1547299347
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547299346}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.9612617, w: 0.2756374}
+  m_LocalPosition: {x: 4.6, y: 5.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924205065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1547299348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547299346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 7603145498386497661
+  m_FalloffIntensity: 0.55
+  m_Color: {r: 0.118, g: 0.784, b: 1, a: 1}
+  m_Intensity: 2.2
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: bd46466f00000000a55acbeei
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 1.6
+  m_NormalMapQuality: 0
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 32
+  m_PointLightOuterAngle: 68
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 13
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7603145498386497661
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
 --- !u!1 &1560404786
 GameObject:
   m_ObjectHideFlags: 0
@@ -15619,6 +16746,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -15627,7 +16759,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1660503724
 GameObject:
@@ -15850,7 +16983,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -16272,6 +17405,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -16280,7 +17418,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1734973207
 GameObject:
@@ -16727,6 +17866,190 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1770499279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1770499280}
+  - component: {fileID: 1770499281}
+  m_Layer: 0
+  m_Name: CityLights_RightSigns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1770499280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770499279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658146877}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1770499281
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770499279}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1866876605
+  m_SortingLayer: -1
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 483f9b8a3eb3ebc208fc022b4089f300, type: 3}
+  m_Color: {r: 0.18, g: 0.85, b: 1, a: 0.42}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.8, y: 19.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!1 &1778635801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1778635802}
+  - component: {fileID: 1778635803}
+  m_Layer: 0
+  m_Name: ThrusterGroundRing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1778635802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778635801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.9, z: 0}
+  m_LocalScale: {x: 1.55, y: 0.9, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1238788665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1778635803
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778635801}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: -288662875
+  m_SortingLayer: 1
+  m_SortingOrder: -7
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a9526e7b4c1f362889dc58bf549d4715, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.56, y: 0.96}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1803596278
 GameObject:
   m_ObjectHideFlags: 0
@@ -16911,6 +18234,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -16919,7 +18247,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1824015542
 GameObject:
@@ -17105,6 +18434,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -17113,8 +18447,113 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
+--- !u!1 &1839716562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1839716563}
+  - component: {fileID: 1839716564}
+  m_Layer: 0
+  m_Name: MenuAlleySpotLeft2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1839716563
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839716562}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: -0.9612617, w: 0.2756374}
+  m_LocalPosition: {x: -4.6, y: 5.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 924205065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1839716564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839716562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 7603145498386497660
+  m_FalloffIntensity: 0.55
+  m_Color: {r: 1, g: 0.176, b: 0.584, a: 1}
+  m_Intensity: 2.2
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: bd46466f00000000a55acbeei
+  m_LightCookieSprite: {fileID: 0}
+  m_Material: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 1.6
+  m_NormalMapQuality: 0
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 0
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_ShadowMaterial: {fileID: 0}
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 32
+  m_PointLightOuterAngle: 68
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 13
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 7603145498386497660
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
 --- !u!1 &1843337184
 GameObject:
   m_ObjectHideFlags: 0
@@ -17299,6 +18738,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -17307,7 +18751,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1863391755
 GameObject:
@@ -17632,6 +19077,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -17640,7 +19090,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1875060881
 GameObject:
@@ -17979,6 +19430,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -17987,7 +19443,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &1895875367
 GameObject:
@@ -18382,6 +19839,98 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943291997}
   m_CullTransparentMesh: 1
+--- !u!1 &1955113793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1955113794}
+  - component: {fileID: 1955113795}
+  m_Layer: 0
+  m_Name: CityLights_Windows
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1955113794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955113793}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.02, y: 1.02, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 658146877}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1955113795
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955113793}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 1866876605
+  m_SortingLayer: -1
+  m_SortingOrder: -5
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: acd39ae7c9808ddcf8fd19e820ebe0b2, type: 3}
+  m_Color: {r: 1, g: 0.72, b: 0.25, a: 0.35}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 10.8, y: 19.2}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1992387330
 GameObject:
   m_ObjectHideFlags: 0
@@ -18456,6 +20005,18 @@ MonoBehaviour:
   linearDamping: 0.42
   angularDamping: 0.55
   initialSpinRange: 35
+  minScaleMultiplier: 0.78
+  maxScaleMultiplier: 1.26
+  enableColorVariation: 1
+  colorVariationStrength: 0.42
+  colorVariationPalette:
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 1, g: 0.36, b: 0.68, a: 1}
+  - {r: 1, g: 0.82, b: 0.28, a: 1}
+  - {r: 0.28, g: 0.88, b: 1, a: 1}
+  - {r: 0.32, g: 0.96, b: 0.74, a: 1}
+  - {r: 1, g: 0.52, b: 0.26, a: 1}
+  - {r: 0.76, g: 0.48, b: 1, a: 1}
 --- !u!4 &1992387333
 Transform:
   m_ObjectHideFlags: 0
@@ -18655,6 +20216,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -18663,7 +20229,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &2006511756
 GameObject:
@@ -18926,6 +20493,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -18934,7 +20506,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &2021338599
 GameObject:
@@ -19260,6 +20833,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -19268,7 +20846,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &2058942999
 GameObject:
@@ -19590,7 +21169,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4290160787
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -19841,7 +21420,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292405746
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -20165,6 +21744,11 @@ MonoBehaviour:
   normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
   pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
+  neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  rimOutset: {x: 10, y: 10}
+  defaultRimAlpha: 0.92
+  hoverRimAlpha: 1
+  neonCoreWhiten: 0.22
   normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
   neonOutlinePalette:
   - {r: 1, g: 0.176, b: 0.584, a: 0.8}
@@ -20173,7 +21757,8 @@ MonoBehaviour:
   - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
   - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
   cycleSpeed: 0.26
-  outlineDistance: {x: 3, y: -3}
+  innerOutlineDistance: {x: 2.8, y: -2.8}
+  musicBreathWeight: 0.14
   colorLerpSpeed: 16
 --- !u!1 &2141651269
 GameObject:
@@ -20382,7 +21967,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4280425234
+    rgba: 4294965237
   m_fontColor: {r: 0.961, g: 0.969, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -20478,3 +22063,6 @@ SceneRoots:
   - {fileID: 936843434}
   - {fileID: 1992387333}
   - {fileID: 1278575014}
+  - {fileID: 723299850}
+  - {fileID: 658146877}
+  - {fileID: 924205065}

@@ -17,7 +17,9 @@ public class MenuFallingSnack : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private MenuRainSpawner owner;
+    private Vector3 prefabBaseScale = Vector3.one;
     private Vector3 baseScale = Vector3.one;
+    private Color prefabBaseColor = Color.white;
     private Color baseColor = Color.white;
     private float spawnTimestamp;
     private float groundedTimer;
@@ -42,10 +44,23 @@ public class MenuFallingSnack : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        baseScale = transform.localScale;
+        prefabBaseScale = transform.localScale;
+        baseScale = prefabBaseScale;
         if (spriteRenderer != null)
         {
-            baseColor = spriteRenderer.color;
+            prefabBaseColor = spriteRenderer.color;
+            baseColor = prefabBaseColor;
+        }
+    }
+
+    public void ApplySpawnVariation(float scaleMultiplier, Color tint)
+    {
+        baseScale = prefabBaseScale * Mathf.Max(0.25f, scaleMultiplier);
+        baseColor = tint;
+        transform.localScale = baseScale;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = baseColor;
         }
     }
 

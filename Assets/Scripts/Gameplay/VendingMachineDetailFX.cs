@@ -152,7 +152,7 @@ public class VendingMachineDetailFX : MonoBehaviour
                     baseGlow = Mathf.Max(baseGlow, 0.28f + chase * 0.52f);
                 }
 
-                float finalA = Mathf.Clamp01(baseGlow + keyFlashes[i] * 0.72f);
+                float finalA = Mathf.Clamp01((baseGlow + keyFlashes[i] * 0.45f) * 0.72f);
                 if (keyFlashes[i] > 0.2f && !isFever && hazardFlash <= 0.05f)
                 {
                     c = Color.Lerp(c, amberColor, keyFlashes[i]);
@@ -166,18 +166,18 @@ public class VendingMachineDetailFX : MonoBehaviour
         // 2. Coin slot pulse
         if (coinSlotGlow != null)
         {
-            float idle = 0.14f + 0.08f * Mathf.Sin(t * 2.2f) + beat * 0.14f;
+            float idle = 0.16f + 0.08f * Mathf.Sin(t * 2.2f) + beat * 0.10f;
             Color c = isFever ? coralColor : amberColor;
-            c.a = Mathf.Clamp01(idle + coinFlash * 0.75f);
+            c.a = Mathf.Clamp01(idle + coinFlash * 0.48f);
             coinSlotGlow.color = c;
         }
 
-        // 3. Dispenser chute interior glow
+        // 3. Dispenser chute interior glow (gentle so BEREIT label stays razor sharp!)
         if (dispenserChuteGlow != null)
         {
             Color c = hazardFlash > 0.05f ? coralColor : (chuteFlash > 0.05f ? chuteFlashColor : (isFever ? coralColor : turqColor));
-            float baseA = isFever ? (0.28f + 0.14f * Mathf.Sin(t * 7f)) : (0.08f + Mathf.Clamp01(combo / 12f) * 0.16f + beat * 0.08f);
-            c.a = Mathf.Clamp01(baseA + chuteFlash * 0.52f);
+            float baseA = isFever ? (0.18f + 0.08f * Mathf.Sin(t * 6f)) : (0.06f + Mathf.Clamp01(combo / 12f) * 0.12f + beat * 0.05f);
+            c.a = Mathf.Clamp01(baseA + chuteFlash * 0.28f);
             dispenserChuteGlow.color = c;
         }
 
@@ -200,7 +200,7 @@ public class VendingMachineDetailFX : MonoBehaviour
         if (rightDisplayBacklight != null)
         {
             Color c = isFever ? coralColor : (combo >= 3 ? amberColor : turqColor);
-            c.a = Mathf.Clamp01(0.18f + beat * 0.12f + chuteFlash * 0.22f);
+            c.a = Mathf.Clamp01(0.14f + beat * 0.08f + chuteFlash * 0.16f);
             rightDisplayBacklight.color = c;
         }
     }

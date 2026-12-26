@@ -47,6 +47,11 @@ public class Snack : MonoBehaviour
     private float runtimeGravityMultiplier = 1f;
     private float spawnWorldY;
     private float spawnTime;
+    private Vector3 prefabBaseScale = Vector3.one;
+    private bool hasCapturedBaseScale;
+    private float pendingScaleMultiplier = 1f;
+    private Color pendingVariantTint = Color.white;
+    private bool hasPendingVariantTint;
 
     public bool IsCatchableNow =>
         (spawnWorldY - transform.position.y) >= minFallDistanceBeforeCatch &&
@@ -63,8 +68,31 @@ public class Snack : MonoBehaviour
         runtimeGravityMultiplier = Mathf.Clamp(mult, 0.35f, 3.0f);
     }
 
+    public void ApplySpawnVariation(float scaleMultiplier, Color variantTint)
+    {
+        EnsureBaseScale();
+        pendingScaleMultiplier = Mathf.Clamp(scaleMultiplier, 0.4f, 2.0f);
+        pendingVariantTint = variantTint;
+        hasPendingVariantTint = true;
+        transform.localScale = prefabBaseScale * pendingScaleMultiplier;
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = pendingVariantTint;
+        }
+    }
+
+    private void EnsureBaseScale()
+    {
+        if (!hasCapturedBaseScale)
+        {
+            prefabBaseScale = transform.localScale;
+            hasCapturedBaseScale = true;
+        }
+    }
+
     private void Awake()
     {
+        EnsureBaseScale();
         if (snackObject == null)
         {
             snackObject = GetComponent<Rigidbody2D>();
@@ -78,6 +106,7 @@ public class Snack : MonoBehaviour
     private void OnEnable()
     {
         ActiveSnacks.Add(this);
+        EnsureBaseScale();
         spawnWorldY = transform.position.y;
         spawnTime = Time.time;
 
@@ -90,9 +119,17 @@ public class Snack : MonoBehaviour
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        if (spriteRenderer != null && Config != null)
+        transform.localScale = prefabBaseScale * pendingScaleMultiplier;
+        if (spriteRenderer != null)
         {
-            spriteRenderer.color = Config.tintColor;
+            if (hasPendingVariantTint)
+            {
+                spriteRenderer.color = pendingVariantTint;
+            }
+            else if (Config != null)
+            {
+                spriteRenderer.color = Config.tintColor;
+            }
         }
 
         if (snackObject != null)
@@ -129,6 +166,12 @@ public class Snack : MonoBehaviour
     {
         ActiveSnacks.Remove(this);
         runtimeGravityMultiplier = 1f;
+        pendingScaleMultiplier = 1f;
+        hasPendingVariantTint = false;
+        if (hasCapturedBaseScale)
+        {
+            transform.localScale = prefabBaseScale;
+        }
 
         if (dropRoutine != null)
         {

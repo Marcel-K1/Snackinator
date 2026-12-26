@@ -31,11 +31,30 @@ public class MenuRainSpawner : MonoBehaviour
     [SerializeField] private float angularDamping = 0.50f;
     [SerializeField] private float initialSpinRange = 48f;
 
+    [Header("Snack Size & Color Variation (Inspector)")]
+    [Range(0.5f, 1.2f)] [SerializeField] private float minScaleMultiplier = 0.78f;
+    [Range(0.8f, 1.6f)] [SerializeField] private float maxScaleMultiplier = 1.26f;
+    [SerializeField] private bool enableColorVariation = true;
+    [Range(0f, 1f)] [SerializeField] private float colorVariationStrength = 0.42f;
+    [SerializeField] private Color[] colorVariationPalette =
+    {
+        Color.white,
+        new Color(1.000f, 0.360f, 0.680f, 1f), // Berry Pink
+        new Color(1.000f, 0.820f, 0.280f, 1f), // Citrus Gold
+        new Color(0.280f, 0.880f, 1.000f, 1f), // Electric Cyan
+        new Color(0.320f, 0.960f, 0.740f, 1f), // Neon Mint
+        new Color(1.000f, 0.520f, 0.260f, 1f), // Tangerine Coral
+        new Color(0.760f, 0.480f, 1.000f, 1f), // Violet Pop
+    };
+
     private readonly List<GameObject> pool = new List<GameObject>();
     private readonly List<Rigidbody2D> poolBodies = new List<Rigidbody2D>();
     private readonly List<MenuFallingSnack> poolSnacks = new List<MenuFallingSnack>();
 
     public int ActiveCount => ActiveBodies.Count;
+    public float MinScaleMultiplier => minScaleMultiplier;
+    public float MaxScaleMultiplier => maxScaleMultiplier;
+    public bool EnableColorVariation => enableColorVariation;
 
     private void Start()
     {
@@ -228,7 +247,16 @@ public class MenuRainSpawner : MonoBehaviour
 
         if (mfs != null)
         {
+            float scaleMult = Random.Range(minScaleMultiplier, Mathf.Max(minScaleMultiplier, maxScaleMultiplier));
+            Color variantTint = Color.white;
+            if (enableColorVariation && colorVariationPalette != null && colorVariationPalette.Length > 0)
+            {
+                Color pick = colorVariationPalette[Random.Range(0, colorVariationPalette.Length)];
+                variantTint = Color.Lerp(Color.white, pick, colorVariationStrength);
+                variantTint.a = 1f;
+            }
             mfs.ResetForDrop();
+            mfs.ApplySpawnVariation(scaleMult, variantTint);
             mfs.ConfigureDropPhysics(customGravity);
         }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class MenuMusicReactiveLights : MonoBehaviour
@@ -13,6 +14,19 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [SerializeField] private SpriteRenderer[] worldGlowLights;
     [SerializeField] private bool preserveIndividualTint = true;
 
+    [Header("URP 2D Alley Lights (Mobile Budget <= 5 incl. Robot Thruster)")]
+    [SerializeField] private Light2D globalLight2D;
+    [SerializeField] private Light2D[] alleySpotLights2D;
+    [SerializeField] private Light2D vendingGlowLight2D;
+    [SerializeField] private float globalBaseIntensity = 0.36f;
+    [SerializeField] private float globalEnergyBoost = 0.08f;
+    [SerializeField] private float spotBaseIntensity = 2.1f;
+    [SerializeField] private float spotEnergyBoost = 1.1f;
+    [SerializeField] private float spotSweepAngle = 10f;
+    [SerializeField] private float spotSweepSpeed = 0.34f;
+    [SerializeField] private float vendingBaseIntensity = 2.2f;
+    [SerializeField] private float vendingEnergyBoost = 0.8f;
+
     [Header("Colorful 80s Full-Spectrum Neon Palette")]
     [SerializeField] private Color[] discoPalette =
     {
@@ -24,20 +38,26 @@ public class MenuMusicReactiveLights : MonoBehaviour
         new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
     };
 
-    [Header("Beat & Pulse Tuning (Subtle Atmosphere)")]
-    [SerializeField] private float sensitivity = 12f;
-    [SerializeField] private float minAlpha = 0.12f;
-    [SerializeField] private float maxAlpha = 0.36f;
-    [SerializeField] private float scalePulse = 0.03f;
-    [SerializeField] private float colorShiftAmount = 0.18f;
-    [SerializeField] private float colorCycleSpeed = 0.14f;
-    [SerializeField] private float beatCooldown = 0.28f;
+    [Header("Beat & Pulse Tuning (Calm, Zero Strobe)")]
+    [SerializeField] private float sensitivity = 10f;
+    [SerializeField] private float minAlpha = 0.16f;
+    [SerializeField] private float maxAlpha = 0.48f;
+    [SerializeField] private float scalePulse = 0.015f;
+    [SerializeField] private float colorShiftAmount = 0.20f;
+    [SerializeField] private float colorCycleSpeed = 0.07f;
+    [SerializeField] private float beatCooldown = 0.55f;
+    [SerializeField] private float beatDecayRate = 2.2f;
+    [SerializeField] private float emissionBase = 0.95f;
+    [SerializeField] private float emissionBoost = 0.35f;
 
+    private static readonly int EmissionBoostId = Shader.PropertyToID("_EmissionBoost");
     private readonly float[] spectrum = new float[128];
+    private MaterialPropertyBlock mpb;
     private Vector3[] baseUiScales;
     private Vector3[] baseWorldScales;
     private Color[] baseUiColors;
     private Color[] baseWorldColors;
+    private Quaternion[] spotBaseRotations;
     private float smoothedBass;
     private float smoothedEnergy;
     private float avgEnergy = 0.12f;
@@ -54,6 +74,8 @@ public class MenuMusicReactiveLights : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        mpb = new MaterialPropertyBlock();
+
         if (musicSource == null)
         {
             AudioSource[] sources = FindObjectsByType<AudioSource>(FindObjectsInactive.Exclude);
@@ -93,6 +115,14 @@ public class MenuMusicReactiveLights : MonoBehaviour
                 }
             }
         }
+        if (alleySpotLights2D != null)
+        {
+            spotBaseRotations = new Quaternion[alleySpotLights2D.Length];
+            for (int i = 0; i < alleySpotLights2D.Length; i++)
+            {
+                if (alleySpotLights2D[i] != null) spotBaseRotations[i] = alleySpotLights2D[i].transform.localRotation;
+            }
+        }
     }
 
     private void OnDestroy()
@@ -103,8 +133,9 @@ public class MenuMusicReactiveLights : MonoBehaviour
     private void Update()
     {
         float dt = Time.unscaledDeltaTime;
+        float t = Time.unscaledTime;
         beatTimer = Mathf.Max(0f, beatTimer - dt);
-        beatFlash = Mathf.Max(0f, beatFlash - dt * 4.5f);
+        beatFlash = Mathf.Max(0f, beatFlash - dt * beatDecayRate);
         IsBeatPeak = false;
 
         float rawBass = 0f;
@@ -126,29 +157,29 @@ public class MenuMusicReactiveLights : MonoBehaviour
 
         if (hasLive)
         {
-            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.5f);
-            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.3f);
+            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.4f);
+            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.1f);
         }
         else
         {
-            float t = Time.unscaledTime;
-            rawBass = 0.28f + 0.50f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 2.65f)), 4f);
-            rawMid = 0.24f + 0.36f * Mathf.Abs(Mathf.Sin(t * 1.85f + 0.7f));
+            rawBass = 0.28f + 0.40f * Mathf.Pow(Mathf.Abs(Mathf.Sin(t * 1.8f)), 3f);
+            rawMid = 0.24f + 0.30f * Mathf.Abs(Mathf.Sin(t * 1.3f + 0.7f));
         }
 
-        smoothedBass = Mathf.Lerp(smoothedBass, rawBass, Mathf.Clamp01(dt * (rawBass > smoothedBass ? 16f : 6f)));
-        float comb = Mathf.Clamp01(smoothedBass * 0.62f + rawMid * 0.38f);
-        smoothedEnergy = Mathf.Lerp(smoothedEnergy, comb, Mathf.Clamp01(dt * 10f));
-        avgEnergy = Mathf.Lerp(avgEnergy, smoothedEnergy, Mathf.Clamp01(dt * 1.3f));
+        smoothedBass = Mathf.Lerp(smoothedBass, rawBass, Mathf.Clamp01(dt * (rawBass > smoothedBass ? 8.5f : 3.2f)));
+        float comb = Mathf.Clamp01(smoothedBass * 0.60f + rawMid * 0.40f);
+        smoothedEnergy = Mathf.Lerp(smoothedEnergy, comb, Mathf.Clamp01(dt * 5.0f));
+        avgEnergy = Mathf.Lerp(avgEnergy, smoothedEnergy, Mathf.Clamp01(dt * 1.0f));
 
-        if (beatTimer <= 0f && smoothedBass > 0.16f && smoothedBass > avgEnergy * 1.24f)
+        if (beatTimer <= 0f && smoothedBass > 0.18f && smoothedBass > avgEnergy * 1.30f)
         {
             IsBeatPeak = true;
             beatTimer = beatCooldown;
-            beatFlash = 1.0f;
+            beatFlash = 0.80f;
         }
 
-        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedEnergy * 0.25f)) % 1f;
+        colorPhase = (colorPhase + dt * (colorCycleSpeed + smoothedEnergy * 0.12f)) % 1f;
+        mpb.SetFloat(EmissionBoostId, emissionBase + smoothedEnergy * emissionBoost + beatFlash * 0.20f);
 
         if (uiGlowLights != null)
         {
@@ -157,12 +188,9 @@ public class MenuMusicReactiveLights : MonoBehaviour
                 Graphic g = uiGlowLights[i];
                 if (g == null) continue;
                 Color baseTint = (baseUiColors != null && i < baseUiColors.Length) ? baseUiColors[i] : Color.white;
-                ApplyLight(i, uiGlowLights.Length, baseTint, out Color c, out float p);
+                ApplyLight(i, baseTint, out Color c, out float p);
                 g.color = c;
-                if (baseUiScales != null && i < baseUiScales.Length)
-                {
-                    g.transform.localScale = baseUiScales[i] * p;
-                }
+                if (baseUiScales != null && i < baseUiScales.Length) g.transform.localScale = baseUiScales[i] * p;
             }
         }
 
@@ -173,30 +201,56 @@ public class MenuMusicReactiveLights : MonoBehaviour
                 SpriteRenderer sr = worldGlowLights[i];
                 if (sr == null) continue;
                 Color baseTint = (baseWorldColors != null && i < baseWorldColors.Length) ? baseWorldColors[i] : Color.white;
-                ApplyLight(i, worldGlowLights.Length, baseTint, out Color c, out float p);
+                ApplyLight(i, baseTint, out Color c, out float p);
                 sr.color = c;
-                if (baseWorldScales != null && i < baseWorldScales.Length)
+                sr.SetPropertyBlock(mpb);
+                if (baseWorldScales != null && i < baseWorldScales.Length) sr.transform.localScale = baseWorldScales[i] * p;
+            }
+        }
+
+        // Calm URP 2D Alley Lighting
+        float drive = Mathf.Clamp01(smoothedEnergy * 0.72f + beatFlash * 0.28f);
+        if (globalLight2D != null)
+        {
+            globalLight2D.intensity = globalBaseIntensity + drive * globalEnergyBoost;
+        }
+        if (alleySpotLights2D != null)
+        {
+            for (int i = 0; i < alleySpotLights2D.Length; i++)
+            {
+                Light2D sp = alleySpotLights2D[i];
+                if (sp == null) continue;
+                Color targetCol = EvaluatePalette(Mathf.Repeat(colorPhase + i * 0.42f, 1f));
+                sp.color = Color.Lerp(sp.color, targetCol, Mathf.Clamp01(dt * 2.5f));
+                sp.intensity = Mathf.Lerp(sp.intensity, spotBaseIntensity + drive * spotEnergyBoost, Mathf.Clamp01(dt * 4.5f));
+                if (spotBaseRotations != null && i < spotBaseRotations.Length)
                 {
-                    sr.transform.localScale = baseWorldScales[i] * p;
+                    float dir = (i % 2 == 0) ? 1f : -1f;
+                    float sweep = Mathf.Sin(t * spotSweepSpeed + i * 1.9f) * spotSweepAngle * dir;
+                    sp.transform.localRotation = spotBaseRotations[i] * Quaternion.Euler(0f, 0f, sweep);
                 }
             }
         }
+        if (vendingGlowLight2D != null)
+        {
+            Color vc = EvaluatePalette(Mathf.Repeat(colorPhase + 0.16f, 1f));
+            vendingGlowLight2D.color = Color.Lerp(vendingGlowLight2D.color, vc, Mathf.Clamp01(dt * 2.5f));
+            vendingGlowLight2D.intensity = Mathf.Lerp(vendingGlowLight2D.intensity, vendingBaseIntensity + drive * vendingEnergyBoost, Mathf.Clamp01(dt * 4.5f));
+        }
     }
 
-    private void ApplyLight(int idx, int count, Color originalTint, out Color outColor, out float outScale)
+    private void ApplyLight(int idx, Color originalTint, out Color outColor, out float outScale)
     {
-        // Crisp per-layer shape-matched pulsing (signs/vending/windows stay exact geometry!)
         float t = Mathf.Repeat(colorPhase + idx * 0.25f, 1f);
         Color neonCol = EvaluatePalette(t);
         Color baseCol = preserveIndividualTint
-            ? Color.Lerp(originalTint, neonCol, colorShiftAmount + beatFlash * 0.14f)
+            ? Color.Lerp(originalTint, neonCol, colorShiftAmount + beatFlash * 0.10f)
             : neonCol;
-        // Alternate layers subtly between bass & mid energy so city feels rhythmically alive
-        float band = (idx % 3 == 0) ? smoothedBass : (idx % 3 == 1 ? smoothedEnergy : (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 2.6f + idx * 1.4f)));
-        float intensity = Mathf.Clamp01(band * 0.72f + beatFlash * 0.42f);
-        outColor = Color.Lerp(baseCol, Color.white, beatFlash * 0.12f);
+        float band = (idx % 3 == 0) ? smoothedBass : (idx % 3 == 1 ? smoothedEnergy : (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 1.9f + idx * 1.4f)));
+        float intensity = Mathf.Clamp01(band * 0.72f + beatFlash * 0.28f);
+        outColor = Color.Lerp(baseCol, Color.white, beatFlash * 0.08f);
         outColor.a = Mathf.Lerp(minAlpha, maxAlpha, intensity);
-        outScale = 1f + (smoothedBass * 0.35f + beatFlash * 0.35f) * scalePulse;
+        outScale = 1f + (smoothedBass * 0.30f + beatFlash * 0.20f) * scalePulse;
     }
 
     public Color EvaluatePalette(float t)

@@ -67,6 +67,24 @@ public class SnackSpawner : MonoBehaviour
     [Min(1.5f)] [SerializeField] private float tutorialBonusMaxInterval = 6.2f;
     [SerializeField] private bool tutorialSingleBonusAtATime = true;
 
+    [Header("Snack Size & Color Variation (Inspector)")]
+    [Range(0.55f, 1.15f)] [SerializeField] private float regularMinScaleMultiplier = 0.80f;
+    [Range(0.85f, 1.50f)] [SerializeField] private float regularMaxScaleMultiplier = 1.22f;
+    [Range(0.75f, 1.10f)] [SerializeField] private float specialMinScaleMultiplier = 0.90f;
+    [Range(0.95f, 1.25f)] [SerializeField] private float specialMaxScaleMultiplier = 1.12f;
+    [SerializeField] private bool enableRegularColorVariation = true;
+    [Range(0f, 1f)] [SerializeField] private float regularColorVariationStrength = 0.44f;
+    [SerializeField] private Color[] regularColorVariationPalette =
+    {
+        Color.white,
+        new Color(0.240f, 0.860f, 1.000f, 1f), // Electric Cyan
+        new Color(1.000f, 0.340f, 0.660f, 1f), // Berry Pink
+        new Color(1.000f, 0.820f, 0.260f, 1f), // Citrus Gold
+        new Color(0.280f, 0.950f, 0.720f, 1f), // Neon Mint
+        new Color(1.000f, 0.500f, 0.240f, 1f), // Tangerine Coral
+        new Color(0.740f, 0.460f, 1.000f, 1f), // Lavender Pop
+    };
+
     private readonly Dictionary<SnackConfig, List<GameObject>> pools = new Dictionary<SnackConfig, List<GameObject>>();
     private readonly List<SnackConfig> regularLowConfigs = new List<SnackConfig>();
     private readonly List<SnackConfig> regularHighConfigs = new List<SnackConfig>();
@@ -87,6 +105,9 @@ public class SnackSpawner : MonoBehaviour
     public float NormalFirstBonusMaxDelay => normalFirstBonusMaxDelay;
     public float NormalFirstMalusMinDelay => normalFirstMalusMinDelay;
     public float TutorialFirstBonusDelay => tutorialFirstBonusDelay;
+    public float RegularMinScaleMultiplier => regularMinScaleMultiplier;
+    public float RegularMaxScaleMultiplier => regularMaxScaleMultiplier;
+    public bool EnableRegularColorVariation => enableRegularColorVariation;
     public int TotalPooledInstances
     {
         get
@@ -398,6 +419,8 @@ public class SnackSpawner : MonoBehaviour
         lastGlobalSpawnTime = Time.time;
         if (preferredCol >= 0) columnLastSpawnTime[preferredCol] = Time.time;
 
+        RollVariation(config, out float scaleMult, out Color variantColor);
+
         if (shelfVisuals != null)
         {
             if (shelfVisuals.ActiveAdvanceCount >= maxSimultaneousAdvancing && config.itemType == SnackItemType.Regular && !config.IsHazardItem && !config.IsMalusItem)
@@ -407,19 +430,51 @@ public class SnackSpawner : MonoBehaviour
             float prog = GetRoundProgress();
             float advDur = advanceDurationCurve != null ? advanceDurationCurve.Evaluate(prog) : 1.55f;
             float diffScaled = Mathf.Max(0.75f, advDur / Mathf.Lerp(1f, activeDifficulty.spawnRateMultiplier, 0.45f));
-            bool started = shelfVisuals.TryStartAdvanceInColumn(config, preferredCol, diffScaled, (dropX, dropY) => ReleasePooledSnackAt(config, dropX, dropY));
+            bool started = shelfVisuals.TryStartAdvanceInColumn(
+                config,
+                preferredCol,
+                diffScaled,
+                scaleMult,
+                variantColor,
+                (dropX, dropY) => ReleasePooledSnackAt(config, dropX, dropY, scaleMult, variantColor));
             if (started) return;
         }
 
         float x = (preferredCol >= 0 && shelfVisuals != null && shelfVisuals.ColumnXs != null && preferredCol < shelfVisuals.ColumnXs.Length)
             ? shelfVisuals.ColumnXs[preferredCol]
             : Random.Range(config.minX, config.maxX);
-        ReleasePooledSnackAt(config, x, config.spawnY);
+        ReleasePooledSnackAt(config, x, config.spawnY, scaleMult, variantColor);
     }
 
-    public void SpawnImmediateForTest(SnackConfig config, float x, float y) => ReleasePooledSnackAt(config, x, y);
+    private void RollVariation(SnackConfig config, out float scaleMult, out Color variantColor)
+    {
+        bool isRegular = config.itemType == SnackItemType.Regular && !config.IsHazardItem && !config.IsMalusItem;
+        if (isRegular)
+        {
+            scaleMult = Random.Range(regularMinScaleMultiplier, Mathf.Max(regularMinScaleMultiplier, regularMaxScaleMultiplier));
+            variantColor = config.tintColor;
+            if (enableRegularColorVariation && regularColorVariationPalette != null && regularColorVariationPalette.Length > 0)
+            {
+                Color pick = regularColorVariationPalette[Random.Range(0, regularColorVariationPalette.Length)];
+                variantColor = Color.Lerp(config.tintColor, pick, regularColorVariationStrength);
+                variantColor.a = 1f;
+            }
+        }
+        else
+        {
+            // Keep special items' red/green/mint color intact for instant gameplay readability!
+            scaleMult = Random.Range(specialMinScaleMultiplier, Mathf.Max(specialMinScaleMultiplier, specialMaxScaleMultiplier));
+            variantColor = config.tintColor;
+        }
+    }
 
-    private void ReleasePooledSnackAt(SnackConfig config, float x, float y)
+    public void SpawnImmediateForTest(SnackConfig config, float x, float y)
+    {
+        RollVariation(config, out float scaleMult, out Color variantColor);
+        ReleasePooledSnackAt(config, x, y, scaleMult, variantColor);
+    }
+
+    private void ReleasePooledSnackAt(SnackConfig config, float x, float y, float scaleMult, Color variantColor)
     {
         if (!spawningEnabled || !GameManager.IsRoundActive) return;
         if (config == null || !pools.TryGetValue(config, out List<GameObject> list)) return;
@@ -435,6 +490,7 @@ public class SnackSpawner : MonoBehaviour
         {
             snack.Config = config;
             snack.SetRuntimeGravityMultiplier(activeGravityMultiplier);
+            snack.ApplySpawnVariation(scaleMult, variantColor);
         }
 
         obj.SetActive(true);

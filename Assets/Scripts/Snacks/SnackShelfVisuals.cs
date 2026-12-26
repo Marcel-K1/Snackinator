@@ -111,6 +111,12 @@ public class SnackShelfVisuals : MonoBehaviour
 
     public bool TryStartAdvanceInColumn(SnackConfig config, int preferredColumn, float customDuration, Action<float, float> onComplete)
     {
+        Color defaultTint = config != null ? config.tintColor : Color.white;
+        return TryStartAdvanceInColumn(config, preferredColumn, customDuration, 1f, defaultTint, onComplete);
+    }
+
+    public bool TryStartAdvanceInColumn(SnackConfig config, int preferredColumn, float customDuration, float scaleMultiplier, Color variantTint, Action<float, float> onComplete)
+    {
         if (config == null || config.prefab == null || columnXs == null || columnXs.Length == 0)
         {
             return false;
@@ -196,8 +202,8 @@ public class SnackShelfVisuals : MonoBehaviour
             targetY = targetY,
             elapsed = 0f,
             duration = Mathf.Max(0.4f, customDuration > 0f ? customDuration : advanceDuration),
-            targetScale = config.prefab.transform.localScale,
-            baseTint = config.tintColor,
+            targetScale = config.prefab.transform.localScale * Mathf.Clamp(scaleMultiplier, 0.4f, 2.0f),
+            baseTint = variantTint,
             isHighlighted = highlight,
             obj = go,
             sr = sr,

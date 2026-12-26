@@ -222,4 +222,91 @@ public class PipelineV5VerificationTests
             Object.DestroyImmediate(go);
         }
     }
+
+    [Test]
+    public void V9_URP2D_Pipeline_And_LightBudgets_AreConfiguredCleanly()
+    {
+        var rp = UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline;
+        Assert.IsNotNull(rp, "defaultRenderPipeline must be assigned to URP asset.");
+        Assert.IsInstanceOf<UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset>(rp);
+
+        string[] normalMaps =
+        {
+            "Assets/Sprites/vendingmachine_neon_n.png",
+            "Assets/Sprites/menu_alley_bg_n.png",
+            "Assets/Sprites/robot_arm_left_n.png",
+            "Assets/Sprites/robot_arm_right_n.png",
+            "Assets/Sprites/menu_robot_idle_n.png",
+        };
+        foreach (var nm in normalMaps)
+        {
+            Assert.IsTrue(File.Exists(nm), $"Missing normal map: {nm}");
+        }
+
+        // Game scene budget <= 6 Light2D, 0 legacy 3D Lights, 0 shadows
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var gameLights2D = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        var gameLights3D = Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude);
+        Assert.AreEqual(0, gameLights3D.Length, "Game.unity must have 0 legacy 3D Lights.");
+        Assert.GreaterOrEqual(gameLights2D.Length, 4, "Game.unity should have URP 2D lights.");
+        Assert.LessOrEqual(gameLights2D.Length, 6, "Game.unity Light2D mobile budget exceeded (max 6).");
+        foreach (var l in gameLights2D)
+        {
+            Assert.IsFalse(l.shadowsEnabled, $"Light2D {l.name} must keep shadowsEnabled=false for mobile FPS.");
+        }
+
+        // MainMenu scene budget <= 5 Light2D, 0 legacy 3D Lights, 0 shadows
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var menuLights2D = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        var menuLights3D = Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude);
+        Assert.AreEqual(0, menuLights3D.Length, "MainMenu.unity must have 0 legacy 3D Lights.");
+        Assert.GreaterOrEqual(menuLights2D.Length, 3, "MainMenu.unity should have URP 2D lights.");
+        Assert.LessOrEqual(menuLights2D.Length, 5, "MainMenu.unity Light2D mobile budget exceeded (max 5).");
+        foreach (var l in menuLights2D)
+        {
+            Assert.IsFalse(l.shadowsEnabled, $"Light2D {l.name} must keep shadowsEnabled=false for mobile FPS.");
+        }
+    }
+
+    [Test]
+    public void V9_MockAds_HaveIdenticalDimensions_And_LEDs_AlignToGlassBezel()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var topAd = GameObject.Find("Canvas/TopMockAdBillboard")?.GetComponent<RectTransform>();
+        var botAd = GameObject.Find("Canvas/BottomMockAdBillboard")?.GetComponent<RectTransform>();
+        Assert.IsNotNull(topAd, "TopMockAdBillboard missing.");
+        Assert.IsNotNull(botAd, "BottomMockAdBillboard missing.");
+        Assert.AreEqual(topAd.sizeDelta, botAd.sizeDelta, "Top and Bottom Mock-Ad billboards must have identical sizeDelta.");
+
+        foreach (var sr in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude))
+        {
+            if (sr.name.StartsWith("LED_L_")) Assert.AreEqual(-10.96f, sr.transform.position.x, 0.15f, $"{sr.name} X misaligned");
+            if (sr.name.StartsWith("LED_R_")) Assert.AreEqual(7.49f, sr.transform.position.x, 0.15f, $"{sr.name} X misaligned");
+            if (sr.name.StartsWith("LED_T_")) Assert.AreEqual(14.80f, sr.transform.position.y, 0.15f, $"{sr.name} Y misaligned");
+            if (sr.name.StartsWith("LED_B_")) Assert.AreEqual(-12.57f, sr.transform.position.y, 0.15f, $"{sr.name} Y misaligned");
+        }
+    }
+
+    [Test]
+    public void V9_MenuThrusters_And_SnackVariation_AreConfigured()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var thr = Object.FindAnyObjectByType<MenuRobotThrusters>();
+        Assert.IsNotNull(thr, "MenuRobotThrusters must be attached to MenuRobot in MainMenu.");
+        Assert.IsNotNull(thr.LeftPlume, "LeftPlume missing.");
+        Assert.IsNotNull(thr.RightPlume, "RightPlume missing.");
+        Assert.IsNotNull(thr.GroundRing, "GroundRing missing.");
+        Assert.IsNotNull(thr.ThrusterLight2D, "ThrusterLight2D missing.");
+
+        var mrs = Object.FindAnyObjectByType<MenuRainSpawner>();
+        Assert.IsNotNull(mrs);
+        Assert.Less(mrs.MinScaleMultiplier, mrs.MaxScaleMultiplier);
+        Assert.IsTrue(mrs.EnableColorVariation);
+
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var ss = Object.FindAnyObjectByType<SnackSpawner>();
+        Assert.IsNotNull(ss);
+        Assert.Less(ss.RegularMinScaleMultiplier, ss.RegularMaxScaleMultiplier);
+        Assert.IsTrue(ss.EnableRegularColorVariation);
+    }
 }
