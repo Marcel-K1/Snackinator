@@ -62,6 +62,7 @@ public class ItemGuidePanelUI : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
         UINeonButtonStyle.ResetFocusState();
+        MenuBackgroundPause.SetPaused(true);
         if (optionsMenuRoot != null) optionsMenuRoot.SetActive(false);
         gameObject.SetActive(true);
         Refresh();
@@ -76,6 +77,7 @@ public class ItemGuidePanelUI : MonoBehaviour
         UINeonButtonStyle.ResetFocusState();
         gameObject.SetActive(false);
         if (optionsMenuRoot != null) optionsMenuRoot.SetActive(true);
+        MenuBackgroundPause.SetPaused(optionsMenuRoot != null);
     }
 
     public void Refresh()

@@ -130,6 +130,8 @@ public class MenuRobotCatcher : MonoBehaviour
 
     private void Update()
     {
+        if (MenuBackgroundPause.IsPaused) return;
+
         float dt = Time.deltaTime;
         idlePhase += dt;
 

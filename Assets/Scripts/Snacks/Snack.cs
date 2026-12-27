@@ -55,7 +55,8 @@ public class Snack : MonoBehaviour
 
     public bool IsCatchableNow =>
         (spawnWorldY - transform.position.y) >= minFallDistanceBeforeCatch &&
-        (Time.time - spawnTime) >= minFallTimeBeforeCatch;
+        (Time.time - spawnTime) >= minFallTimeBeforeCatch &&
+        (snackObject == null || snackObject.linearVelocity.y < -0.05f);
 
     public void SetSpawnOriginForTest(float worldY, float startTime)
     {

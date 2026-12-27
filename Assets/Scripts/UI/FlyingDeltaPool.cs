@@ -326,6 +326,19 @@ public class FlyingDeltaPool : MonoBehaviour
         }
     }
 
+    public void HideAllActive()
+    {
+        for (int i = 0; i < pool.Count; i++)
+        {
+            if (pool[i] != null && pool[i].active)
+            {
+                pool[i].active = false;
+                pool[i].onArrive = null;
+                if (pool[i].go != null) pool[i].go.SetActive(false);
+            }
+        }
+    }
+
     private FlyingItem GetInactive()
     {
         for (int i = 0; i < pool.Count; i++)

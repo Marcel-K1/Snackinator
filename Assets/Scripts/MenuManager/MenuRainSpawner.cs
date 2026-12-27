@@ -32,8 +32,8 @@ public class MenuRainSpawner : MonoBehaviour
     [SerializeField] private float initialSpinRange = 48f;
 
     [Header("Snack Size & Color Variation (Inspector)")]
-    [Range(0.5f, 1.2f)] [SerializeField] private float minScaleMultiplier = 0.78f;
-    [Range(0.8f, 1.6f)] [SerializeField] private float maxScaleMultiplier = 1.26f;
+    [Range(0.5f, 1.1f)] [SerializeField] private float minScaleMultiplier = 0.72f;
+    [Range(0.75f, 1.25f)] [SerializeField] private float maxScaleMultiplier = 0.98f;
     [SerializeField] private bool enableColorVariation = true;
     [Range(0f, 1f)] [SerializeField] private float colorVariationStrength = 0.42f;
     [SerializeField] private Color[] colorVariationPalette =
@@ -50,6 +50,8 @@ public class MenuRainSpawner : MonoBehaviour
     private readonly List<GameObject> pool = new List<GameObject>();
     private readonly List<Rigidbody2D> poolBodies = new List<Rigidbody2D>();
     private readonly List<MenuFallingSnack> poolSnacks = new List<MenuFallingSnack>();
+    private readonly List<SpriteRenderer> poolRenderers = new List<SpriteRenderer>();
+    private bool isPausedForSubmenu;
 
     public int ActiveCount => ActiveBodies.Count;
     public float MinScaleMultiplier => minScaleMultiplier;
@@ -60,6 +62,8 @@ public class MenuRainSpawner : MonoBehaviour
     {
         ActiveBodies.Clear();
         ActiveSnacks.Clear();
+        MenuBackgroundPause.OnPauseChanged += HandlePauseChanged;
+        isPausedForSubmenu = MenuBackgroundPause.IsPaused;
 
         if (menuSnackPrefabs == null || menuSnackPrefabs.Length == 0)
         {
@@ -68,12 +72,39 @@ public class MenuRainSpawner : MonoBehaviour
 
         BuildPool();
         StartCoroutine(RainRoutine());
+        if (isPausedForSubmenu)
+        {
+            ApplyPausedVisibility(true);
+        }
     }
 
     private void OnDestroy()
     {
+        MenuBackgroundPause.OnPauseChanged -= HandlePauseChanged;
         ActiveBodies.Clear();
         ActiveSnacks.Clear();
+    }
+
+    private void HandlePauseChanged(bool paused)
+    {
+        isPausedForSubmenu = paused;
+        ApplyPausedVisibility(paused);
+    }
+
+    private void ApplyPausedVisibility(bool paused)
+    {
+        for (int i = 0; i < pool.Count; i++)
+        {
+            if (pool[i] == null) continue;
+            if (i < poolBodies.Count && poolBodies[i] != null)
+            {
+                poolBodies[i].simulated = !paused;
+            }
+            if (i < poolRenderers.Count && poolRenderers[i] != null)
+            {
+                poolRenderers[i].enabled = !paused;
+            }
+        }
     }
 
     private void BuildPool()
@@ -110,6 +141,7 @@ public class MenuRainSpawner : MonoBehaviour
             pool.Add(obj);
             poolBodies.Add(rb);
             poolSnacks.Add(mfs);
+            poolRenderers.Add(obj.GetComponent<SpriteRenderer>());
         }
     }
 
@@ -122,6 +154,12 @@ public class MenuRainSpawner : MonoBehaviour
 
         while (true)
         {
+            if (isPausedForSubmenu || MenuBackgroundPause.IsPaused)
+            {
+                yield return null;
+                continue;
+            }
+
             if (!SpawnSingleFromPool(spawnY))
             {
                 RecycleOldestGroundedSnack();
@@ -228,6 +266,8 @@ public class MenuRainSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (isPausedForSubmenu || MenuBackgroundPause.IsPaused) return;
+
         for (int i = 0; i < pool.Count; i++)
         {
             GameObject obj = pool[i];

@@ -149,6 +149,8 @@ public class MenuEconomyMiniDemo : MonoBehaviour
 
     private void Update()
     {
+        if (MenuBackgroundPause.IsPaused) return;
+
         float dt = Time.unscaledDeltaTime;
         phase += dt;
         float t = Mathf.Repeat(phase, cycleDuration) / Mathf.Max(0.5f, cycleDuration);

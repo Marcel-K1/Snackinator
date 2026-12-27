@@ -19,6 +19,12 @@ public class MenuManager : MonoBehaviour
         {
             m_activePanels.Push(m_firstPanel);
         }
+        MenuBackgroundPause.SetPaused(false);
+    }
+
+    private void OnDestroy()
+    {
+        MenuBackgroundPause.SetPaused(false);
     }
 
     public void SetPlayerName(string playerName)
@@ -85,6 +91,7 @@ public class MenuManager : MonoBehaviour
 
         m_activePanels.Push(next);
         next.gameObject.SetActive(true);
+        MenuBackgroundPause.SetPaused(next != m_firstPanel);
     }
 
     public void Close()
@@ -100,6 +107,7 @@ public class MenuManager : MonoBehaviour
                 DeactivateKnownOverlaySiblings();
                 m_firstPanel.gameObject.SetActive(true);
             }
+            MenuBackgroundPause.SetPaused(false);
             return;
         }
 
@@ -114,6 +122,7 @@ public class MenuManager : MonoBehaviour
         {
             currentPanel.gameObject.SetActive(true);
         }
+        MenuBackgroundPause.SetPaused(currentPanel != m_firstPanel);
     }
 
     public void CloseCurrentOrReturnHome(Transform callerPanel)
@@ -136,6 +145,7 @@ public class MenuManager : MonoBehaviour
         {
             m_firstPanel.gameObject.SetActive(true);
         }
+        MenuBackgroundPause.SetPaused(false);
     }
 
     private void EnsureStackInitialized()

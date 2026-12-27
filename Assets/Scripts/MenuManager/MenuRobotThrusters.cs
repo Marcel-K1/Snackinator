@@ -45,6 +45,8 @@ public class MenuRobotThrusters : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (MenuBackgroundPause.IsPaused) return;
+
         float dt = Time.unscaledDeltaTime;
         float t = Time.unscaledTime;
 

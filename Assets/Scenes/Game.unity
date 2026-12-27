@@ -206,7 +206,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: -5.7275, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -1183,7 +1183,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: -1.1658335, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -1363,9 +1363,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497662
-  m_FalloffIntensity: 0.5
+  m_FalloffIntensity: 0.3
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 5.8
+  m_Intensity: 7.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1391,10 +1391,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 24
-  m_PointLightOuterAngle: 56
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 24.5
+  m_PointLightInnerAngle: 44
+  m_PointLightOuterAngle: 78
+  m_PointLightInnerRadius: 5.5
+  m_PointLightOuterRadius: 30
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1543,9 +1543,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497663
-  m_FalloffIntensity: 0.5
+  m_FalloffIntensity: 0.3
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 5.8
+  m_Intensity: 7.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1571,10 +1571,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 24
-  m_PointLightOuterAngle: 56
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 24.5
+  m_PointLightInnerAngle: 44
+  m_PointLightOuterAngle: 78
+  m_PointLightInnerRadius: 5.5
+  m_PointLightOuterRadius: 30
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1672,16 +1672,16 @@ MonoBehaviour:
   chaserSpeed: 0.42
   chaserCount: 2
   chaserTailWidth: 0.16
-  chaserBoost: 0.42
+  chaserBoost: 0.62
   globalLight2D: {fileID: 1333504744}
   discoLights2D:
   - {fileID: 1025059953}
   - {fileID: 393419874}
-  globalBaseIntensity: 0.62
-  globalEnergyBoost: 0.08
-  spotBaseIntensity: 2.3
+  globalBaseIntensity: 0.78
+  globalEnergyBoost: 0.14
+  spotBaseIntensity: 3.4
   spotEnergyBoost: 1.15
-  beatLightSpike: 2.2
+  beatLightSpike: 0.45
   spotSweepAngle: 5
   spotSweepSpeed: 1.15
   sensitivity: 15
@@ -1693,18 +1693,19 @@ MonoBehaviour:
   beatDecayRate: 2.2
   colorCycleSpeed: 0.24
   colorLerpRate: 2.6
-  minAlpha: 0.62
-  maxAlpha: 0.96
+  minAlpha: 0.82
+  maxAlpha: 1
   widthPulseScale: 0.16
   beatFlashBoost: 0.08
-  ledEmissionBase: 0.88
-  ledEmissionBoost: 0.32
+  ledEmissionBase: 1.55
+  ledEmissionBoost: 0.65
   discoPalette:
-  - {r: 0, g: 0.3019608, b: 1, a: 1}
-  - {r: 0.5529412, g: 0, b: 1, a: 1}
-  - {r: 1, g: 0, b: 0.49803922, a: 1}
-  - {r: 1, g: 0.6901961, b: 0, a: 1}
-  - {r: 1, g: 0.8980392, b: 0, a: 1}
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
 --- !u!4 &168722285
 Transform:
   m_ObjectHideFlags: 0
@@ -1921,7 +1922,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.653749, y: 14.8, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -1961,8 +1962,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -170, y: -14}
-  m_SizeDelta: {x: 150, y: 44}
+  m_AnchoredPosition: {x: -64, y: -15}
+  m_SizeDelta: {x: 224, y: 46}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &188629486
 MonoBehaviour:
@@ -2874,6 +2875,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
@@ -2886,6 +2890,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.16
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -3171,6 +3183,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -3183,6 +3198,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -3205,7 +3228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &318321446
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3714,8 +3737,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -355, y: 32}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -332, y: 31}
+  m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &341840873
 MonoBehaviour:
@@ -4057,7 +4080,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.57125044, y: 14.8, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -4318,9 +4341,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497666
-  m_FalloffIntensity: 0.55
+  m_FalloffIntensity: 0.35
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 3.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -4346,10 +4369,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 46
-  m_PointLightOuterAngle: 96
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 18
+  m_PointLightInnerAngle: 44
+  m_PointLightOuterAngle: 82
+  m_PointLightInnerRadius: 3.5
+  m_PointLightOuterRadius: 24
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -5888,8 +5911,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -152, y: 32}
-  m_SizeDelta: {x: 140, y: 30}
+  m_AnchoredPosition: {x: -44, y: 31}
+  m_SizeDelta: {x: 150, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &517042387
 MonoBehaviour:
@@ -6201,7 +6224,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.57125044, y: -12.57, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -6432,7 +6455,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: 3.395833, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -6524,7 +6547,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: -5.7275, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -7003,7 +7026,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.1837506, y: 14.8, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -7365,7 +7388,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.0412498, y: -12.57, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -7405,8 +7428,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -220, y: 32}
-  m_SizeDelta: {x: 32, y: 32}
+  m_AnchoredPosition: {x: -122, y: 31}
+  m_SizeDelta: {x: 34, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &678577834
 MonoBehaviour:
@@ -7925,7 +7948,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: 7.9574995, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -8747,7 +8770,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: -10.289166, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -9348,7 +9371,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 30946e395bbbf6b12983d8a1d95e780d, type: 2}
+  - {fileID: 2100000, guid: ad7c002b7e3f3a271b38fd45614d2c25, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11734,9 +11757,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497665
-  m_FalloffIntensity: 0.55
+  m_FalloffIntensity: 0.35
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 2.5
+  m_Intensity: 3.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -11762,10 +11785,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 46
-  m_PointLightOuterAngle: 96
-  m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 18
+  m_PointLightInnerAngle: 44
+  m_PointLightOuterAngle: 82
+  m_PointLightInnerRadius: 3.5
+  m_PointLightOuterRadius: 24
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -12090,6 +12113,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
@@ -12102,6 +12128,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.16
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -14028,8 +14062,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 22, y: -44}
-  m_SizeDelta: {x: 220, y: 28}
+  m_AnchoredPosition: {x: 222, y: -35}
+  m_SizeDelta: {x: 240, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1171010082
 GameObject:
@@ -14496,7 +14530,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: -10.289166, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -15785,8 +15819,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497664
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.14, g: 0.16, b: 0.32, a: 1}
-  m_Intensity: 0.62
+  m_Color: {r: 0.6, g: 0.66, b: 0.88, a: 1}
+  m_Intensity: 0.78
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -15893,6 +15927,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -15905,6 +15942,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -16027,8 +16072,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -375, y: 2}
-  m_SizeDelta: {x: 196, y: 98}
+  m_AnchoredPosition: {x: -350, y: 0}
+  m_SizeDelta: {x: 272, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1339604435
 MonoBehaviour:
@@ -16525,8 +16570,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 22, y: -6}
-  m_SizeDelta: {x: 210, y: 50}
+  m_AnchoredPosition: {x: 222, y: -2}
+  m_SizeDelta: {x: 240, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1375732310
 MonoBehaviour:
@@ -16898,7 +16943,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: 3.395833, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -17085,6 +17130,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -17097,6 +17145,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -18042,7 +18098,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -8.653749, y: -12.57, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -18523,6 +18579,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -18535,6 +18594,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -18683,8 +18750,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -175, y: 2}
-  m_SizeDelta: {x: 180, y: 98}
+  m_AnchoredPosition: {x: -64, y: 0}
+  m_SizeDelta: {x: 260, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1624054160
 MonoBehaviour:
@@ -18775,8 +18842,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 24, y: 2}
-  m_SizeDelta: {x: 200, y: 98}
+  m_AnchoredPosition: {x: 222, y: 0}
+  m_SizeDelta: {x: 272, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1639998771
 MonoBehaviour:
@@ -19011,7 +19078,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 436, y: 0}
-  m_SizeDelta: {x: 96, y: 88}
+  m_SizeDelta: {x: 108, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1647379775
 MonoBehaviour:
@@ -19152,6 +19219,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -19164,6 +19234,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -19255,7 +19333,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.1837506, y: -12.57, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -19434,7 +19512,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -78, y: 35}
+  m_AnchoredPosition: {x: 142, y: 33}
   m_SizeDelta: {x: 34, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1701039638
@@ -19956,8 +20034,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -373, y: -14}
-  m_SizeDelta: {x: 180, y: 52}
+  m_AnchoredPosition: {x: -350, y: -15}
+  m_SizeDelta: {x: 240, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1736762908
 MonoBehaviour:
@@ -20147,7 +20225,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.0412498, y: 14.8, z: 0}
-  m_LocalScale: {x: 0.9282227, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.9282227, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -20682,7 +20760,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: -1.1658335, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -20962,6 +21040,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -20974,6 +21055,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -21524,13 +21613,24 @@ MonoBehaviour:
   perspectiveConvergeX: 0.24
   startBrightness: 0.62
   previewSortingOrder: 3
+  popOutDuration: 0.24
+  popOutScaleOvershoot: 1.22
+  queuedInnerAlpha: 0.14
+  outlineWidthPx: 3.2
+  outlineGlowBoost: 1.95
+  shelfGrayscaleMaterial: {fileID: 2100000, guid: 62eb3b1154ac8c866bef3e16165aa49f, type: 2}
+  bonusOutlineColor: {r: 0.235, g: 0.902, b: 0.478, a: 1}
+  hazardOutlineColor: {r: 1, g: 0.161, b: 0.29, a: 1}
+  regularOutlinePalette:
+  - {r: 0, g: 0.4, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
   frontTeeterThreshold: 0.78
   frontTeeterAngleDeg: 5.5
   highValueThreshold: 10
   highValueScalePulse: 1.08
-  shelfGrayscaleMaterial: {fileID: 2100000, guid: 62eb3b1154ac8c866bef3e16165aa49f, type: 2}
-  queuedDesaturation: 0.92
-  queuedBrightness: 0.72
   dimPreviewGlowWhileQueued: 1
 --- !u!4 &1902725679
 Transform:
@@ -22092,7 +22192,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 7.49, y: 12.519166, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -22816,6 +22916,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -22828,6 +22931,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -23460,8 +23571,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -432, y: 32}
-  m_SizeDelta: {x: 32, y: 32}
+  m_AnchoredPosition: {x: -418, y: 31}
+  m_SizeDelta: {x: 34, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2038916583
 MonoBehaviour:
@@ -24048,7 +24159,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: 7.9574995, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}
@@ -24228,8 +24339,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 22, y: 34}
-  m_SizeDelta: {x: 180, y: 28}
+  m_AnchoredPosition: {x: 232, y: 33}
+  m_SizeDelta: {x: 170, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2112929305
 MonoBehaviour:
@@ -24383,15 +24494,15 @@ MonoBehaviour:
   leftSpotColor: {r: 1, g: 0.6901961, b: 0, a: 1}
   rightSpotColor: {r: 0.5529412, g: 0, b: 1, a: 1}
   hazardGlowColor: {r: 1, g: 0.18, b: 0.333, a: 1}
-  glowMinAlpha: 0.4
-  glowMaxAlpha: 0.92
+  glowMinAlpha: 0.56
+  glowMaxAlpha: 0.98
   catchGlowSpike: 0.48
   musicGlowWeight: 0.45
-  glowEmissionBase: 1.6
+  glowEmissionBase: 1.45
   leftTipLight2D: {fileID: 126449561}
   rightTipLight2D: {fileID: 144108279}
-  tipSpotBaseIntensity: 5.8
-  tipSpotBeatBoost: 2
+  tipSpotBaseIntensity: 7.4
+  tipSpotBeatBoost: 2.4
   aimSmoothSpeed: 7.5
   leftMinWorldAngle: -88
   leftMaxWorldAngle: -14
@@ -24668,7 +24779,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -10.96, y: 12.519166, z: 0}
-  m_LocalScale: {x: 0.91829425, y: 0.92, z: 1}
+  m_LocalScale: {x: 0.91829425, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 168722285}

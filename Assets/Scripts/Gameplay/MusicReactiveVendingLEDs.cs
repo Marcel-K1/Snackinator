@@ -22,13 +22,13 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [Header("URP 2D Vending Lights (Mobile Budget <= 6 incl. 2 Arm Tips)")]
     [SerializeField] private Light2D globalLight2D;
     [SerializeField] private Light2D[] discoLights2D;
-    [SerializeField] private float globalBaseIntensity = 0.52f;
-    [SerializeField] private float globalEnergyBoost = 0.10f;
-    [SerializeField] private float spotBaseIntensity = 2.3f;
-    [SerializeField] private float spotEnergyBoost = 1.0f;
-    [SerializeField] private float beatLightSpike = 0.38f;
-    [SerializeField] private float spotSweepAngle = 7.5f;
-    [SerializeField] private float spotSweepSpeed = 0.38f;
+    [SerializeField] private float globalBaseIntensity = 0.78f;
+    [SerializeField] private float globalEnergyBoost = 0.14f;
+    [SerializeField] private float spotBaseIntensity = 3.4f;
+    [SerializeField] private float spotEnergyBoost = 1.15f;
+    [SerializeField] private float beatLightSpike = 0.45f;
+    [SerializeField] private float spotSweepAngle = 9.0f;
+    [SerializeField] private float spotSweepSpeed = 0.40f;
 
     [Header("Reactivity & Beat Detection (Calm, Zero Strobe)")]
     [SerializeField] private float sensitivity = 10f;
@@ -41,22 +41,23 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [SerializeField] private float colorCycleSpeed = 0.08f;
     [SerializeField] private float colorLerpRate = 2.6f;
 
-    [Header("Brightness & Emission (Thick Bold LED Tubes)")]
-    [SerializeField] private float minAlpha = 0.62f;
-    [SerializeField] private float maxAlpha = 0.96f;
-    [SerializeField] private float widthPulseScale = 0.12f;
-    [SerializeField] private float beatFlashBoost = 0.08f;
-    [SerializeField] private float ledEmissionBase = 0.88f;
-    [SerializeField] private float ledEmissionBoost = 0.32f;
+    [Header("Brightness & Emission (Thick Vivid Neon LED Tubes)")]
+    [SerializeField] private float minAlpha = 0.82f;
+    [SerializeField] private float maxAlpha = 1.00f;
+    [SerializeField] private float widthPulseScale = 0.15f;
+    [SerializeField] private float beatFlashBoost = 0.12f;
+    [SerializeField] private float ledEmissionBase = 1.55f;
+    [SerializeField] private float ledEmissionBoost = 0.65f;
 
     [Header("Hybrid 80s Outrun + Cobalt Palette (NO generic turquoise)")]
     [SerializeField] private Color[] discoPalette =
     {
         new Color(0.000f, 0.302f, 1.000f, 1f), // Laser Cobalt #004DFF
-        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet #8D00FF
         new Color(1.000f, 0.000f, 0.498f, 1f), // Sunset Magenta #FF007F
-        new Color(1.000f, 0.690f, 0.000f, 1f), // Amber Glow #FFB000
         new Color(1.000f, 0.898f, 0.000f, 1f), // Sun Gold #FFE500
+        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet #8D00FF
+        new Color(1.000f, 0.239f, 0.353f, 1f), // Coral Neon #FF3D5A
+        new Color(1.000f, 0.690f, 0.000f, 1f), // Amber Glow #FFB000
     };
 
     private static readonly int EmissionBoostId = Shader.PropertyToID("_EmissionBoost");
@@ -295,8 +296,8 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 float bandVal = (i <= 1) ? smoothedTreble : (i == 2 ? smoothedMid : smoothedBass);
                 float cascade = 0.5f + 0.5f * Mathf.Sin((i * 0.90f) - t * 2.8f * speedMult);
                 Color col = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + i * 0.18f, 1f));
-                col = Color.Lerp(col, Color.white, cascade * 0.08f + beatFlash * 0.06f);
-                col.a = Mathf.Clamp01(0.38f + bandVal * 0.30f + cascade * 0.22f + beatFlash * 0.08f);
+                col = Color.Lerp(col, Color.white, cascade * 0.14f + beatFlash * 0.10f);
+                col.a = Mathf.Clamp01(0.58f + bandVal * 0.28f + cascade * 0.20f + beatFlash * 0.10f);
                 sr.color = col;
                 sr.SetPropertyBlock(ledMpb);
             }

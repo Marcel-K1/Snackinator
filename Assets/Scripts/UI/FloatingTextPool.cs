@@ -179,6 +179,18 @@ public class FloatingTextPool : MonoBehaviour
         }
     }
 
+    public void HideAllActive()
+    {
+        for (int i = 0; i < pool.Count; i++)
+        {
+            if (pool[i] != null && pool[i].active)
+            {
+                pool[i].active = false;
+                if (pool[i].go != null) pool[i].go.SetActive(false);
+            }
+        }
+    }
+
     private PopupItem GetInactive()
     {
         for (int i = 0; i < pool.Count; i++)

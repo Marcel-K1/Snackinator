@@ -96,6 +96,7 @@ public class ShopAndMetaUI : MonoBehaviour
         UINeonButtonStyle.ResetFocusState();
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         if (shopPanel != null) shopPanel.SetActive(true);
+        MenuBackgroundPause.SetPaused(true);
         RefreshAll();
     }
 
@@ -103,6 +104,7 @@ public class ShopAndMetaUI : MonoBehaviour
     {
         UINeonButtonStyle.ResetFocusState();
         if (shopPanel != null) shopPanel.SetActive(false);
+        MenuBackgroundPause.RefreshFromCanvas(shopPanel != null ? shopPanel.transform.parent : null);
         RefreshAll();
     }
 
@@ -111,6 +113,7 @@ public class ShopAndMetaUI : MonoBehaviour
         UINeonButtonStyle.ResetFocusState();
         if (shopPanel != null) shopPanel.SetActive(false);
         if (leaderboardPanel != null) leaderboardPanel.SetActive(true);
+        MenuBackgroundPause.SetPaused(true);
         ApplyRekordeTab(activeRekordeTab);
         RefreshAll();
     }
@@ -119,6 +122,7 @@ public class ShopAndMetaUI : MonoBehaviour
     {
         UINeonButtonStyle.ResetFocusState();
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        MenuBackgroundPause.RefreshFromCanvas(leaderboardPanel != null ? leaderboardPanel.transform.parent : null);
         RefreshAll();
     }
 
@@ -139,9 +143,15 @@ public class ShopAndMetaUI : MonoBehaviour
             {
                 if (tabButtonBackgrounds[i] != null)
                 {
-                    Color col = (i == activeRekordeTab) ? activeAccent : secondaryFill;
-                    if (tabButtonBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs)) bs.SetBaseFillColor(col);
-                    else tabButtonBackgrounds[i].color = col;
+                    bool isActive = (i == activeRekordeTab);
+                    if (tabButtonBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs))
+                    {
+                        bs.SetSelectedState(isActive);
+                    }
+                    else
+                    {
+                        tabButtonBackgrounds[i].color = isActive ? activeAccent : secondaryFill;
+                    }
                 }
             }
         }
@@ -246,9 +256,14 @@ public class ShopAndMetaUI : MonoBehaviour
 
             if (difficultyBackgrounds != null && i < difficultyBackgrounds.Length && difficultyBackgrounds[i] != null)
             {
-                Color col = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
-                if (difficultyBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs)) bs.SetBaseFillColor(col);
-                else difficultyBackgrounds[i].color = col;
+                if (difficultyBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs))
+                {
+                    bs.SetSelectedState(unlocked && active);
+                }
+                else
+                {
+                    difficultyBackgrounds[i].color = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
+                }
             }
 
             if (difficultyButtons != null && i < difficultyButtons.Length && difficultyButtons[i] != null)

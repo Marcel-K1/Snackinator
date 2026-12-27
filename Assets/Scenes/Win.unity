@@ -1361,6 +1361,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -1373,6 +1376,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -2857,6 +2868,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -2869,6 +2883,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -4015,6 +4037,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -4027,6 +4052,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -4169,6 +4202,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
@@ -4181,6 +4217,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.16
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -6813,6 +6857,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -6825,6 +6872,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -7362,6 +7417,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
@@ -7374,6 +7432,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.16
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -9521,7 +9587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.043, g: 0.063, b: 0.141, a: 0.94}
+  m_Color: {r: 0.043137256, g: 0.050980393, b: 0.101960786, a: 0.9607843}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9558,8 +9624,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 1, g: 0.72, b: 0.18, a: 0.78}
-  m_EffectDistance: {x: 2.5, y: -2.5}
+  m_EffectColor: {r: 0.28, g: 0.34, b: 0.72, a: 0.78}
+  m_EffectDistance: {x: 3, y: -3}
   m_UseGraphicAlpha: 1
 --- !u!1 &1628587177
 GameObject:
@@ -11923,6 +11989,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -11935,6 +12004,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -14066,6 +14143,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -14078,6 +14158,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -14253,6 +14341,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -14265,6 +14356,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -14983,6 +15082,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 1
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -14995,6 +15097,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -16026,6 +16136,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
+  isSelectedState: 0
+  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -16038,6 +16151,14 @@ MonoBehaviour:
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
   dimmedLabelAlpha: 0.68
+  useRandomAccentOutline: 1
+  randomAccentPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 1, g: 0, b: 0.498, a: 1}
+  - {r: 1, g: 0.69, b: 0, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.898, b: 0, a: 1}
+  - {r: 1, g: 0.239, b: 0.353, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14

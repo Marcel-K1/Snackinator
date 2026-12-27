@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class SnackShelfVisuals : MonoBehaviour
 {
+    public enum ShelfPreviewPhase
+    {
+        Advancing,
+        PoppingOut
+    }
+
     [Header("Calibrated Shelf Columns (World X)")]
     [SerializeField] private float[] columnXs = { -7.85f, -1.70f, 4.45f };
 
@@ -11,38 +17,59 @@ public class SnackShelfVisuals : MonoBehaviour
     [SerializeField] private float[] shelfYs = { 13.55f, 8.55f, 3.45f, -1.60f, -6.70f };
     [SerializeField] private float globalShelfYOffset = 0f;
 
-    [Header("Advancing Snack Animation (Visible Early -> Perspective Rail Glide -> Drop)")]
+    [Header("Advancing Hologram Snack Animation (Visible Early -> Perspective Rail Glide)")]
     [Min(0.4f)] [SerializeField] private float advanceDuration = 1.65f;
-    [Range(0.2f, 0.85f)] [SerializeField] private float startScaleFactor = 0.46f;
+    [Range(0.2f, 0.85f)] [SerializeField] private float startScaleFactor = 0.48f;
     [SerializeField] private Vector2 startOffset = new Vector2(0f, 0.68f);
     [SerializeField] private float perspectiveConvergeX = 0.24f;
-    [Range(0.2f, 1f)] [SerializeField] private float startBrightness = 0.62f;
+    [Range(0.2f, 1f)] [SerializeField] private float startBrightness = 0.85f;
     [SerializeField] private int previewSortingOrder = 3;
 
-    [Header("Front-Edge Telegraph (Crisp Immediate Drop At Edge)")]
-    [Range(0.75f, 0.98f)] [SerializeField] private float frontTeeterThreshold = 0.90f;
-    [SerializeField] private float frontTeeterAngleDeg = 3.5f;
-    [SerializeField] private float highValueThreshold = 10f;
-    [SerializeField] private float highValueScalePulse = 1.07f;
-
-    [Header("Queued Grayscale State (Full Vibrant Color On Drop)")]
+    [Header("Pop-Out Fill Animation (Transparent Neon Outline -> Full Texture -> Drop)")]
+    [Min(0.10f)] [SerializeField] private float popOutDuration = 0.24f;
+    [Range(1.05f, 1.45f)] [SerializeField] private float popOutScaleOvershoot = 1.22f;
+    [Range(0.02f, 0.45f)] [SerializeField] private float queuedInnerAlpha = 0.14f;
+    [Range(1.0f, 6.0f)] [SerializeField] private float outlineWidthPx = 3.2f;
+    [Range(1.0f, 3.2f)] [SerializeField] private float outlineGlowBoost = 1.95f;
     [SerializeField] private Material shelfGrayscaleMaterial;
-    [Range(0f, 1f)] [SerializeField] private float queuedDesaturation = 0.92f;
-    [Range(0.3f, 1f)] [SerializeField] private float queuedBrightness = 0.72f;
-    [SerializeField] private bool dimPreviewGlowWhileQueued = true;
+    [SerializeField] private Color bonusOutlineColor = new Color(0.235f, 0.902f, 0.478f, 1f);  // #3CE67A Semantic Green
+    [SerializeField] private Color hazardOutlineColor = new Color(1.000f, 0.161f, 0.290f, 1f); // #FF294A Signal Red
+    [SerializeField] private Color[] regularOutlinePalette =
+    {
+        new Color(0.000f, 0.400f, 1.000f, 1f), // Laser Cobalt
+        new Color(1.000f, 0.000f, 0.498f, 1f), // Sunset Magenta
+        new Color(1.000f, 0.690f, 0.000f, 1f), // Amber Glow
+        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet
+        new Color(1.000f, 0.898f, 0.000f, 1f), // Sun Gold
+    };
+
+    [Header("Front-Edge Telegraph")]
+    [Range(0.75f, 0.98f)] [SerializeField] private float frontTeeterThreshold = 0.88f;
+    [SerializeField] private float frontTeeterAngleDeg = 4.0f;
+    [SerializeField] private float highValueThreshold = 10f;
+    [SerializeField] private float highValueScalePulse = 1.08f;
+    [SerializeField] private bool dimPreviewGlowWhileQueued = false;
 
     private static readonly int DesatId = Shader.PropertyToID("_Desaturate");
     private static readonly int BrightId = Shader.PropertyToID("_Brightness");
+    private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
+    private static readonly int OutlineWidthId = Shader.PropertyToID("_OutlineWidth");
+    private static readonly int OutlineGlowId = Shader.PropertyToID("_OutlineGlow");
+    private static readonly int InnerAlphaId = Shader.PropertyToID("_InnerAlpha");
+    private static readonly int FillProgressId = Shader.PropertyToID("_FillProgress");
 
     private class AdvancingItem
     {
         public int slotKey;
+        public ShelfPreviewPhase phase;
         public float x;
         public float targetY;
         public float elapsed;
         public float duration;
+        public float popElapsed;
         public Vector3 targetScale;
         public Color baseTint;
+        public Color outlineColor;
         public bool isHighlighted;
         public GameObject obj;
         public SpriteRenderer sr;
@@ -54,10 +81,29 @@ public class SnackShelfVisuals : MonoBehaviour
     private readonly List<AdvancingItem> activeItems = new List<AdvancingItem>();
     private readonly HashSet<int> occupiedSlots = new HashSet<int>();
     private readonly Stack<GameObject> previewPool = new Stack<GameObject>();
+    private MaterialPropertyBlock mpb;
 
     public float[] ColumnXs => columnXs;
     public float[] ShelfYs => shelfYs;
+    public float PopOutDuration => popOutDuration;
     public int ActiveAdvanceCount => activeItems.Count;
+    public int ActivePopOutCount
+    {
+        get
+        {
+            int count = 0;
+            for (int i = 0; i < activeItems.Count; i++)
+            {
+                if (activeItems[i] != null && activeItems[i].phase == ShelfPreviewPhase.PoppingOut) count++;
+            }
+            return count;
+        }
+    }
+
+    private void Awake()
+    {
+        mpb = new MaterialPropertyBlock();
+    }
 
     public float SnapToNearestShelfY(float rawY)
     {
@@ -154,16 +200,7 @@ public class SnackShelfVisuals : MonoBehaviour
         sr.sprite = prefabSr.sprite;
         sr.sortingLayerName = prefabSr.sortingLayerName;
         sr.sortingOrder = previewSortingOrder;
-        if (shelfGrayscaleMaterial != null)
-        {
-            shelfGrayscaleMaterial.SetFloat(DesatId, queuedDesaturation);
-            shelfGrayscaleMaterial.SetFloat(BrightId, queuedBrightness);
-            sr.sharedMaterial = shelfGrayscaleMaterial;
-        }
-        else
-        {
-            sr.sharedMaterial = prefabSr.sharedMaterial;
-        }
+        sr.sharedMaterial = shelfGrayscaleMaterial != null ? shelfGrayscaleMaterial : prefabSr.sharedMaterial;
 
         Transform glowChild = go.transform.Find("PreviewGlow");
         SpriteRenderer glowSr = null;
@@ -194,16 +231,20 @@ public class SnackShelfVisuals : MonoBehaviour
         }
 
         bool highlight = config.points >= highValueThreshold || config.itemType != SnackItemType.Regular || config.IsHazardItem;
+        Color outlineCol = PickOutlineColor(config);
 
         var item = new AdvancingItem
         {
             slotKey = slotKey,
+            phase = ShelfPreviewPhase.Advancing,
             x = x,
             targetY = targetY,
             elapsed = 0f,
             duration = Mathf.Max(0.4f, customDuration > 0f ? customDuration : advanceDuration),
+            popElapsed = 0f,
             targetScale = config.prefab.transform.localScale * Mathf.Clamp(scaleMultiplier, 0.4f, 2.0f),
             baseTint = variantTint,
+            outlineColor = outlineCol,
             isHighlighted = highlight,
             obj = go,
             sr = sr,
@@ -216,8 +257,19 @@ public class SnackShelfVisuals : MonoBehaviour
         activeItems.Add(item);
         go.transform.rotation = Quaternion.identity;
         go.SetActive(true);
-        ApplyItemProgress(item, 0f, 0f);
+        ApplyItemProgress(item, 0f, 0f, 0f);
         return true;
+    }
+
+    private Color PickOutlineColor(SnackConfig config)
+    {
+        if (config.IsHazardItem || config.IsMalusItem) return hazardOutlineColor;
+        if (config.itemType != SnackItemType.Regular) return bonusOutlineColor;
+        if (regularOutlinePalette != null && regularOutlinePalette.Length > 0)
+        {
+            return regularOutlinePalette[UnityEngine.Random.Range(0, regularOutlinePalette.Length)];
+        }
+        return new Color(0.0f, 0.45f, 1.0f, 1f);
     }
 
     private void Update()
@@ -235,75 +287,93 @@ public class SnackShelfVisuals : MonoBehaviour
                 continue;
             }
 
-            item.elapsed += dt;
-            float rawT = Mathf.Clamp01(item.elapsed / item.duration);
-            // Crisp steady rail advance with slight acceleration right off the front lip — NO lingering!
-            float eased = Mathf.Pow(rawT, 1.15f);
-            ApplyItemProgress(item, rawT, eased);
-
-            // Instant unambiguous drop the very frame the snack arrives at the front edge!
-            if (rawT >= 1f)
+            if (item.phase == ShelfPreviewPhase.Advancing)
             {
-                float fx = item.x;
-                float fy = item.targetY;
-                Action<float, float> cb = item.onComplete;
+                item.elapsed += dt;
+                float rawT = Mathf.Clamp01(item.elapsed / item.duration);
+                float eased = Mathf.Pow(rawT, 1.15f);
+                ApplyItemProgress(item, rawT, eased, 0f);
 
-                occupiedSlots.Remove(item.slotKey);
-                activeItems.RemoveAt(i);
-                ReturnToPool(item.obj);
+                if (rawT >= 1f)
+                {
+                    item.phase = ShelfPreviewPhase.PoppingOut;
+                    item.popElapsed = 0f;
+                }
+            }
+            else
+            {
+                item.popElapsed += dt;
+                float popT = Mathf.Clamp01(item.popElapsed / Mathf.Max(0.06f, popOutDuration));
+                ApplyItemProgress(item, 1f, 1f, popT);
 
-                cb?.Invoke(fx, fy);
+                // Release real falling Snack ONLY once the Pop-Out texture fill completes!
+                if (popT >= 1f)
+                {
+                    float fx = item.x;
+                    float fy = item.targetY;
+                    Action<float, float> cb = item.onComplete;
+
+                    occupiedSlots.Remove(item.slotKey);
+                    activeItems.RemoveAt(i);
+                    ReturnToPool(item.obj);
+
+                    cb?.Invoke(fx, fy);
+                }
             }
         }
     }
 
-    private void ApplyItemProgress(AdvancingItem item, float rawT, float eased)
+    private void ApplyItemProgress(AdvancingItem item, float rawT, float eased, float popT)
     {
-        // Perspective rail convergence: outer columns start slightly angled toward central vanishing X
+        if (mpb == null) mpb = new MaterialPropertyBlock();
+
+        // Perspective rail convergence
         float vanishX = (columnXs != null && columnXs.Length >= 2) ? (columnXs[0] + columnXs[columnXs.Length - 1]) * 0.5f : -1.70f;
         float railBackShiftX = (vanishX - item.x) * perspectiveConvergeX * 0.22f;
         float posX = item.x + Mathf.Lerp(startOffset.x + railBackShiftX, 0f, eased);
         float posY = item.targetY + Mathf.Lerp(startOffset.y, 0f, eased);
+        if (item.phase == ShelfPreviewPhase.PoppingOut)
+        {
+            // Tiny anticipation hop forward during Pop-Out fill!
+            posY += Mathf.Sin(popT * Mathf.PI) * 0.26f;
+        }
         item.obj.transform.position = new Vector3(posX, posY, 0f);
 
         float scaleF = Mathf.Lerp(startScaleFactor, 1f, eased);
         float angleZ = 0f;
 
-        if (rawT >= frontTeeterThreshold)
+        if (item.phase == ShelfPreviewPhase.Advancing && rawT >= frontTeeterThreshold)
         {
             float teeterT = (rawT - frontTeeterThreshold) / Mathf.Max(0.01f, 1f - frontTeeterThreshold);
             angleZ = Mathf.Sin(teeterT * Mathf.PI * 3.5f) * frontTeeterAngleDeg * teeterT;
             scaleF *= Mathf.Lerp(1f, item.isHighlighted ? highValueScalePulse : 1.05f, teeterT);
         }
+        else if (item.phase == ShelfPreviewPhase.PoppingOut)
+        {
+            float punch = Mathf.Sin(popT * Mathf.PI);
+            scaleF *= Mathf.Lerp(1f, popOutScaleOvershoot, punch);
+        }
 
         item.obj.transform.localScale = item.targetScale * scaleF;
         item.obj.transform.localEulerAngles = new Vector3(0f, 0f, angleZ);
 
-        float br = Mathf.Lerp(item.isHighlighted ? Mathf.Min(1f, startBrightness + 0.10f) : startBrightness, 1f, eased);
-        float alpha = Mathf.Lerp(item.isHighlighted ? 0.80f : 0.72f, 1f, eased);
-        // While queued in the shelf before dropping, stay clearly grayed-out/desaturated!
-        if (shelfGrayscaleMaterial != null)
-        {
-            item.sr.color = new Color(br, br, br, alpha);
-        }
-        else
-        {
-            float gray = (item.baseTint.r * 0.299f + item.baseTint.g * 0.587f + item.baseTint.b * 0.114f) * br;
-            item.sr.color = new Color(gray, gray, gray, alpha);
-        }
+        // Apply Transparent Neon-Outline -> Rising Full-Texture Fill via cached MPB
+        item.sr.color = new Color(item.baseTint.r, item.baseTint.g, item.baseTint.b, 1f);
+        mpb.SetFloat(DesatId, 0f);
+        mpb.SetFloat(BrightId, Mathf.Lerp(startBrightness, 1.08f, popT));
+        mpb.SetColor(OutlineColorId, item.outlineColor);
+        mpb.SetFloat(OutlineWidthId, outlineWidthPx);
+        mpb.SetFloat(OutlineGlowId, outlineGlowBoost + Mathf.Sin(popT * Mathf.PI) * 0.9f);
+        mpb.SetFloat(InnerAlphaId, queuedInnerAlpha);
+        mpb.SetFloat(FillProgressId, item.phase == ShelfPreviewPhase.PoppingOut ? popT : 0f);
+        item.sr.SetPropertyBlock(mpb);
 
         if (item.glowSr != null && item.glowSr.gameObject.activeSelf)
         {
-            if (dimPreviewGlowWhileQueued)
-            {
-                item.glowSr.color = new Color(0.68f, 0.72f, 0.78f, item.glowColor.a * Mathf.Lerp(0.18f, 0.34f, eased));
-            }
-            else
-            {
-                Color gc = item.glowColor;
-                gc.a = item.glowColor.a * Mathf.Lerp(0.55f, 1.0f, eased);
-                item.glowSr.color = gc;
-            }
+            Color gc = item.glowColor;
+            float baseGlowA = dimPreviewGlowWhileQueued ? 0.25f : 0.45f;
+            gc.a = item.glowColor.a * (item.phase == ShelfPreviewPhase.PoppingOut ? Mathf.Lerp(baseGlowA, 1.0f, popT) : Mathf.Lerp(baseGlowA * 0.7f, baseGlowA * 1.3f, eased));
+            item.glowSr.color = gc;
         }
     }
 

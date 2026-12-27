@@ -561,4 +561,117 @@ public class PipelineV5VerificationTests
         var lights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
         Assert.LessOrEqual(lights.Length, 5, "MainMenu Light2D budget exceeded (night sky must add 0 extra Light2Ds).");
     }
+
+    [Test]
+    public void V13_MenuBackgroundPause_PausesAndResumesOnSubmenus()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var canvas = GameObject.Find("Canvas");
+        var mm = canvas.GetComponent<MenuManager>();
+        var opt = canvas.transform.Find("OptionsMenu");
+        var optComp = opt.GetComponent<OptionMenu>();
+        var shopUi = Object.FindAnyObjectByType<ShopAndMetaUI>();
+
+        try
+        {
+            MenuBackgroundPause.SetPaused(false);
+            mm.ShowNext(opt);
+            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening OptionsMenu MUST pause MainMenu background.");
+
+            optComp.OpenItemGuide();
+            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening ItemGuide MUST keep background paused.");
+
+            canvas.transform.Find("ItemGuidePanel").GetComponent<ItemGuidePanelUI>().Close();
+            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Returning to OptionsMenu MUST keep background paused.");
+
+            optComp.CloseSettings();
+            Assert.IsFalse(MenuBackgroundPause.IsPaused, "Closing OptionsMenu back to MainMenu MUST resume background.");
+
+            if (shopUi != null)
+            {
+                shopUi.OpenShop();
+                Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening Shop MUST pause background.");
+                shopUi.CloseShop();
+                Assert.IsFalse(MenuBackgroundPause.IsPaused, "Closing Shop MUST resume background.");
+            }
+        }
+        finally
+        {
+            MenuBackgroundPause.SetPaused(false);
+        }
+    }
+
+    [Test]
+    public void V13_DifficultyOutlines_And_RandomAccentColors_WorkCleanly()
+    {
+        UINeonButtonStyle.ResetFocusState();
+        var go = new GameObject("DiffTest", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        try
+        {
+            var st = go.GetComponent<UINeonButtonStyle>();
+            st.SetHighlightOutlineByDefault(false);
+            st.SetSelectedState(true);
+            Assert.IsTrue(st.IsSelectedState, "Difficulty button active marker must persist.");
+            Assert.IsFalse(st.IsOutlineLitNow, "Active marker uses Amber inner outline, not hover neon rim.");
+
+            st.OnPointerEnter(null);
+            Color c1 = st.CurrentAccentColor;
+            Assert.IsTrue(st.IsOutlineLitNow, "Hover rim must turn on during hover.");
+            st.OnPointerExit(null);
+            Assert.IsTrue(st.IsSelectedState, "Active marker must remain intact after hover exit.");
+
+            st.OnPointerEnter(null);
+            Color c2 = st.CurrentAccentColor;
+            Assert.AreNotEqual(c1, c2, "Consecutive hovers must pick a fresh random Hybrid accent color.");
+        }
+        finally
+        {
+            UINeonButtonStyle.ResetFocusState();
+            Object.DestroyImmediate(go);
+        }
+    }
+
+    [Test]
+    public void V13_MenuSnackScaleCapped_And_GameTopHudHasNoEmptyCoinsPod()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var mrs = Object.FindAnyObjectByType<MenuRainSpawner>();
+        Assert.IsNotNull(mrs);
+        Assert.LessOrEqual(mrs.MaxScaleMultiplier, 1.0f, "MainMenu snack max scale must be tightly capped (<= 1.0).");
+        Assert.LessOrEqual(Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude).Length, 5);
+
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var coinsPod = GameObject.Find("Canvas/SafeAreaPanel/LevelManager/TopHudBar/HudPod_Coins");
+        Assert.IsTrue(coinsPod == null || !coinsPod.activeSelf, "Empty HudPod_Coins placeholder must be hidden/removed.");
+
+        var bg = GameObject.Find("Background")?.GetComponent<SpriteRenderer>();
+        Assert.IsNotNull(bg);
+        Assert.AreEqual("VendingMachineLit_M", bg.sharedMaterial.name, "Vending machine must use VendingMachineLit_M for clear visibility.");
+
+        var lights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        Assert.LessOrEqual(lights.Length, 6, "Game Light2D budget exceeded.");
+        foreach (var l in lights)
+        {
+            if (l.name == "LeftArmTipLight2D" || l.name == "RightArmTipLight2D")
+            {
+                Assert.GreaterOrEqual(l.pointLightOuterAngle, 70f, $"{l.name} spotlight cone must be wide.");
+                Assert.GreaterOrEqual(l.pointLightInnerRadius, 4f, $"{l.name} spotlight inner radius must be bright & broad.");
+            }
+        }
+    }
+
+    [Test]
+    public void V13_PopOutNeonOutlineShader_And_ShelfVisuals_Configured()
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/SnackShelfGrayscale_M.mat");
+        Assert.IsNotNull(mat);
+        Assert.IsTrue(mat.HasProperty("_FillProgress"), "Shader must expose _FillProgress for Pop-Out animation.");
+        Assert.IsTrue(mat.HasProperty("_OutlineColor"), "Shader must expose _OutlineColor for neon outline.");
+        Assert.IsTrue(mat.HasProperty("_InnerAlpha"), "Shader must expose _InnerAlpha for transparent queued state.");
+
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var sv = Object.FindAnyObjectByType<SnackShelfVisuals>();
+        Assert.IsNotNull(sv);
+        Assert.Greater(sv.PopOutDuration, 0.05f, "PopOutDuration must be configured > 0.");
+    }
 }
