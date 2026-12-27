@@ -18,10 +18,10 @@ public class MockAdBillboard : MonoBehaviour
     [Min(2f)] [SerializeField] private float cycleInterval = 5.5f;
     [SerializeField] private Color[] accentPalette =
     {
-        new Color(1.000f, 0.176f, 0.584f, 1f),
-        new Color(0.118f, 0.784f, 1.000f, 1f),
-        new Color(1.000f, 0.722f, 0.180f, 1f),
-        new Color(0.157f, 0.898f, 0.753f, 1f),
+        new Color(0.000f, 0.302f, 1.000f, 1f), // Laser Cobalt #004DFF
+        new Color(1.000f, 0.000f, 0.498f, 1f), // Sunset Magenta #FF007F
+        new Color(1.000f, 0.690f, 0.000f, 1f), // Amber Glow #FFB000
+        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet #8D00FF
     };
 
     private static readonly string[] TopKeys = { "ad_top_0", "ad_top_1", "ad_top_2", "ad_top_3" };

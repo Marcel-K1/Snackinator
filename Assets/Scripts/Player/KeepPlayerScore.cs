@@ -25,12 +25,12 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private Sprite shrinkIcon;
     [SerializeField] private Sprite skewIcon;
 
-    [Header("Feedback Colors (Colorful 80s Neon Palette)")]
-    [SerializeField] private Color amberColor = new Color(1.000f, 0.722f, 0.180f, 1f);  // Gold #FFB82E
-    [SerializeField] private Color turqColor = new Color(0.118f, 0.784f, 1.000f, 1f);   // Cyan #1EC8FF
-    [SerializeField] private Color coralColor = new Color(1.000f, 0.176f, 0.584f, 1f);  // Hot Pink #FF2D95
-    [SerializeField] private Color mintColor = new Color(0.157f, 0.898f, 0.753f, 1f);   // Mint #28E5C0
-    [SerializeField] private Color signalRed = new Color(1.000f, 0.180f, 0.333f, 1f);   // Signal Red #FF2E55
+    [Header("Hybrid Feedback Colors (SnackinatorTheme)")]
+    [SerializeField] private Color amberColor = new Color(1.000f, 0.690f, 0.000f, 1f);  // Amber Glow #FFB000
+    [SerializeField] private Color turqColor = new Color(0.227f, 0.482f, 1.000f, 1f);   // Cobalt Halo #3A7BFF
+    [SerializeField] private Color coralColor = new Color(1.000f, 0.000f, 0.498f, 1f);  // Sunset Magenta #FF007F
+    [SerializeField] private Color mintColor = new Color(1.000f, 0.898f, 0.000f, 1f);   // Sun Gold #FFE500
+    [SerializeField] private Color signalRed = new Color(1.000f, 0.161f, 0.290f, 1f);   // Signal Red #FF294A
     [SerializeField] private Color creamColor = new Color(0.961f, 0.969f, 1.000f, 1f);  // Ice White #F5F7FF
 
     private float lastDisplayedScore = float.MinValue;

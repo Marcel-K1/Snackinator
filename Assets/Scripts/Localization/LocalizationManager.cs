@@ -184,8 +184,8 @@ public static class LocalizationManager
         // End Screens (Win / Loose)
         { "win_title",        ("NEW HIGHSCORE!", "NEUER REKORD!") },
         { "loose_title",      ("SO CLOSE!", "KNAPP DANEBEN!") },
-        { "end_score_fmt",    ("<color=#28E5C0>SCORE: {0}</color>   |   <color=#FFB82E>BEST: {1}</color>", "<color=#28E5C0>PUNKTE: {0}</color>   |   <color=#FFB82E>REKORD: {1}</color>") },
-        { "end_record_fmt",   ("<color=#FFB82E>BEST: {0} PTS</color>", "<color=#FFB82E>REKORD: {0} PKT</color>") },
+        { "end_score_fmt",    ("<color=#3A7BFF>SCORE: {0}</color>   |   <color=#FFB000>BEST: {1}</color>", "<color=#3A7BFF>PUNKTE: {0}</color>   |   <color=#FFB000>REKORD: {1}</color>") },
+        { "end_record_fmt",   ("<color=#FFB000>BEST: {0} PTS</color>", "<color=#FFB000>REKORD: {0} PKT</color>") },
         { "end_saved",        ("SAVED TO TOP 5!", "IN BESTENLISTE GESPEICHERT!") },
         { "end_saved_short",  ("SAVED!", "GESPEICHERT!") },
         { "end_enter_name",   ("Enter your name for the local Top 5!", "Trage deinen Namen für die lokale Bestenliste ein!") },

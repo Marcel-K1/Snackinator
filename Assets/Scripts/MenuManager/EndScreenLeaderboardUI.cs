@@ -119,7 +119,7 @@ public class EndScreenLeaderboardUI : MonoBehaviour
         if (saveStatusText != null)
         {
             saveStatusText.text = LocalizationManager.Get("end_saved_short");
-            saveStatusText.color = new Color(0.157f, 0.898f, 0.753f, 1f);
+            saveStatusText.color = SnackinatorTheme.AmberGlow;
         }
 
         RefreshLeaderboardPreview();
@@ -141,7 +141,7 @@ public class EndScreenLeaderboardUI : MonoBehaviour
             int count = Mathf.Min(3, entries.Count);
             for (int i = 0; i < count; i++)
             {
-                string col = i == 0 ? "#FFB82E" : "#28E5C0";
+                string col = i == 0 ? SnackinatorTheme.HexSunGold : (i == 1 ? SnackinatorTheme.HexAmber : SnackinatorTheme.HexCobalt);
                 sb.AppendLine($"<color={col}>#{i + 1} {entries[i].playerName.ToUpperInvariant()}</color> — {entries[i].score} {pts}");
             }
         }

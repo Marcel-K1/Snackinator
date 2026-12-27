@@ -26,9 +26,9 @@ public class ItemGuidePanelUI : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private GuideRow[] rows;
 
-    [Header("Tag Colors")]
-    [SerializeField] private Color bonusTagColor = new Color(0.157f, 0.898f, 0.753f, 1f); // Mint
-    [SerializeField] private Color malusTagColor = new Color(1.000f, 0.250f, 0.360f, 1f); // Signal Red
+    [Header("Tag Colors (Hybrid Semantic)")]
+    [SerializeField] private Color bonusTagColor = new Color(0.235f, 0.902f, 0.478f, 1f); // Semantic Bonus Green #3CE67A
+    [SerializeField] private Color malusTagColor = new Color(1.000f, 0.000f, 0.498f, 1f); // Sunset Magenta #FF007F
 
     public GuideRow[] Rows => rows;
 

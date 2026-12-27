@@ -16,17 +16,17 @@ public class MenuRobotThrusters : MonoBehaviour
     [SerializeField] private SpriteRenderer rightPlume;
     [SerializeField] private Light2D thrusterLight2D;
 
-    [Header("Colors & Pulse (Calm, Zero Strobe)")]
-    [SerializeField] private Color coreColor = new Color(0.173f, 0.910f, 1.000f, 1f);   // Electric Cyan #2CE8FF
-    [SerializeField] private Color accentColor = new Color(1.000f, 0.722f, 0.180f, 1f); // Warm Gold #FFB82E
+    [Header("Colors & Pulse (Hybrid Amber Gold / Sun Gold, Zero Strobe)")]
+    [SerializeField] private Color coreColor = new Color(1.000f, 0.690f, 0.000f, 1f);   // Amber Glow #FFB000
+    [SerializeField] private Color accentColor = new Color(1.000f, 0.898f, 0.000f, 1f); // Sun Gold #FFE500
     [SerializeField] private Vector3 plumeBaseScale = new Vector3(0.50f, 0.66f, 1f);
     [SerializeField] private float pulseSpeed = 11.0f;
     [SerializeField] private float pulseAmplitude = 0.14f;
     [SerializeField] private float velocityStretchFactor = 0.07f;
     [SerializeField] private float velocityTiltFactor = 5.5f;
-    [SerializeField] private float baseEmissionBoost = 1.15f;
-    [SerializeField] private float baseLightIntensity = 1.55f;
-    [SerializeField] private float musicLightBoost = 0.40f;
+    [SerializeField] private float baseEmissionBoost = 1.25f;
+    [SerializeField] private float baseLightIntensity = 1.85f;
+    [SerializeField] private float musicLightBoost = 0.45f;
 
     private static readonly int EmissionBoostId = Shader.PropertyToID("_EmissionBoost");
     private MaterialPropertyBlock mpb;

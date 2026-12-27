@@ -27,15 +27,14 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [SerializeField] private float vendingBaseIntensity = 2.2f;
     [SerializeField] private float vendingEnergyBoost = 0.8f;
 
-    [Header("Colorful 80s Full-Spectrum Neon Palette")]
+    [Header("Hybrid 80s Outrun + Cobalt Palette (NO generic turquoise)")]
     [SerializeField] private Color[] discoPalette =
     {
-        new Color(1.000f, 0.176f, 0.584f, 1f), // Hot Pink #FF2D95
-        new Color(0.118f, 0.784f, 1.000f, 1f), // Neon Cyan #1EC8FF
-        new Color(1.000f, 0.722f, 0.180f, 1f), // Warm Gold #FFB82E
-        new Color(0.157f, 0.898f, 0.753f, 1f), // Emerald Mint #28E5C0
-        new Color(1.000f, 0.420f, 0.208f, 1f), // Coral Orange #FF6B35
-        new Color(0.616f, 0.306f, 0.867f, 1f), // Electric Violet #9D4EDD
+        new Color(0.000f, 0.302f, 1.000f, 1f), // Laser Cobalt #004DFF
+        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet #8D00FF
+        new Color(1.000f, 0.000f, 0.498f, 1f), // Sunset Magenta #FF007F
+        new Color(1.000f, 0.690f, 0.000f, 1f), // Amber Glow #FFB000
+        new Color(1.000f, 0.898f, 0.000f, 1f), // Sun Gold #FFE500
     };
 
     [Header("Beat & Pulse Tuning (Calm, Zero Strobe)")]

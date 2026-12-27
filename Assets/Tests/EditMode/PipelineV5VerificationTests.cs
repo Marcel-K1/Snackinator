@@ -395,4 +395,40 @@ public class PipelineV5VerificationTests
             LocalizationManager.SetLanguage(prev);
         }
     }
+
+    [Test]
+    public void V11_HybridTheme_SingleSpotPerArm_And_MusicRouting_AreValid()
+    {
+        // Hybrid Theme Tokens check
+        Assert.AreEqual(new Color32(0x09, 0x0B, 0x10, 0xFF), (Color32)SnackinatorTheme.Obsidian);
+        Assert.AreEqual(new Color32(0x19, 0x1C, 0x38, 0xFF), (Color32)SnackinatorTheme.DeepIndigo);
+        Assert.AreEqual(new Color32(0x00, 0x4D, 0xFF, 0xFF), (Color32)SnackinatorTheme.LaserCobalt);
+        Assert.AreEqual(new Color32(0x8D, 0x00, 0xFF, 0xFF), (Color32)SnackinatorTheme.UltraViolet);
+        Assert.AreEqual(new Color32(0xFF, 0x00, 0x7F, 0xFF), (Color32)SnackinatorTheme.SunsetMagenta);
+        Assert.AreEqual(new Color32(0xFF, 0xB0, 0x00, 0xFF), (Color32)SnackinatorTheme.AmberGlow);
+
+        // Strictly 1 Light2D spotlight per arm & 0 ArmTipBeam children in Game.unity
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        foreach (var armName in new[] { "RobotArmLeft", "RobotArmRight" })
+        {
+            var arm = GameObject.Find("RobotArmsRig/" + armName);
+            Assert.IsNotNull(arm, $"{armName} missing.");
+            var spots = arm.GetComponentsInChildren<UnityEngine.Rendering.Universal.Light2D>(true);
+            Assert.AreEqual(1, spots.Length, $"{armName} MUST have strictly 1 Light2D spotlight.");
+            Assert.IsNull(arm.transform.Find("ArmTipBeam"), $"{armName} must NOT have duplicate ArmTipBeam.");
+        }
+        var allGameLights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        Assert.LessOrEqual(allGameLights.Length, 6, "Game Light2D budget exceeded.");
+        foreach (var src in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include))
+        {
+            if (src.loop && src.clip != null) Assert.AreEqual("Music", src.outputAudioMixerGroup?.name, "Game looping music must route to Music group.");
+        }
+
+        // MainMenu music routing & slider check
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        foreach (var src in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include))
+        {
+            if (src.loop && src.clip != null) Assert.AreEqual("Music", src.outputAudioMixerGroup?.name, "MainMenu looping music must route to Music group.");
+        }
+    }
 }

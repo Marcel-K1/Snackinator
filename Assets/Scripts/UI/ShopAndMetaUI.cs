@@ -47,13 +47,13 @@ public class ShopAndMetaUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI achievementsText;
     [SerializeField] private Image[] tabButtonBackgrounds;
 
-    [Header("Palette Colors")]
-    [SerializeField] private Color activeAccent = new Color(0.616f, 0.306f, 0.867f, 1f);  // Electric Violet #9D4EDD
-    [SerializeField] private Color secondaryFill = new Color(0.078f, 0.110f, 0.227f, 1f); // Deep Indigo #141C3A
-    [SerializeField] private Color lockedFill = new Color(0.051f, 0.075f, 0.157f, 1f);    // #0D1328
+    [Header("Hybrid Palette Colors (SnackinatorTheme)")]
+    [SerializeField] private Color activeAccent = new Color(0.000f, 0.302f, 1.000f, 1f);  // Laser Cobalt #004DFF
+    [SerializeField] private Color secondaryFill = new Color(0.098f, 0.110f, 0.220f, 1f); // Deep Indigo #191C38
+    [SerializeField] private Color lockedFill = new Color(0.051f, 0.059f, 0.125f, 1f);    // #0D0F20
     [SerializeField] private Color darkInk = new Color(0.961f, 0.969f, 1.000f, 1f);       // Ice White #F5F7FF
     [SerializeField] private Color creamInk = new Color(0.961f, 0.969f, 1.000f, 1f);      // Ice White #F5F7FF
-    [SerializeField] private Color mutedInk = new Color(0.545f, 0.588f, 0.761f, 1f);      // Lavender Grey #8B96C2
+    [SerializeField] private Color mutedInk = new Color(0.541f, 0.576f, 0.749f, 1f);      // Muted Lavender #8A93BF
 
     private int activeRekordeTab;
 

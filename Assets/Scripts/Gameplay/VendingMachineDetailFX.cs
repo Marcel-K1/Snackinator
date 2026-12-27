@@ -14,11 +14,11 @@ public class VendingMachineDetailFX : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
 
-    [Header("Palette & Timing (Inspector)")]
-    [SerializeField] private Color amberColor = new Color(0.961f, 0.651f, 0.137f, 1f);  // #F5A623
-    [SerializeField] private Color turqColor = new Color(0.180f, 0.769f, 0.714f, 1f);   // #2EC4B6
-    [SerializeField] private Color coralColor = new Color(0.910f, 0.365f, 0.290f, 1f);  // #E85D4A
-    [SerializeField] private Color emeraldColor = new Color(0.141f, 0.941f, 0.439f, 1f);// #24F070
+    [Header("Hybrid Palette & Timing (Inspector)")]
+    [SerializeField] private Color amberColor = new Color(1.000f, 0.690f, 0.000f, 1f);  // Amber Glow #FFB000
+    [SerializeField] private Color turqColor = new Color(0.000f, 0.302f, 1.000f, 1f);   // Laser Cobalt #004DFF
+    [SerializeField] private Color coralColor = new Color(1.000f, 0.000f, 0.498f, 1f);  // Sunset Magenta #FF007F
+    [SerializeField] private Color emeraldColor = new Color(0.553f, 0.000f, 1.000f, 1f);// Ultra-Violet #8D00FF
     [SerializeField] private float flashDecaySpeed = 3.2f;
 
     private float coinFlash;

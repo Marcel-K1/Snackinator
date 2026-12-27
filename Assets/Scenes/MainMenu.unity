@@ -300,22 +300,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -1035,7 +1032,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.15686275, g: 0.8980392, b: 0.7529412, a: 1}
+  m_fontColor: {r: 1, g: 0.8980392, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1452,7 +1449,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290831656
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2203,7 +2200,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290831656
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 1, g: 0.8980392, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2511,8 +2508,8 @@ Transform:
   m_GameObject: {fileID: 243119880}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.53, y: -2.18, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.66, z: 1}
+  m_LocalPosition: {x: 0.63, y: -2.08, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1238788665}
@@ -3511,7 +3508,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4366,22 +4363,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -4566,22 +4560,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -4910,7 +4901,7 @@ SpriteRenderer:
   m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f169bb2ae2e22f51589d8c8dc2c8cc6d, type: 3}
-  m_Color: {r: 1, g: 0.25, b: 0.65, a: 0.42}
+  m_Color: {r: 1, g: 0, b: 0.5, a: 0.4}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5482,12 +5473,12 @@ MonoBehaviour:
   - {fileID: 1874758701}
   - {fileID: 1883075476}
   - {fileID: 28773388}
-  activeAccent: {r: 0.616, g: 0.306, b: 0.867, a: 1}
-  secondaryFill: {r: 0.078, g: 0.11, b: 0.227, a: 1}
-  lockedFill: {r: 0.051, g: 0.075, b: 0.157, a: 1}
-  darkInk: {r: 0.961, g: 0.969, b: 1, a: 1}
-  creamInk: {r: 0.961, g: 0.969, b: 1, a: 1}
-  mutedInk: {r: 0.545, g: 0.588, b: 0.761, a: 1}
+  activeAccent: {r: 0, g: 0.3019608, b: 1, a: 1}
+  secondaryFill: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  lockedFill: {r: 0.050980393, g: 0.05882353, b: 0.1254902, a: 0.8784314}
+  darkInk: {r: 0.9607843, g: 0.96862745, b: 1, a: 1}
+  creamInk: {r: 0.9607843, g: 0.96862745, b: 1, a: 1}
+  mutedInk: {r: 0.5411765, g: 0.5764706, b: 0.7490196, a: 1}
 --- !u!1 &462411640
 GameObject:
   m_ObjectHideFlags: 0
@@ -5964,22 +5955,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -6152,7 +6140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.05490196, g: 0.078431375, b: 0.16862746, a: 1}
+  m_Color: {r: 0.043137256, g: 0.050980393, b: 0.101960786, a: 0.9607843}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6189,8 +6177,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.42352942, g: 0.23137255, b: 0.8235294, a: 1}
-  m_EffectDistance: {x: 4, y: -4}
+  m_EffectColor: {r: 0.5529412, g: 0, b: 1, a: 0.45}
+  m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
 --- !u!1 &499513770
 GameObject:
@@ -6684,22 +6672,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -7076,22 +7061,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 1
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -8178,7 +8160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.05490196, g: 0.078431375, b: 0.16862746, a: 1}
+  m_Color: {r: 0.043137256, g: 0.050980393, b: 0.101960786, a: 0.9607843}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8215,8 +8197,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.42352942, g: 0.23137255, b: 0.8235294, a: 1}
-  m_EffectDistance: {x: 4, y: -4}
+  m_EffectColor: {r: 0.5529412, g: 0, b: 1, a: 0.45}
+  m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
 --- !u!1 &699731225
 GameObject:
@@ -8325,7 +8307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.05490196, g: 0.078431375, b: 0.16862746, a: 1}
+  m_Color: {r: 0.043137256, g: 0.050980393, b: 0.101960786, a: 0.9607843}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8362,8 +8344,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.42352942, g: 0.23137255, b: 0.8235294, a: 1}
-  m_EffectDistance: {x: 4, y: -4}
+  m_EffectColor: {r: 0.5529412, g: 0, b: 1, a: 0.45}
+  m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
 --- !u!1 &712535660
 GameObject:
@@ -8685,22 +8667,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -9841,7 +9820,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10133,8 +10112,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497659
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.173, g: 0.91, b: 1, a: 1}
-  m_Intensity: 2.2
+  m_Color: {r: 0, g: 0.3019608, b: 1, a: 1}
+  m_Intensity: 2.3
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -10869,22 +10848,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -10940,8 +10916,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497658
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.29, g: 0.34, b: 0.58, a: 1}
-  m_Intensity: 0.38
+  m_Color: {r: 0.16, g: 0.19, b: 0.36, a: 1}
+  m_Intensity: 0.42
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -11173,22 +11149,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -11761,7 +11734,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.18039216, g: 0.76862746, b: 0.7137255, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12094,7 +12067,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294952990
-  m_fontColor: {r: 0.118, g: 0.784, b: 1, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12523,7 +12496,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4290831656
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 1, g: 0.8980392, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12654,7 +12627,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_fontColor: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -12776,7 +12749,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.118, g: 0.784, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.3019608, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13642,22 +13615,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -13698,8 +13668,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497657
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.173, g: 0.91, b: 1, a: 1}
-  m_Intensity: 1.7
+  m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
+  m_Intensity: 1.85
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -14083,8 +14053,8 @@ Transform:
   m_GameObject: {fileID: 1079976993}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.54, y: -2.18, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.66, z: 1}
+  m_LocalPosition: {x: -0.64, y: -2.08, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1238788665}
@@ -14410,22 +14380,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -15247,22 +15214,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -15419,7 +15383,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 0.18039216, g: 0.76862746, b: 0.7137255, a: 1}
+  m_fontColor: {r: 1, g: 0.8980392, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -15951,22 +15915,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -16615,15 +16576,15 @@ MonoBehaviour:
   leftPlume: {fileID: 1079976995}
   rightPlume: {fileID: 243119882}
   thrusterLight2D: {fileID: 1043789509}
-  coreColor: {r: 0.173, g: 0.91, b: 1, a: 1}
-  accentColor: {r: 1, g: 0.722, b: 0.18, a: 1}
-  plumeBaseScale: {x: 0.5, y: 0.66, z: 1}
+  coreColor: {r: 1, g: 0.6901961, b: 0, a: 1}
+  accentColor: {r: 1, g: 0.8980392, b: 0, a: 1}
+  plumeBaseScale: {x: 0.5, y: 0.72, z: 1}
   pulseSpeed: 11
   pulseAmplitude: 0.16
   velocityStretchFactor: 0.08
   velocityTiltFactor: 6
   baseEmissionBoost: 1.15
-  baseLightIntensity: 1.65
+  baseLightIntensity: 1.85
   musicLightBoost: 0.45
 --- !u!1 &1290410921
 GameObject:
@@ -16806,22 +16767,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -17407,22 +17365,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
-  normalOutlineColor: {r: 0.26, g: 0.34, b: 0.58, a: 0.55}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 1}
-  - {r: 0.118, g: 0.784, b: 1, a: 1}
-  - {r: 1, g: 0.722, b: 0.18, a: 1}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 1}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 1}
-  cycleSpeed: 0.22
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
   colorLerpSpeed: 24
@@ -17978,7 +17933,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.176, b: 0.584, a: 1}
+  m_Color: {r: 1, g: 0, b: 0.49803922, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -18184,22 +18139,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -18873,22 +18825,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -19247,22 +19196,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -19348,7 +19294,7 @@ SpriteRenderer:
   m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 45e6d776b7021cabca4a92e0512ea22f, type: 3}
-  m_Color: {r: 0.2, g: 0.95, b: 0.85, a: 0.48}
+  m_Color: {r: 0.15, g: 0.38, b: 1, a: 0.46}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -19688,8 +19634,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497661
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.118, g: 0.784, b: 1, a: 1}
-  m_Intensity: 2.2
+  m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
+  m_Intensity: 2.4
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -19997,22 +19943,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -20123,22 +20066,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.18
-  normalOutlineColor: {r: 0.26, g: 0.34, b: 0.58, a: 0.55}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 1}
-  - {r: 0.118, g: 0.784, b: 1, a: 1}
-  - {r: 1, g: 0.722, b: 0.18, a: 1}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 1}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 1}
-  cycleSpeed: 0.22
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
   colorLerpSpeed: 24
@@ -21165,22 +21105,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -21711,7 +21648,7 @@ SpriteRenderer:
   m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 483f9b8a3eb3ebc208fc022b4089f300, type: 3}
-  m_Color: {r: 0.18, g: 0.85, b: 1, a: 0.42}
+  m_Color: {r: 0.05, g: 0.35, b: 1, a: 0.42}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -21978,22 +21915,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -22178,22 +22112,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -22249,8 +22180,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497660
   m_FalloffIntensity: 0.55
-  m_Color: {r: 1, g: 0.176, b: 0.584, a: 1}
-  m_Intensity: 2.2
+  m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
+  m_Intensity: 2.3
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -22482,22 +22413,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -22821,22 +22749,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -23174,22 +23099,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -23598,6 +23520,7 @@ GameObject:
   - component: {fileID: 1936869671}
   - component: {fileID: 1936869670}
   - component: {fileID: 1936869669}
+  - component: {fileID: 1936869672}
   m_Layer: 0
   m_Name: ItemGuidePanel
   m_TagString: Untagged
@@ -23700,7 +23623,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.035, g: 0.048, b: 0.115, a: 0.98}
+  m_Color: {r: 0.043137256, g: 0.050980393, b: 0.101960786, a: 0.9607843}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23725,6 +23648,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1936869667}
   m_CullTransparentMesh: 1
+--- !u!114 &1936869672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1936869667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.5529412, g: 0, b: 1, a: 0.45}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1943291997
 GameObject:
   m_ObjectHideFlags: 0
@@ -23776,7 +23714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.157, g: 0.898, b: 0.753, a: 1}
+  m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23883,7 +23821,7 @@ SpriteRenderer:
   m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: acd39ae7c9808ddcf8fd19e820ebe0b2, type: 3}
-  m_Color: {r: 1, g: 0.72, b: 0.25, a: 0.35}
+  m_Color: {r: 1, g: 0.69, b: 0, a: 0.36}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -24175,22 +24113,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -24591,22 +24526,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -25070,22 +25002,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
@@ -25981,22 +25910,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::UINeonButtonStyle
   highlightOutlineByDefault: 0
-  normalFillColor: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
-  pressedFillColor: {r: 1, g: 0.176, b: 0.584, a: 1}
+  normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
+  defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   disabledFillColor: {r: 0.045, g: 0.062, b: 0.13, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
   rimOutset: {x: 10, y: 10}
+  activeRimColor: {r: 0, g: 0.3019608, b: 1, a: 1}
+  pressedRimColor: {r: 1, g: 0, b: 0.49803922, a: 1}
   defaultRimAlpha: 0.92
   hoverRimAlpha: 1
   neonCoreWhiten: 0.22
-  normalOutlineColor: {r: 0.24, g: 0.31, b: 0.52, a: 0.45}
-  neonOutlinePalette:
-  - {r: 1, g: 0.176, b: 0.584, a: 0.8}
-  - {r: 0.118, g: 0.784, b: 1, a: 0.8}
-  - {r: 1, g: 0.722, b: 0.18, a: 0.78}
-  - {r: 0.157, g: 0.898, b: 0.753, a: 0.8}
-  - {r: 0.616, g: 0.306, b: 0.867, a: 0.8}
-  cycleSpeed: 0.26
+  dimmedLabelAlpha: 0.68
+  normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
   colorLerpSpeed: 16
