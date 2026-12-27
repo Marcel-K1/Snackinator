@@ -412,8 +412,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -421,7 +421,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &23225795
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1363,9 +1363,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497662
-  m_FalloffIntensity: 0.3
+  m_FalloffIntensity: 0.24
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 7.4
+  m_Intensity: 11.5
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1391,10 +1391,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 44
-  m_PointLightOuterAngle: 78
-  m_PointLightInnerRadius: 5.5
-  m_PointLightOuterRadius: 30
+  m_PointLightInnerAngle: 48
+  m_PointLightOuterAngle: 84
+  m_PointLightInnerRadius: 7.5
+  m_PointLightOuterRadius: 34
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1543,9 +1543,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497663
-  m_FalloffIntensity: 0.3
+  m_FalloffIntensity: 0.24
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 7.4
+  m_Intensity: 11.5
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1571,10 +1571,10 @@ MonoBehaviour:
   m_LocalBounds:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 44
-  m_PointLightOuterAngle: 78
-  m_PointLightInnerRadius: 5.5
-  m_PointLightOuterRadius: 30
+  m_PointLightInnerAngle: 48
+  m_PointLightOuterAngle: 84
+  m_PointLightInnerRadius: 7.5
+  m_PointLightOuterRadius: 34
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1780,15 +1780,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -2770,7 +2770,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2813,8 +2813,8 @@ Transform:
   m_GameObject: {fileID: 286865290}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.504782, y: 3.4723334, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 2.7620835, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -2898,6 +2898,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -2946,8 +2954,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2955,7 +2963,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!114 &304196987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3206,6 +3214,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -3437,7 +3453,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3480,8 +3496,8 @@ Transform:
   m_GameObject: {fileID: 337105113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.689116, y: 4.2023125, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 8.859046, y: 3.788, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -3692,7 +3708,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &341693779
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5112,7 +5128,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5155,8 +5171,8 @@ Transform:
   m_GameObject: {fileID: 449229052}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.689116, y: 2.7423542, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 8.859046, y: 1.7361667, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -5722,6 +5738,82 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 170}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!1 &513927679
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 513927680}
+  - component: {fileID: 513927682}
+  - component: {fileID: 513927681}
+  m_Layer: 0
+  m_Name: TopAccentBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &513927680
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513927679}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1639998770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -5}
+  m_SizeDelta: {x: 196, y: 4}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &513927681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513927679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.18039216, g: 0.45490196, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &513927682
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 513927679}
+  m_CullTransparentMesh: 1
 --- !u!1 &515324572
 GameObject:
   m_ObjectHideFlags: 0
@@ -6716,7 +6808,6 @@ GameObject:
   - component: {fileID: 579782183}
   - component: {fileID: 579782186}
   - component: {fileID: 579782185}
-  - component: {fileID: 579782184}
   m_Layer: 0
   m_Name: LanguageRow
   m_TagString: Untagged
@@ -6747,21 +6838,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 514}
   m_SizeDelta: {x: 780, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &579782184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 579782182}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.22, g: 0.25, b: 0.44, a: 0.55}
-  m_EffectDistance: {x: 2, y: -2}
-  m_UseGraphicAlpha: 1
 --- !u!114 &579782185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6782,8 +6858,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -6791,7 +6867,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &579782186
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7996,7 +8072,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8039,8 +8115,8 @@ Transform:
   m_GameObject: {fileID: 712535660}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.320449, y: 2.7423542, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 10.6716385, y: 1.7361667, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -9279,7 +9355,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9322,8 +9398,8 @@ Transform:
   m_GameObject: {fileID: 826034403}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.504782, y: 2.7423542, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 1.7361667, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -9683,15 +9759,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -9874,7 +9950,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &887872037
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10523,8 +10599,8 @@ Transform:
   m_GameObject: {fileID: 936894725}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.78, y: 7.45, z: 0}
-  m_LocalScale: {x: 1.45, y: 1.35, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 7.4576254, z: 0}
+  m_LocalScale: {x: 2.2, y: 2.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -10954,6 +11030,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 966606091}
+  m_CullTransparentMesh: 1
+--- !u!1 &968833647
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 968833648}
+  - component: {fileID: 968833650}
+  - component: {fileID: 968833649}
+  m_Layer: 0
+  m_Name: TopAccentBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &968833648
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968833647}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1339604434}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -5}
+  m_SizeDelta: {x: 196, y: 4}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &968833649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968833647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0, b: 0.49803922, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &968833650
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968833647}
   m_CullTransparentMesh: 1
 --- !u!1 &971651604
 GameObject:
@@ -12136,6 +12288,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -12184,8 +12344,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -12193,7 +12353,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!114 &1061358255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12486,8 +12646,11 @@ MonoBehaviour:
   tutorialBonusMinInterval: 4
   tutorialBonusMaxInterval: 7.2
   tutorialSingleBonusAtATime: 1
-  regularMinScaleMultiplier: 0.78
-  regularMaxScaleMultiplier: 1.24
+  enableRandomSnackScale: 0
+  constantRegularScaleMultiplier: 1
+  constantSpecialScaleMultiplier: 1
+  regularMinScaleMultiplier: 1
+  regularMaxScaleMultiplier: 1
   specialMinScaleMultiplier: 0.88
   specialMaxScaleMultiplier: 1.14
   enableRegularColorVariation: 1
@@ -12567,7 +12730,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &1075542369
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12634,8 +12797,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -12643,7 +12806,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &1080159621
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13219,7 +13382,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13262,8 +13425,8 @@ Transform:
   m_GameObject: {fileID: 1118899738}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.689116, y: 3.4723334, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 8.859046, y: 2.7620835, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -13474,7 +13637,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &1130044039
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13871,15 +14034,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -15240,7 +15403,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15283,8 +15446,8 @@ Transform:
   m_GameObject: {fileID: 1273602475}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.504782, y: 4.932292, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 4.8139167, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -15485,7 +15648,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15528,8 +15691,8 @@ Transform:
   m_GameObject: {fileID: 1290410921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.504782, y: 4.2023125, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 3.788, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -15950,6 +16113,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -16027,7 +16198,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &1337057201
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16067,7 +16238,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 968833648}
   m_Father: {fileID: 2029481830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -16110,8 +16282,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -16119,7 +16291,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &1339604437
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17153,6 +17325,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -17243,8 +17423,8 @@ Transform:
   m_GameObject: {fileID: 1448084921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.12, y: 13.3, z: 0}
-  m_LocalScale: {x: 0.42, y: 0.42, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 12.902875, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -17433,7 +17613,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17476,8 +17656,8 @@ Transform:
   m_GameObject: {fileID: 1472384044}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.689116, y: 4.932292, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 8.859046, y: 4.8139167, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -17816,7 +17996,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17859,8 +18039,8 @@ Transform:
   m_GameObject: {fileID: 1578945951}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.320449, y: 4.932292, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 10.6716385, y: 4.8139167, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -18602,6 +18782,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -18745,7 +18933,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1646987510}
   m_Father: {fileID: 2029481830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -18788,8 +18977,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -18797,7 +18986,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &1624054162
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18837,7 +19026,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 513927680}
   m_Father: {fileID: 2029481830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -18880,8 +19070,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -18889,7 +19079,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &1639998773
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19037,6 +19227,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1646870801}
   m_CullTransparentMesh: 1
+--- !u!1 &1646987509
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1646987510}
+  - component: {fileID: 1646987512}
+  - component: {fileID: 1646987511}
+  m_Layer: 0
+  m_Name: TopAccentBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1646987510
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646987509}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1624054159}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -5}
+  m_SizeDelta: {x: 184, y: 4}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1646987511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646987509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.8980392, b: 0, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1646987512
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646987509}
+  m_CullTransparentMesh: 1
 --- !u!1 &1647379773
 GameObject:
   m_ObjectHideFlags: 0
@@ -19073,12 +19339,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1704376186}
+  - {fileID: 2075733833}
   m_Father: {fileID: 2029481830}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 436, y: 0}
-  m_SizeDelta: {x: 108, y: 100}
+  m_SizeDelta: {x: 104, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1647379775
 MonoBehaviour:
@@ -19242,6 +19509,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -19570,7 +19845,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1704376186
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19993,7 +20268,7 @@ Transform:
   m_GameObject: {fileID: 1734973207}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.6993055, y: -15.447938, z: 0}
+  m_LocalPosition: {x: -1.6993055, y: -15.467667, z: 0}
   m_LocalScale: {x: 8.5, y: 1.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20512,7 +20787,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &1779623743
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20808,7 +21083,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20851,8 +21126,8 @@ Transform:
   m_GameObject: {fileID: 1843337184}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.320449, y: 4.2023125, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 10.6716385, y: 3.788, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -21063,6 +21338,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -21179,15 +21462,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -21317,8 +21600,8 @@ Transform:
   m_GameObject: {fileID: 1874758700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.12, y: 14.2, z: 0}
-  m_LocalScale: {x: 0.42, y: 0.42, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 13.96825, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -21409,8 +21692,8 @@ Transform:
   m_GameObject: {fileID: 1883075475}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.12, y: 12.4, z: 0}
-  m_LocalScale: {x: 0.42, y: 0.42, z: 1}
+  m_LocalPosition: {x: 9.765343, y: 11.837501, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -22304,7 +22587,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &1988283169
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22390,7 +22673,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!114 &1993273509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22828,8 +23111,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -22837,7 +23120,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &2011447464
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22939,6 +23222,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -23395,7 +23686,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 81cbcb82f2bd1c4e69a4b9d9a3879b41, type: 2}
+  - {fileID: 2100000, guid: 521f34e595e649406a71a29b6c24a0da, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23438,8 +23729,8 @@ Transform:
   m_GameObject: {fileID: 2021338599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.320449, y: 3.4723334, z: 0}
-  m_LocalScale: {x: 0.55, y: 0.55, z: 1}
+  m_LocalPosition: {x: 10.6716385, y: 2.7620835, z: 0}
+  m_LocalScale: {x: 0.68, y: 0.72, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -23749,6 +24040,82 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2062631696}
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2075733832
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2075733833}
+  - component: {fileID: 2075733835}
+  - component: {fileID: 2075733834}
+  m_Layer: 0
+  m_Name: PauseIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2075733833
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075733832}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1647379774}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 44, y: 44}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2075733834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075733832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.9607843, g: 0.96862745, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 3d7db7e035b8ec5b4901218f9e6a3d96, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2075733835
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2075733832}
+  m_CullTransparentMesh: 1
 --- !u!1 &2078228409
 GameObject:
   m_ObjectHideFlags: 0
@@ -24066,8 +24433,8 @@ Transform:
   m_GameObject: {fileID: 2094256514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.78, y: -1.14, z: 0}
-  m_LocalScale: {x: 1.05, y: 1.55, z: 1}
+  m_LocalPosition: {x: 9.765343, y: -1.1442916, z: 0}
+  m_LocalScale: {x: 1.1, y: 1.65, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 28773389}
@@ -24494,15 +24861,15 @@ MonoBehaviour:
   leftSpotColor: {r: 1, g: 0.6901961, b: 0, a: 1}
   rightSpotColor: {r: 0.5529412, g: 0, b: 1, a: 1}
   hazardGlowColor: {r: 1, g: 0.18, b: 0.333, a: 1}
-  glowMinAlpha: 0.56
-  glowMaxAlpha: 0.98
+  glowMinAlpha: 0.62
+  glowMaxAlpha: 1
   catchGlowSpike: 0.48
   musicGlowWeight: 0.45
-  glowEmissionBase: 1.45
+  glowEmissionBase: 1.65
   leftTipLight2D: {fileID: 126449561}
   rightTipLight2D: {fileID: 144108279}
-  tipSpotBaseIntensity: 7.4
-  tipSpotBeatBoost: 2.4
+  tipSpotBaseIntensity: 11.5
+  tipSpotBeatBoost: 3.2
   aimSmoothSpeed: 7.5
   leftMinWorldAngle: -88
   leftMaxWorldAngle: -14

@@ -313,8 +313,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -322,7 +322,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!114 &28773389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,6 +476,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -1438,6 +1446,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -1486,8 +1502,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1495,7 +1511,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!114 &88052336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2799,7 +2815,6 @@ GameObject:
   - component: {fileID: 227773985}
   - component: {fileID: 227773988}
   - component: {fileID: 227773987}
-  - component: {fileID: 227773986}
   m_Layer: 0
   m_Name: LanguageRow
   m_TagString: Untagged
@@ -2830,21 +2845,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 434}
   m_SizeDelta: {x: 780, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &227773986
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 227773984}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.22, g: 0.25, b: 0.44, a: 0.55}
-  m_EffectDistance: {x: 2, y: -2}
-  m_UseGraphicAlpha: 1
 --- !u!114 &227773987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2865,8 +2865,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2874,7 +2874,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &227773988
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3505,7 +3505,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &288443617
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4792,8 +4792,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4801,7 +4801,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &395592865
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5150,7 +5150,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &407295211
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5227,6 +5227,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -5381,8 +5389,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -5436,6 +5444,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -5712,15 +5728,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -6771,7 +6787,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &489364841
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6904,6 +6920,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -7775,6 +7799,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -8177,6 +8209,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -8707,7 +8747,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &626090597
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8977,15 +9017,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -10040,7 +10080,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &716186659
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10173,6 +10213,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -11810,6 +11858,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.22, g: 0.251, b: 0.439, a: 0.65}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.1
@@ -11858,8 +11914,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -11867,7 +11923,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!114 &810613720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12040,9 +12096,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497659
-  m_FalloffIntensity: 0.55
+  m_FalloffIntensity: 0.45
   m_Color: {r: 0, g: 0.3019608, b: 1, a: 1}
-  m_Intensity: 2.3
+  m_Intensity: 1.65
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -12724,7 +12780,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &882778211
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12801,6 +12857,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -12857,8 +12921,8 @@ MonoBehaviour:
   m_SelectionSources:
     rid: 7603145498386497658
   m_FalloffIntensity: 0.55
-  m_Color: {r: 0.24, g: 0.28, b: 0.5, a: 1}
-  m_Intensity: 0.5
+  m_Color: {r: 0.42, g: 0.46, b: 0.72, a: 1}
+  m_Intensity: 0.62
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -13114,6 +13178,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -14536,7 +14608,6 @@ GameObject:
   - component: {fileID: 945612899}
   - component: {fileID: 945612902}
   - component: {fileID: 945612901}
-  - component: {fileID: 945612900}
   m_Layer: 0
   m_Name: AudioGroupCard
   m_TagString: Untagged
@@ -14564,21 +14635,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -154}
   m_SizeDelta: {x: 800, y: 596}
   m_Pivot: {x: 0.5, y: 1}
---- !u!114 &945612900
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 945612898}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.22, g: 0.25, b: 0.44, a: 0.55}
-  m_EffectDistance: {x: 2, y: -2}
-  m_UseGraphicAlpha: 1
 --- !u!114 &945612901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14599,8 +14655,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -14608,7 +14664,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.1
 --- !u!222 &945612902
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14962,7 +15018,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &973177306
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -15913,6 +15969,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -16881,8 +16945,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -16988,6 +17052,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -17059,7 +17131,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &1120454003
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17731,8 +17803,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -17834,6 +17906,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -18623,6 +18703,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -19671,8 +19759,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -19680,7 +19768,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!114 &1290410924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19778,6 +19866,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -20081,7 +20177,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.6
 --- !u!222 &1325022473
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20398,6 +20494,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -20475,7 +20579,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &1337057201
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20619,15 +20723,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -21046,7 +21150,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &1429888824
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21249,6 +21353,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -21844,8 +21956,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -21947,6 +22059,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -22331,6 +22451,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -22756,9 +22884,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497661
-  m_FalloffIntensity: 0.55
+  m_FalloffIntensity: 0.48
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 2.4
+  m_Intensity: 1.45
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -22787,7 +22915,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 32
   m_PointLightOuterAngle: 68
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 13
+  m_PointLightOuterRadius: 14
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -23003,8 +23131,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -23166,6 +23294,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -23377,6 +23513,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.4, y: -2.4}
   musicBreathWeight: 0.14
@@ -24376,8 +24520,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -24385,7 +24529,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!222 &1733003121
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -24431,6 +24575,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -25406,6 +25558,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -25615,6 +25775,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -25670,9 +25838,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497660
-  m_FalloffIntensity: 0.55
+  m_FalloffIntensity: 0.48
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 2.3
+  m_Intensity: 1.45
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -25701,7 +25869,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 32
   m_PointLightOuterAngle: 68
   m_PointLightInnerRadius: 0
-  m_PointLightOuterRadius: 13
+  m_PointLightOuterRadius: 14
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -25821,8 +25989,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -25928,6 +26096,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -26266,8 +26442,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -26275,7 +26451,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!114 &1874758702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26429,6 +26605,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -26628,8 +26812,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -26637,7 +26821,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.35
 --- !u!114 &1883075477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26791,6 +26975,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -27412,7 +27604,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &1943292000
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -27895,6 +28087,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -28265,8 +28465,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -28274,7 +28474,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.8
 --- !u!222 &2011447465
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -28320,6 +28520,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -28884,6 +29092,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14
@@ -29329,15 +29545,15 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.3529412}
-    m_PressedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 0.7058824}
-    m_SelectedColor: {r: 0.13725491, g: 0.22745098, b: 0.47058824, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_DisabledColor: {r: 0.75, g: 0.78, b: 0.85, a: 1}
     m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
+    m_FadeDuration: 0
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
@@ -29804,6 +30020,14 @@ MonoBehaviour:
   - {r: 0.553, g: 0, b: 1, a: 1}
   - {r: 1, g: 0.898, b: 0, a: 1}
   - {r: 1, g: 0.239, b: 0.353, a: 1}
+  useRandomPressColor: 1
+  randomPressPalette:
+  - {r: 0, g: 0.302, b: 1, a: 1}
+  - {r: 0.902, g: 0, b: 0.404, a: 1}
+  - {r: 0.553, g: 0, b: 1, a: 1}
+  - {r: 0.851, g: 0.467, b: 0, a: 1}
+  - {r: 0.902, g: 0.18, b: 0.302, a: 1}
+  - {r: 0.267, g: 0.2, b: 1, a: 1}
   normalOutlineColor: {r: 0.21960784, g: 0.2509804, b: 0.4392157, a: 0.6509804}
   innerOutlineDistance: {x: 2.8, y: -2.8}
   musicBreathWeight: 0.14

@@ -22,17 +22,17 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private Color leftSpotColor = new Color(1.000f, 0.690f, 0.000f, 1f);  // Amber Glow #FFB000
     [SerializeField] private Color rightSpotColor = new Color(0.553f, 0.000f, 1.000f, 1f); // Ultra-Violet #8D00FF
     [SerializeField] private Color hazardGlowColor = new Color(1.000f, 0.161f, 0.290f, 1f);// Signal Red #FF294A
-    [SerializeField] private float glowMinAlpha = 0.56f;
-    [SerializeField] private float glowMaxAlpha = 0.98f;
+    [SerializeField] private float glowMinAlpha = 0.62f;
+    [SerializeField] private float glowMaxAlpha = 1.00f;
     [SerializeField] private float catchGlowSpike = 0.30f;
-    [SerializeField] private float musicGlowWeight = 0.36f;
-    [SerializeField] private float glowEmissionBase = 1.45f;
+    [SerializeField] private float musicGlowWeight = 0.38f;
+    [SerializeField] private float glowEmissionBase = 1.65f;
 
     [Header("Single Coupled URP 2D Spotlight Per Arm (Player X + Arm Y)")]
     [SerializeField] private Light2D leftTipLight2D;
     [SerializeField] private Light2D rightTipLight2D;
-    [SerializeField] private float tipSpotBaseIntensity = 7.4f;
-    [SerializeField] private float tipSpotBeatBoost = 2.4f;
+    [SerializeField] private float tipSpotBaseIntensity = 11.5f;
+    [SerializeField] private float tipSpotBeatBoost = 3.2f;
     [SerializeField] private float aimSmoothSpeed = 7.5f;
     [SerializeField] private float leftMinWorldAngle = -88f;
     [SerializeField] private float leftMaxWorldAngle = -14f;
@@ -218,8 +218,10 @@ public class GameRobotArmsController : MonoBehaviour
         float intLerp = Mathf.Clamp01(dt * 5.0f);
         float aimLerp = Mathf.Clamp01(dt * aimSmoothSpeed);
 
-        AimSpotlight(leftTipLight2D, targetWorld, leftMinWorldAngle, leftMaxWorldAngle, leftCol, targetIntensity, colorLerp, intLerp, aimLerp);
-        AimSpotlight(rightTipLight2D, targetWorld, rightMinWorldAngle, rightMaxWorldAngle, rightCol, targetIntensity, colorLerp, intLerp, aimLerp);
+        Color leftSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(leftCol, Color.white, 0.28f);
+        Color rightSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(rightCol, Color.white, 0.28f);
+        AimSpotlight(leftTipLight2D, targetWorld, leftMinWorldAngle, leftMaxWorldAngle, leftSpotBeamCol, targetIntensity, colorLerp, intLerp, aimLerp);
+        AimSpotlight(rightTipLight2D, targetWorld, rightMinWorldAngle, rightMaxWorldAngle, rightSpotBeamCol, targetIntensity, colorLerp, intLerp, aimLerp);
     }
 
     private static void AimSpotlight(Light2D spot, Vector3 targetWorld, float minZ, float maxZ, Color targetCol, float targetInt, float colorLerp, float intLerp, float aimLerp)

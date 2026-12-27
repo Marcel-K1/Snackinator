@@ -21,6 +21,8 @@ public class VendingMachineDetailFX : MonoBehaviour
     [SerializeField] private Color emeraldColor = new Color(0.553f, 0.000f, 1.000f, 1f);// Ultra-Violet #8D00FF
     [SerializeField] private float flashDecaySpeed = 3.2f;
 
+    private static readonly int EmissionBoostId = Shader.PropertyToID("_EmissionBoost");
+    private MaterialPropertyBlock mpb;
     private float coinFlash;
     private float chuteFlash;
     private float hazardFlash;
@@ -28,8 +30,11 @@ public class VendingMachineDetailFX : MonoBehaviour
     private float[] keyFlashes;
     private int keypadStep;
 
+    public bool IsKeypadMusicDriven => true;
+
     private void Awake()
     {
+        mpb = new MaterialPropertyBlock();
         if (playerMovement == null)
         {
             playerMovement = FindAnyObjectByType<PlayerMovement>();
@@ -110,56 +115,57 @@ public class VendingMachineDetailFX : MonoBehaviour
 
         bool isFever = ComboSystem.Instance != null && ComboSystem.Instance.IsFeverActive;
         int combo = ComboSystem.Instance != null ? ComboSystem.Instance.CurrentCombo : 0;
-        float beat = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.BeatFlash : 0f;
-        float energy = MusicReactiveVendingLEDs.Instance != null ? MusicReactiveVendingLEDs.Instance.NormalizedEnergy : 0f;
+        var leds = MusicReactiveVendingLEDs.Instance;
+        float beat = leds != null ? leds.BeatFlash : 0f;
+        float energy = leds != null ? leds.NormalizedEnergy : 0.35f;
+        float bass = leds != null ? leds.BassEnergy : 0.32f;
+        float mid = leds != null ? leds.MidEnergy : 0.28f;
+        float treble = leds != null ? leds.TrebleEnergy : 0.24f;
 
-        // Player column 0..2 mapped to subtle keypad highlight
-        int activeCol = 1;
-        if (playerMovement != null)
-        {
-            float norm = Mathf.InverseLerp(playerMovement.MinX, playerMovement.MaxX, playerMovement.transform.position.x);
-            activeCol = Mathf.Clamp(Mathf.FloorToInt(norm * 3f), 0, 2);
-        }
+        if (mpb == null) mpb = new MaterialPropertyBlock();
+        mpb.SetFloat(EmissionBoostId, 1.45f + energy * 0.72f + beat * 0.50f + (isFever ? 0.35f : 0f));
 
-        // 1. Keypad 3x4 lights coupled to music energy/beats + column highlight + catch ripples
+        // 1. Keypad 3x4 lights PURELY MUSIC-DRIVEN (colorful multi-band equalizer wave, NO player input!)
         if (keypadKeys != null && keyFlashes != null)
         {
+            float speed = isFever ? 6.2f : 3.6f;
             for (int i = 0; i < keypadKeys.Length; i++)
             {
                 SpriteRenderer sr = keypadKeys[i];
                 if (sr == null) continue;
 
                 keyFlashes[i] = Mathf.Max(0f, keyFlashes[i] - dt * (flashDecaySpeed * 1.15f));
+                int row = i / 3;
                 int col = i % 3;
-                float musicWave = 0.5f + 0.5f * Mathf.Sin(t * 4.2f + i * 0.7f);
-                float baseGlow = (col == activeCol)
-                    ? (0.34f + energy * 0.28f + beat * 0.30f)
-                    : (0.08f + energy * 0.20f * musicWave + beat * 0.16f);
-                Color neonAccent = MusicReactiveVendingLEDs.Instance != null
-                    ? MusicReactiveVendingLEDs.Instance.EvaluateDisco(Mathf.Repeat(t * 0.28f + i * 0.08f, 1f))
-                    : amberColor;
-                Color c = (col == activeCol) ? turqColor : neonAccent;
+                float band = row == 0 ? treble : (row == 1 ? mid : (row == 2 ? (mid * 0.5f + bass * 0.5f) : bass));
+                float musicWave = 0.5f + 0.5f * Mathf.Sin(t * speed - row * 0.85f + col * 1.05f);
+                float baseGlow = Mathf.Clamp01(0.46f + band * 0.42f + musicWave * 0.26f + beat * 0.28f);
+
+                float hueT = Mathf.Repeat(t * (isFever ? 0.42f : 0.20f) + row * 0.20f + col * 0.14f, 1f);
+                Color c = leds != null ? leds.EvaluateDisco(hueT) : amberColor;
+                c = Color.Lerp(c, Color.white, beat * 0.16f + musicWave * 0.08f);
 
                 if (hazardFlash > 0.05f)
                 {
                     c = coralColor;
-                    baseGlow = Mathf.Max(baseGlow, hazardFlash * 0.80f);
+                    baseGlow = Mathf.Max(baseGlow, hazardFlash * 0.92f);
                 }
                 else if (isFever)
                 {
-                    float chase = 0.5f + 0.5f * Mathf.Sin(t * 8.5f - i * 0.65f);
+                    float chase = 0.5f + 0.5f * Mathf.Sin(t * 7.8f - i * 0.65f);
                     c = Color.Lerp(amberColor, coralColor, chase);
-                    baseGlow = Mathf.Max(baseGlow, 0.28f + chase * 0.52f);
+                    baseGlow = Mathf.Max(baseGlow, 0.55f + chase * 0.45f);
                 }
 
-                float finalA = Mathf.Clamp01((baseGlow + keyFlashes[i] * 0.45f) * 0.72f);
+                float finalA = Mathf.Clamp01(Mathf.Lerp(0.48f, 1.00f, baseGlow + keyFlashes[i] * 0.40f));
                 if (keyFlashes[i] > 0.2f && !isFever && hazardFlash <= 0.05f)
                 {
-                    c = Color.Lerp(c, amberColor, keyFlashes[i]);
+                    c = Color.Lerp(c, Color.white, keyFlashes[i] * 0.55f);
                 }
 
                 c.a = finalA;
                 sr.color = c;
+                sr.SetPropertyBlock(mpb);
             }
         }
 

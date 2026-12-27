@@ -114,6 +114,7 @@ public class OptionMenu : MonoBehaviour
         }
         if (m_muteToggle != null)
         {
+            m_muteToggle.transition = Selectable.Transition.None;
             m_muteToggle.onValueChanged.AddListener(MuteMaster);
         }
         if (m_itemGuideButton != null)
@@ -172,19 +173,55 @@ public class OptionMenu : MonoBehaviour
         if (slider == null) return;
         slider.direction = Slider.Direction.LeftToRight;
         slider.wholeNumbers = false;
-        if (slider.handleRect != null && slider.handleRect.parent is RectTransform handleArea)
+        // Disable ColorTint transition so Unity NEVER dims or fades sliders during select/drag!
+        slider.transition = Selectable.Transition.None;
+        var cb = slider.colors;
+        cb.normalColor = Color.white;
+        cb.highlightedColor = Color.white;
+        cb.pressedColor = Color.white;
+        cb.selectedColor = Color.white;
+        cb.disabledColor = new Color(0.75f, 0.78f, 0.85f, 1f);
+        cb.fadeDuration = 0f;
+        slider.colors = cb;
+
+        if (slider.handleRect != null)
         {
-            handleArea.anchorMin = new Vector2(0f, 0f);
-            handleArea.anchorMax = new Vector2(1f, 1f);
-            handleArea.offsetMin = new Vector2(10f, 0f);
-            handleArea.offsetMax = new Vector2(-10f, 0f);
+            if (slider.handleRect.TryGetComponent(out Image hi))
+            {
+                Color hc = hi.color;
+                hc.a = 1f;
+                hi.color = hc;
+            }
+            if (slider.handleRect.parent is RectTransform handleArea)
+            {
+                handleArea.anchorMin = new Vector2(0f, 0f);
+                handleArea.anchorMax = new Vector2(1f, 1f);
+                handleArea.offsetMin = new Vector2(10f, 0f);
+                handleArea.offsetMax = new Vector2(-10f, 0f);
+            }
         }
-        if (slider.fillRect != null && slider.fillRect.parent is RectTransform fillArea)
+        if (slider.fillRect != null)
         {
-            fillArea.anchorMin = new Vector2(0f, 0.2f);
-            fillArea.anchorMax = new Vector2(1f, 0.8f);
-            fillArea.offsetMin = new Vector2(2f, 0f);
-            fillArea.offsetMax = new Vector2(-2f, 0f);
+            if (slider.fillRect.TryGetComponent(out Image fi))
+            {
+                Color fc = fi.color;
+                fc.a = 1f;
+                fi.color = fc;
+            }
+            if (slider.fillRect.parent is RectTransform fillArea)
+            {
+                fillArea.anchorMin = new Vector2(0f, 0.2f);
+                fillArea.anchorMax = new Vector2(1f, 0.8f);
+                fillArea.offsetMin = new Vector2(2f, 0f);
+                fillArea.offsetMax = new Vector2(-2f, 0f);
+            }
+        }
+        var bg = slider.transform.Find("Background")?.GetComponent<Image>();
+        if (bg != null)
+        {
+            Color bc = bg.color;
+            bc.a = 1f;
+            bg.color = bc;
         }
     }
 

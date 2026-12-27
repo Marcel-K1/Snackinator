@@ -305,7 +305,8 @@ public class PipelineV5VerificationTests
         UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
         var ss = Object.FindAnyObjectByType<SnackSpawner>();
         Assert.IsNotNull(ss);
-        Assert.Less(ss.RegularMinScaleMultiplier, ss.RegularMaxScaleMultiplier);
+        Assert.IsFalse(ss.EnableRandomSnackScale, "V14: Level snack size must be constant (random scale disabled).");
+        Assert.AreEqual(1.0f, ss.ConstantRegularScaleMultiplier, 0.01f);
         Assert.IsTrue(ss.EnableRegularColorVariation);
     }
 
@@ -673,5 +674,92 @@ public class PipelineV5VerificationTests
         var sv = Object.FindAnyObjectByType<SnackShelfVisuals>();
         Assert.IsNotNull(sv);
         Assert.Greater(sv.PopOutDuration, 0.05f, "PopOutDuration must be configured > 0.");
+    }
+
+    [Test]
+    public void V14_AllButtonsRounded_And_SlidersOpaqueNoColorTint()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        string[] checkBtns = { "DiffBtn_0", "DiffBtn_1", "DiffBtn_2", "LangEnBtn", "LangDeBtn", "RekTab_0", "RekTab_1", "RekTab_2", "StartButton", "LanguageQuickBtn" };
+        foreach (string bn in checkBtns)
+        {
+            UnityEngine.UI.Button found = null;
+            foreach (var b in Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Include))
+            {
+                if (b.name == bn) { found = b; break; }
+            }
+            Assert.IsNotNull(found, $"Button {bn} missing in MainMenu.");
+            var img = found.GetComponent<UnityEngine.UI.Image>();
+            Assert.IsNotNull(img.sprite, $"Button {bn} must have a rounded 9-sliced Sprite.");
+            Assert.AreEqual(UnityEngine.UI.Image.Type.Sliced, img.type, $"Button {bn} must use Sliced image type.");
+        }
+
+        foreach (var sl in Object.FindObjectsByType<UnityEngine.UI.Slider>(FindObjectsInactive.Include))
+        {
+            Assert.AreEqual(UnityEngine.UI.Selectable.Transition.None, sl.transition, $"Slider {sl.name} must NOT use ColorTint (prevents transparency fade!).");
+            if (sl.handleRect != null && sl.handleRect.TryGetComponent(out UnityEngine.UI.Image hi))
+                Assert.AreEqual(1f, hi.color.a, 0.01f, $"Slider {sl.name} handle must remain opaque.");
+        }
+
+        foreach (var tg in Object.FindObjectsByType<UnityEngine.UI.Toggle>(FindObjectsInactive.Include))
+        {
+            Assert.AreEqual(UnityEngine.UI.Selectable.Transition.None, tg.transition, $"Toggle {tg.name} must NOT use ColorTint.");
+        }
+    }
+
+    [Test]
+    public void V14_RandomPressColors_VaryFromCuratedHybridPalette()
+    {
+        UINeonButtonStyle.ResetFocusState();
+        var go = new GameObject("PressTest", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        try
+        {
+            var st = go.GetComponent<UINeonButtonStyle>();
+            st.OnPointerDown(null);
+            Color p1 = st.CurrentPressColor;
+            st.OnPointerUp(null);
+            st.OnPointerDown(null);
+            Color p2 = st.CurrentPressColor;
+            Assert.AreNotEqual(p1, p2, "Consecutive presses must pick distinct curated Hybrid colors instead of static Pink.");
+        }
+        finally
+        {
+            UINeonButtonStyle.ResetFocusState();
+            Object.DestroyImmediate(go);
+        }
+    }
+
+    [Test]
+    public void V14_GameKeypadAlignedAndMusicDriven_ConstantSnackScale_BrightArmSpots()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var fx = Object.FindAnyObjectByType<VendingMachineDetailFX>();
+        Assert.IsNotNull(fx);
+        Assert.IsTrue(fx.IsKeypadMusicDriven, "Keypad lighting must be driven purely by music.");
+
+        var fxSo = new SerializedObject(fx);
+        var keys = fxSo.FindProperty("keypadKeys");
+        Assert.AreEqual(12, keys.arraySize);
+        var k0 = keys.GetArrayElementAtIndex(0).objectReferenceValue as SpriteRenderer;
+        var k11 = keys.GetArrayElementAtIndex(11).objectReferenceValue as SpriteRenderer;
+        Assert.AreEqual(8.86f, k0.transform.position.x, 0.15f, "Keypad_0_0 X misaligned.");
+        Assert.AreEqual(4.81f, k0.transform.position.y, 0.15f, "Keypad_0_0 Y misaligned.");
+        Assert.AreEqual(10.67f, k11.transform.position.x, 0.15f, "Keypad_3_2 X misaligned.");
+        Assert.AreEqual(1.74f, k11.transform.position.y, 0.15f, "Keypad_3_2 Y misaligned.");
+
+        var ss = Object.FindAnyObjectByType<SnackSpawner>();
+        Assert.IsFalse(ss.EnableRandomSnackScale, "Level snacks must have constant size.");
+
+        var lights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        Assert.LessOrEqual(lights.Length, 6);
+        foreach (var l in lights)
+        {
+            if (l.name == "LeftArmTipLight2D" || l.name == "RightArmTipLight2D")
+                Assert.GreaterOrEqual(l.intensity, 10f, $"{l.name} must be significantly brighter.");
+        }
+
+        var pauseIcon = GameObject.Find("Canvas/SafeAreaPanel/LevelManager/TopHudBar/PauseButton/PauseIcon")?.GetComponent<UnityEngine.UI.Image>();
+        Assert.IsNotNull(pauseIcon, "PauseButton must contain crisp PauseIcon.");
+        Assert.IsNotNull(pauseIcon.sprite, "PauseIcon sprite missing.");
     }
 }

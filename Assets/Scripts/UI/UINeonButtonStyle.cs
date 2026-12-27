@@ -49,6 +49,18 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         new Color(1.000f, 0.239f, 0.353f, 1f), // Coral Neon #FF3D5A
     };
 
+    [Header("Curated Random Press/Selection Colors (NOT hardcoded Pink!)")]
+    [SerializeField] private bool useRandomPressColor = true;
+    [SerializeField] private Color[] randomPressPalette =
+    {
+        new Color(0.000f, 0.302f, 1.000f, 1f), // Laser Cobalt #004DFF
+        new Color(0.902f, 0.000f, 0.404f, 1f), // Sunset Magenta #E60067
+        new Color(0.553f, 0.000f, 1.000f, 1f), // Ultra-Violet #8D00FF
+        new Color(0.851f, 0.467f, 0.000f, 1f), // Deep Amber-Orange #D97700
+        new Color(0.902f, 0.180f, 0.302f, 1f), // Coral Crimson #E62E4D
+        new Color(0.267f, 0.200f, 1.000f, 1f), // Royal Cobalt-Violet #4433FF
+    };
+
     [Header("Subtle Base Outline")]
     [SerializeField] private Color normalOutlineColor = new Color(0.220f, 0.251f, 0.439f, 0.65f);
     [SerializeField] private Vector2 innerOutlineDistance = new Vector2(2.4f, -2.4f);
@@ -60,6 +72,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private static UINeonButtonStyle activeSelectedButton;
     private static bool defaultOutlineSuppressed;
     private static int lastRandomAccentIndex = -1;
+    private static int lastRandomPressIndex = -1;
 
     private Image targetImage;
     private Image neonRimImage;
@@ -69,6 +82,8 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private Color baseLabelColor = Color.white;
     private Color currentRimColor;
     private bool hasCurrentRimColor;
+    private Color currentPressColor;
+    private bool hasCurrentPressColor;
     private bool isHovered;
     private bool isPressed;
     private bool isKeyboardSelected;
@@ -77,6 +92,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public bool HighlightOutlineByDefault => highlightOutlineByDefault;
     public bool IsSelectedState => isSelectedState;
     public Color CurrentAccentColor => hasCurrentRimColor ? currentRimColor : activeRimColor;
+    public Color CurrentPressColor => hasCurrentPressColor ? currentPressColor : pressedFillColor;
     public bool IsHovered => isHovered;
     public bool IsPressed => isPressed;
     public bool IsOutlineLitNow { get; private set; }
@@ -222,6 +238,35 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         return currentRimColor;
     }
 
+    private Color PickNextPressColor()
+    {
+        if (useRandomPressColor && randomPressPalette != null && randomPressPalette.Length > 0)
+        {
+            int nextIdx;
+            if (randomPressPalette.Length == 1)
+            {
+                nextIdx = 0;
+            }
+            else
+            {
+                nextIdx = Random.Range(0, randomPressPalette.Length);
+                if (nextIdx == lastRandomPressIndex)
+                {
+                    nextIdx = (nextIdx + 1) % randomPressPalette.Length;
+                }
+            }
+            lastRandomPressIndex = nextIdx;
+            currentPressColor = randomPressPalette[nextIdx];
+            hasCurrentPressColor = true;
+            currentRimColor = currentPressColor;
+            hasCurrentRimColor = true;
+            return currentPressColor;
+        }
+        currentPressColor = pressedFillColor;
+        hasCurrentPressColor = true;
+        return currentPressColor;
+    }
+
     public void SetBaseFillColor(Color fill)
     {
         normalFillColor = fill;
@@ -255,15 +300,16 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         else if (MusicReactiveVendingLEDs.Instance != null) energy = MusicReactiveVendingLEDs.Instance.NormalizedEnergy;
 
         float breath = 1f + energy * musicBreathWeight;
+        Color activePressCol = hasCurrentPressColor ? currentPressColor : pressedFillColor;
         Color restFill = isSelectedState ? selectedFillColor : normalFillColor;
-        Color targetFill = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
+        Color targetFill = !interactable ? disabledFillColor : (isPressed ? activePressCol : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
         Color targetInner = (interactable && isSelectedState) ? selectedOutlineColor : normalOutlineColor;
         Color targetRim = new Color(1f, 1f, 1f, 0f);
 
         if (glowOutline)
         {
             Color accent = hasCurrentRimColor ? currentRimColor : activeRimColor;
-            Color baseCol = isPressed ? pressedRimColor : accent;
+            Color baseCol = isPressed ? activePressCol : accent;
             Color rimCol = Color.Lerp(baseCol, Color.white, neonCoreWhiten);
             float rimAlpha = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
             rimCol.a = Mathf.Clamp01(rimAlpha * breath);
@@ -296,14 +342,15 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         bool glowOutline = interactable && (isHovered || isPressed || isKeyboardSelected || (highlightOutlineByDefault && !suppressed));
         IsOutlineLitNow = glowOutline;
 
+        Color activePressCol = hasCurrentPressColor ? currentPressColor : pressedFillColor;
         Color restFill = isSelectedState ? selectedFillColor : normalFillColor;
-        targetImage.color = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
+        targetImage.color = !interactable ? disabledFillColor : (isPressed ? activePressCol : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
         innerOutline.effectDistance = innerOutlineDistance;
 
         if (glowOutline)
         {
             Color accent = hasCurrentRimColor ? currentRimColor : activeRimColor;
-            Color baseCol = isPressed ? pressedRimColor : accent;
+            Color baseCol = isPressed ? activePressCol : accent;
             Color rimCol = Color.Lerp(baseCol, Color.white, neonCoreWhiten);
             rimCol.a = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
             innerOutline.effectColor = (isSelectedState && !isPressed) ? selectedOutlineColor : Color.Lerp(baseCol, Color.white, 0.22f);
@@ -362,6 +409,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (button != null && !button.interactable) return;
         isPressed = true;
         activePointerButton = this;
+        PickNextPressColor();
         defaultOutlineSuppressed = !highlightOutlineByDefault;
         if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
         {

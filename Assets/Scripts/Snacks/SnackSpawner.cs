@@ -68,8 +68,11 @@ public class SnackSpawner : MonoBehaviour
     [SerializeField] private bool tutorialSingleBonusAtATime = true;
 
     [Header("Snack Size & Color Variation (Inspector)")]
-    [Range(0.55f, 1.15f)] [SerializeField] private float regularMinScaleMultiplier = 0.78f;
-    [Range(0.85f, 1.50f)] [SerializeField] private float regularMaxScaleMultiplier = 1.24f;
+    [SerializeField] private bool enableRandomSnackScale = false;
+    [Range(0.75f, 1.25f)] [SerializeField] private float constantRegularScaleMultiplier = 1.0f;
+    [Range(0.75f, 1.25f)] [SerializeField] private float constantSpecialScaleMultiplier = 1.0f;
+    [Range(0.55f, 1.15f)] [SerializeField] private float regularMinScaleMultiplier = 1.0f;
+    [Range(0.85f, 1.50f)] [SerializeField] private float regularMaxScaleMultiplier = 1.0f;
     [Range(0.75f, 1.10f)] [SerializeField] private float specialMinScaleMultiplier = 0.88f;
     [Range(0.95f, 1.25f)] [SerializeField] private float specialMaxScaleMultiplier = 1.14f;
     [SerializeField] private bool enableRegularColorVariation = true;
@@ -105,6 +108,8 @@ public class SnackSpawner : MonoBehaviour
     public float NormalFirstBonusMaxDelay => normalFirstBonusMaxDelay;
     public float NormalFirstMalusMinDelay => normalFirstMalusMinDelay;
     public float TutorialFirstBonusDelay => tutorialFirstBonusDelay;
+    public bool EnableRandomSnackScale => enableRandomSnackScale;
+    public float ConstantRegularScaleMultiplier => constantRegularScaleMultiplier;
     public float RegularMinScaleMultiplier => regularMinScaleMultiplier;
     public float RegularMaxScaleMultiplier => regularMaxScaleMultiplier;
     public bool EnableRegularColorVariation => enableRegularColorVariation;
@@ -451,7 +456,9 @@ public class SnackSpawner : MonoBehaviour
         bool isRegular = config.itemType == SnackItemType.Regular && !config.IsHazardItem && !config.IsMalusItem;
         if (isRegular)
         {
-            scaleMult = Random.Range(regularMinScaleMultiplier, Mathf.Max(regularMinScaleMultiplier, regularMaxScaleMultiplier));
+            scaleMult = enableRandomSnackScale
+                ? Random.Range(regularMinScaleMultiplier, Mathf.Max(regularMinScaleMultiplier, regularMaxScaleMultiplier))
+                : constantRegularScaleMultiplier;
             variantColor = config.tintColor;
             if (enableRegularColorVariation && regularColorVariationPalette != null && regularColorVariationPalette.Length > 0)
             {
@@ -463,7 +470,9 @@ public class SnackSpawner : MonoBehaviour
         else
         {
             // Keep special items' red/green/mint color intact for instant gameplay readability!
-            scaleMult = Random.Range(specialMinScaleMultiplier, Mathf.Max(specialMinScaleMultiplier, specialMaxScaleMultiplier));
+            scaleMult = enableRandomSnackScale
+                ? Random.Range(specialMinScaleMultiplier, Mathf.Max(specialMinScaleMultiplier, specialMaxScaleMultiplier))
+                : constantSpecialScaleMultiplier;
             variantColor = config.tintColor;
         }
     }
