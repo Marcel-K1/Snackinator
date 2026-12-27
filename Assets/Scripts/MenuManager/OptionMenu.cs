@@ -386,7 +386,7 @@ public class OptionMenu : MonoBehaviour
 
     private static void ApplySegmentStyle(Image bg, TextMeshProUGUI lbl, bool active)
     {
-        Color fill = active ? SnackinatorTheme.LaserCobalt : SnackinatorTheme.DeepIndigo;
+        Color fill = active ? SnackinatorTheme.SunsetMagenta : SnackinatorTheme.DeepIndigo;
         if (bg != null)
         {
             if (bg.TryGetComponent(out UINeonButtonStyle style)) style.SetBaseFillColor(fill);

@@ -16,6 +16,7 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private RectTransform coinsTargetRect;
     [SerializeField] private RectTransform timeTargetRect;
     [SerializeField] private RectTransform comboTargetRect;
+    [SerializeField] private Transform coinSlotWorldTarget;
     [SerializeField] private Sprite scoreIcon;
     [SerializeField] private Sprite coinIcon;
     [SerializeField] private Sprite clockIcon;
@@ -60,6 +61,15 @@ public class KeepPlayerScore : MonoBehaviour
     {
         activeDifficulty = ProgressionManager.GetSelectedDifficultyDefinition();
 
+        if (scoreTargetRect == null && currentScore != null) scoreTargetRect = currentScore.rectTransform;
+        if (coinsTargetRect == null && liveCoinsText != null) coinsTargetRect = liveCoinsText.rectTransform;
+        if (comboTargetRect == null && comboStatusText != null) comboTargetRect = comboStatusText.rectTransform;
+        if (coinSlotWorldTarget == null)
+        {
+            var slotObj = GameObject.Find("CoinSlotGlow");
+            if (slotObj != null) coinSlotWorldTarget = slotObj.transform;
+        }
+
         if (highScoreText != null)
         {
             highScoreText.text = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)).ToString();
@@ -95,16 +105,18 @@ public class KeepPlayerScore : MonoBehaviour
         }
 
         Vector3 popupPos = snack.transform.position;
+        Color bonusGreen = SnackinatorTheme.SemanticBonusGreen;
+        Color malusRed = SnackinatorTheme.SignalRed;
 
         if (snack.IsHazard)
         {
             int pen = Mathf.RoundToInt(snack.Points);
             scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Format("flt_hazard_fmt", pen), signalRed, 1.05f);
-            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, pen.ToString(), signalRed, scoreTargetRect, 0.95f);
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Format("flt_hazard_fmt", pen), malusRed, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, pen.ToString(), malusRed, scoreTargetRect, 0.98f);
             if (snack.Config != null && Mathf.Abs(snack.Config.timeDelta) > 0.01f)
             {
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.55f, clockIcon, $"{Mathf.RoundToInt(snack.Config.timeDelta)}s", signalRed, timeTargetRect, 1.0f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.55f, clockIcon, $"{Mathf.RoundToInt(snack.Config.timeDelta)}s", malusRed, timeTargetRect, 1.0f);
             }
             RefreshScoreDisplay();
             return;
@@ -112,18 +124,28 @@ public class KeepPlayerScore : MonoBehaviour
 
         if (snack.ItemType == SnackItemType.ShrinkTrayMalus)
         {
-            if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink_2l"), signalRed, 1.05f);
-            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, shrinkIcon != null ? shrinkIcon : comboIcon, "SIZE -", signalRed, comboTargetRect, 0.95f);
+            int pen = Mathf.RoundToInt(snack.Points);
+            if (Mathf.Abs(snack.Points) > 0.01f)
+            {
+                scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.35f, scoreIcon, pen.ToString(), malusRed, scoreTargetRect, 0.98f);
+            }
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_shrink_2l"), malusRed, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, shrinkIcon != null ? shrinkIcon : comboIcon, "SIZE -", malusRed, comboTargetRect, 0.95f);
             RefreshScoreDisplay();
             return;
         }
 
         if (snack.ItemType == SnackItemType.SkewTrayMalus)
         {
-            if (Mathf.Abs(snack.Points) > 0.01f) scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
-            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew_2l"), amberColor, 1.05f);
-            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, skewIcon != null ? skewIcon : comboIcon, "TILT!", amberColor, comboTargetRect, 0.95f);
+            int pen = Mathf.RoundToInt(snack.Points);
+            if (Mathf.Abs(snack.Points) > 0.01f)
+            {
+                scoreData.PlayerScore = Mathf.Max(0f, scoreData.PlayerScore + snack.Points);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.35f, scoreIcon, pen.ToString(), malusRed, scoreTargetRect, 0.98f);
+            }
+            FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_skew_2l"), malusRed, 1.05f);
+            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, skewIcon != null ? skewIcon : comboIcon, "TILT!", malusRed, comboTargetRect, 0.95f);
             RefreshScoreDisplay();
             return;
         }
@@ -137,39 +159,43 @@ public class KeepPlayerScore : MonoBehaviour
         switch (snack.ItemType)
         {
             case SnackItemType.MagnetPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_magnet"), turqColor, 1.2f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, magnetIcon != null ? magnetIcon : comboIcon, "MAGNET", turqColor, comboTargetRect, 1.05f);
-                break;
-            case SnackItemType.ReturnCatchPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_return_catch"), mintColor, 1.2f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, returnCatchIcon != null ? returnCatchIcon : comboIcon, LocalizationManager.Get("flt_return_catch"), mintColor, comboTargetRect, 1.12f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_magnet"), bonusGreen, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, magnetIcon != null ? magnetIcon : comboIcon, "MAGNET", bonusGreen, comboTargetRect, 1.05f);
                 if (roundedGain > 0)
                 {
-                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 1.0f);
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", bonusGreen, scoreTargetRect, 1.02f);
+                }
+                break;
+            case SnackItemType.ReturnCatchPowerUp:
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_return_catch"), bonusGreen, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, returnCatchIcon != null ? returnCatchIcon : comboIcon, LocalizationManager.Get("flt_return_catch"), bonusGreen, comboTargetRect, 1.12f);
+                if (roundedGain > 0)
+                {
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", bonusGreen, scoreTargetRect, 1.02f);
                 }
                 break;
             case SnackItemType.TimeBonusPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), mintColor, 1.2f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", mintColor, timeTargetRect, 1.22f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_time"), bonusGreen, 1.2f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, clockIcon, $"+{Mathf.RoundToInt(snack.Config != null ? snack.Config.timeDelta : 5f)}s", bonusGreen, timeTargetRect, 1.22f);
                 if (roundedGain > 0)
                 {
-                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", amberColor, scoreTargetRect, 1.05f);
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", bonusGreen, scoreTargetRect, 1.05f);
                 }
                 break;
             case SnackItemType.FeverPowerUp:
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_fever"), coralColor, 1.3f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, comboIcon, "x2!", coralColor, comboTargetRect, 1.18f);
+                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, LocalizationManager.Get("flt_fever"), bonusGreen, 1.3f);
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, comboIcon, "x2!", bonusGreen, comboTargetRect, 1.18f);
+                if (roundedGain > 0)
+                {
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.down * 0.45f, scoreIcon, $"+{roundedGain}", bonusGreen, scoreTargetRect, 1.05f);
+                }
                 break;
             default:
-                string msg = mult > 1
-                    ? $"+{roundedGain} x{mult}"
-                    : $"+{roundedGain}";
-                Color col = mult >= 3 ? coralColor : amberColor;
-                FloatingTextPool.Instance?.SpawnAtWorld(popupPos, msg, col, mult > 1 ? 1.12f : 0.95f);
-                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, $"+{roundedGain}", col, scoreTargetRect, mult > 1 ? 1.12f : 1.02f);
+                string scoreLabel = mult > 1 ? $"+{roundedGain} x{mult}" : $"+{roundedGain}";
+                FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, scoreLabel, bonusGreen, scoreTargetRect, mult > 1 ? 1.12f : 1.02f);
                 if (mult >= 2)
                 {
-                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", coralColor, comboTargetRect, 0.98f);
+                    FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", bonusGreen, comboTargetRect, 0.98f);
                 }
                 break;
         }
@@ -178,7 +204,17 @@ public class KeepPlayerScore : MonoBehaviour
         RefreshScoreDisplay();
         if (lastLiveCoins > prevCoins)
         {
-            FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.right * 0.50f, coinIcon, $"+{lastLiveCoins - prevCoins}", amberColor, coinsTargetRect, 1.08f);
+            int coinDelta = lastLiveCoins - prevCoins;
+            if (CoinSlotInsertPool.Instance != null)
+            {
+                CoinSlotInsertPool.Instance.SpawnCoinInsertFromWorld(
+                    popupPos + Vector3.right * 0.35f,
+                    coinDelta,
+                    coinSlotWorldTarget,
+                    null,
+                    coinsTargetRect,
+                    () => VendingMachineDetailFX.Instance?.TriggerCoinSlotInsertFlash());
+            }
         }
     }
 

@@ -26,13 +26,13 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private float glowMaxAlpha = 1.00f;
     [SerializeField] private float catchGlowSpike = 0.30f;
     [SerializeField] private float musicGlowWeight = 0.38f;
-    [SerializeField] private float glowEmissionBase = 1.65f;
+    [SerializeField] private float glowEmissionBase = 1.25f;
 
     [Header("Single Coupled URP 2D Spotlight Per Arm (Player X + Arm Y)")]
     [SerializeField] private Light2D leftTipLight2D;
     [SerializeField] private Light2D rightTipLight2D;
-    [SerializeField] private float tipSpotBaseIntensity = 11.5f;
-    [SerializeField] private float tipSpotBeatBoost = 3.2f;
+    [SerializeField] private float tipSpotBaseIntensity = 3.8f;
+    [SerializeField] private float tipSpotBeatBoost = 0.85f;
     [SerializeField] private float aimSmoothSpeed = 7.5f;
     [SerializeField] private float leftMinWorldAngle = -88f;
     [SerializeField] private float leftMaxWorldAngle = -14f;
@@ -213,13 +213,13 @@ public class GameRobotArmsController : MonoBehaviour
 
         // Single strong spotlight per arm, aimed cleanly at (playerX, armY) — NO random wander!
         float drive = Mathf.Clamp01(musicEnergy * 0.55f + beat * 0.26f + kickT * 0.45f);
-        float targetIntensity = tipSpotBaseIntensity + drive * tipSpotBeatBoost + kickT * 0.9f;
+        float targetIntensity = tipSpotBaseIntensity + drive * tipSpotBeatBoost + kickT * 0.45f;
         float colorLerp = Mathf.Clamp01(dt * 4.5f);
         float intLerp = Mathf.Clamp01(dt * 5.0f);
         float aimLerp = Mathf.Clamp01(dt * aimSmoothSpeed);
 
-        Color leftSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(leftCol, Color.white, 0.28f);
-        Color rightSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(rightCol, Color.white, 0.28f);
+        Color leftSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(leftCol, Color.white, 0.10f);
+        Color rightSpotBeamCol = recoilT > 0.05f ? hazardGlowColor : Color.Lerp(rightCol, Color.white, 0.10f);
         AimSpotlight(leftTipLight2D, targetWorld, leftMinWorldAngle, leftMaxWorldAngle, leftSpotBeamCol, targetIntensity, colorLerp, intLerp, aimLerp);
         AimSpotlight(rightTipLight2D, targetWorld, rightMinWorldAngle, rightMaxWorldAngle, rightSpotBeamCol, targetIntensity, colorLerp, intLerp, aimLerp);
     }

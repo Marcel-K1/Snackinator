@@ -24,9 +24,9 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [SerializeField] private Light2D[] discoLights2D;
     [SerializeField] private float globalBaseIntensity = 0.78f;
     [SerializeField] private float globalEnergyBoost = 0.14f;
-    [SerializeField] private float spotBaseIntensity = 3.4f;
-    [SerializeField] private float spotEnergyBoost = 1.15f;
-    [SerializeField] private float beatLightSpike = 0.45f;
+    [SerializeField] private float spotBaseIntensity = 2.3f;
+    [SerializeField] private float spotEnergyBoost = 0.65f;
+    [SerializeField] private float beatLightSpike = 0.25f;
     [SerializeField] private float spotSweepAngle = 9.0f;
     [SerializeField] private float spotSweepSpeed = 0.40f;
 

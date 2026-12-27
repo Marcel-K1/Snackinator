@@ -1363,9 +1363,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497662
-  m_FalloffIntensity: 0.24
+  m_FalloffIntensity: 0.58
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 11.5
+  m_Intensity: 3.8
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1392,9 +1392,9 @@ MonoBehaviour:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_PointLightInnerAngle: 48
-  m_PointLightOuterAngle: 84
-  m_PointLightInnerRadius: 7.5
-  m_PointLightOuterRadius: 34
+  m_PointLightOuterAngle: 80
+  m_PointLightInnerRadius: 4.5
+  m_PointLightOuterRadius: 26
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1543,9 +1543,9 @@ MonoBehaviour:
     rid: -2
   m_SelectionSources:
     rid: 7603145498386497663
-  m_FalloffIntensity: 0.24
+  m_FalloffIntensity: 0.58
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 11.5
+  m_Intensity: 3.8
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -1572,9 +1572,9 @@ MonoBehaviour:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_PointLightInnerAngle: 48
-  m_PointLightOuterAngle: 84
-  m_PointLightInnerRadius: 7.5
-  m_PointLightOuterRadius: 34
+  m_PointLightOuterAngle: 80
+  m_PointLightInnerRadius: 4.5
+  m_PointLightOuterRadius: 26
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -1679,9 +1679,9 @@ MonoBehaviour:
   - {fileID: 393419874}
   globalBaseIntensity: 0.78
   globalEnergyBoost: 0.14
-  spotBaseIntensity: 3.4
-  spotEnergyBoost: 1.15
-  beatLightSpike: 0.45
+  spotBaseIntensity: 2.3
+  spotEnergyBoost: 0.65
+  beatLightSpike: 0.25
   spotSweepAngle: 5
   spotSweepSpeed: 1.15
   sensitivity: 15
@@ -1744,6 +1744,82 @@ Transform:
   - {fileID: 1948775414}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &171288811
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 171288812}
+  - component: {fileID: 171288814}
+  - component: {fileID: 171288813}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &171288812
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171288811}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1337057197}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0.00000047683716, y: 0.00000047683716}
+  m_SizeDelta: {x: 14.814812, y: 14.814812}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &171288813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171288811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1.35
+--- !u!222 &171288814
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171288811}
+  m_CullTransparentMesh: 1
 --- !u!1 &173399209
 GameObject:
   m_ObjectHideFlags: 0
@@ -2853,6 +2929,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1326870895}
   - {fileID: 1017141223}
   m_Father: {fileID: 23225793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2876,14 +2953,15 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
   disabledFillColor: {r: 0.043, g: 0.051, b: 0.106, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
-  rimOutset: {x: 6, y: 6}
+  rimOutset: {x: 10, y: 10}
   activeRimColor: {r: 0, g: 0.302, b: 1, a: 1}
   pressedRimColor: {r: 1, g: 0, b: 0.498, a: 1}
   defaultRimAlpha: 0.94
@@ -2947,7 +3025,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3043,6 +3121,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1102181585}
   - {fileID: 491516934}
   - {fileID: 664842797}
   m_Father: {fileID: 796383086}
@@ -3121,7 +3200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3169,7 +3248,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 315453926}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -3192,8 +3271,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -3753,7 +3833,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -332, y: 31}
+  m_AnchoredPosition: {x: 240, y: 31}
   m_SizeDelta: {x: 170, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &341840873
@@ -4359,7 +4439,7 @@ MonoBehaviour:
     rid: 7603145498386497666
   m_FalloffIntensity: 0.35
   m_Color: {r: 0.5529412, g: 0, b: 1, a: 1}
-  m_Intensity: 3.4
+  m_Intensity: 2.3
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -4753,6 +4833,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Snackinator.Runtime::FlyingDeltaPool
   targetCanvas: {fileID: 1581654196}
   fontAsset: {fileID: 11400000, guid: 60d145c874bf3f14995964e618bbd92e, type: 2}
+  pillBackgroundSprite: {fileID: 21300000, guid: 2adb62f6511e4686cb2b6ef7db699977, type: 3}
   poolSize: 18
   flightDuration: 0.72
   arcHeightPx: 105
@@ -6644,6 +6725,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 168722285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &553467086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 553467087}
+  - component: {fileID: 553467089}
+  - component: {fileID: 553467088}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &553467087
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553467086}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1061358250}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -0.00000047683716, y: -0.00000047683716}
+  m_SizeDelta: {x: 11.1111145, y: 11.1111145}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &553467088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553467086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1.8
+--- !u!222 &553467089
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553467086}
+  m_CullTransparentMesh: 1
 --- !u!1 &555923662
 GameObject:
   m_ObjectHideFlags: 0
@@ -9404,6 +9561,70 @@ Transform:
   m_Children: []
   m_Father: {fileID: 28773389}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &829642996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 829642997}
+  - component: {fileID: 829642998}
+  m_Layer: 0
+  m_Name: CoinSlotInsertPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &829642997
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829642996}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1581654197}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &829642998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829642996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e42e6abb3355e76c98c8ff63a0264e58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Snackinator.Runtime::CoinSlotInsertPool
+  targetCanvas: {fileID: 1581654196}
+  coinSprite: {fileID: 21300000, guid: c2eb0e6009ed57fbca09032ca2c73951, type: 3}
+  slotFlashSprite: {fileID: 21300000, guid: b15832a072a2c6b1ca2a2d226be5478e, type: 3}
+  poolSize: 12
+  approachDuration: 0.36
+  insertDuration: 0.24
+  coinSizePx: 56
+  approachOffsetXPx: -46
+  approachOffsetYPx: -6
+  insertDepthXPx: 22
+  arcHeightPx: 95
+  staggerDelay: 0.08
+  punchScale: 1.28
+  punchDuration: 0.22
+  flashDuration: 0.22
 --- !u!1 &830032204
 GameObject:
   m_ObjectHideFlags: 0
@@ -11911,7 +12132,7 @@ MonoBehaviour:
     rid: 7603145498386497665
   m_FalloffIntensity: 0.35
   m_Color: {r: 1, g: 0.6901961, b: 0, a: 1}
-  m_Intensity: 3.4
+  m_Intensity: 2.3
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: bd46466f00000000a55acbeei
@@ -11962,6 +12183,82 @@ MonoBehaviour:
         m_SelectedHashCode: 3
         m_SelectedSource:
           rid: -2
+--- !u!1 &1037070473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1037070474}
+  - component: {fileID: 1037070476}
+  - component: {fileID: 1037070475}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1037070474
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037070473}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1853140737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1037070475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037070473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1037070476
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1037070473}
+  m_CullTransparentMesh: 1
 --- !u!1 &1042760388
 GameObject:
   m_ObjectHideFlags: 0
@@ -12243,6 +12540,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 553467087}
   - {fileID: 72611865}
   m_Father: {fileID: 23225793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -12266,14 +12564,15 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.098, g: 0.11, b: 0.22, a: 0.98}
   pressedFillColor: {r: 1, g: 0, b: 0.498, a: 1}
   disabledFillColor: {r: 0.043, g: 0.051, b: 0.106, a: 0.72}
   neonRimSprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
-  rimOutset: {x: 6, y: 6}
+  rimOutset: {x: 10, y: 10}
   activeRimColor: {r: 0, g: 0.302, b: 1, a: 1}
   pressedRimColor: {r: 1, g: 0, b: 0.498, a: 1}
   defaultRimAlpha: 0.94
@@ -12337,7 +12636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -13081,6 +13380,158 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Snackinator.Runtime::LocalizedText
   localizationKey: lbl_controls
+--- !u!1 &1102181584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1102181585}
+  - component: {fileID: 1102181587}
+  - component: {fileID: 1102181586}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1102181585
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102181584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 315453927}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1102181586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102181584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1102181587
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102181584}
+  m_CullTransparentMesh: 1
+--- !u!1 &1103126058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1103126059}
+  - component: {fileID: 1103126061}
+  - component: {fileID: 1103126060}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1103126059
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103126058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1647379774}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1103126060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103126058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1103126061
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103126058}
+  m_CullTransparentMesh: 1
 --- !u!1 &1108215900
 GameObject:
   m_ObjectHideFlags: 0
@@ -13980,10 +14431,11 @@ MonoBehaviour:
   difficultyBadgeText: {fileID: 1169233153}
   keypadMiniDisplayText: {fileID: 408408976}
   scoreData: {fileID: 11400000, guid: 7f14849a4bd558345b9a4a85034b4550, type: 2}
-  scoreTargetRect: {fileID: 0}
+  scoreTargetRect: {fileID: 1339604434}
   coinsTargetRect: {fileID: 1129517285}
-  timeTargetRect: {fileID: 0}
-  comboTargetRect: {fileID: 0}
+  timeTargetRect: {fileID: 1639998770}
+  comboTargetRect: {fileID: 1042760391}
+  coinSlotWorldTarget: {fileID: 2094256516}
   scoreIcon: {fileID: 0}
   coinIcon: {fileID: 0}
   clockIcon: {fileID: 0}
@@ -14225,7 +14677,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 222, y: -35}
+  m_AnchoredPosition: {x: -350, y: -35}
   m_SizeDelta: {x: 240, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1171010082
@@ -15777,6 +16229,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1306562538}
   m_CullTransparentMesh: 1
+--- !u!1 &1326870894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1326870895}
+  - component: {fileID: 1326870897}
+  - component: {fileID: 1326870896}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1326870895
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326870894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 304196982}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -0.00000047683716, y: -0.00000047683716}
+  m_SizeDelta: {x: 11.1111145, y: 11.1111145}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1326870896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326870894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1.8
+--- !u!222 &1326870897
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326870894}
+  m_CullTransparentMesh: 1
 --- !u!1 &1330540028
 GameObject:
   m_ObjectHideFlags: 0
@@ -16067,6 +16595,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 171288812}
   - {fileID: 555923663}
   - {fileID: 434395635}
   m_Father: {fileID: 1936869668}
@@ -16091,8 +16620,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -16182,7 +16712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -16244,7 +16774,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -350, y: 0}
+  m_AnchoredPosition: {x: 222, y: 0}
   m_SizeDelta: {x: 272, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1339604435
@@ -16742,7 +17272,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 222, y: -2}
+  m_AnchoredPosition: {x: -350, y: -2}
   m_SizeDelta: {x: 240, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1375732310
@@ -17155,6 +17685,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2133474687}
   - {fileID: 1278575011}
   m_Father: {fileID: 213933036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -17232,7 +17763,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -17280,7 +17811,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1424757673}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -17303,8 +17834,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -18152,6 +18684,7 @@ RectTransform:
   - {fileID: 1937877311}
   - {fileID: 88310015}
   - {fileID: 402698285}
+  - {fileID: 829642997}
   - {fileID: 1936869668}
   - {fileID: 1129517285}
   - {fileID: 127464675}
@@ -18728,7 +19261,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -18760,8 +19293,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -18815,6 +19349,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1946296498}
   - {fileID: 400806654}
   - {fileID: 1552655272}
   - {fileID: 1254855228}
@@ -19032,7 +19567,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 222, y: 0}
+  m_AnchoredPosition: {x: -350, y: 0}
   m_SizeDelta: {x: 272, y: 104}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1639998771
@@ -19338,6 +19873,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1103126059}
   - {fileID: 1704376186}
   - {fileID: 2075733833}
   m_Father: {fileID: 2029481830}
@@ -19416,7 +19952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -19464,7 +20000,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1647379773}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -19487,8 +20023,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -19787,7 +20324,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 142, y: 33}
+  m_AnchoredPosition: {x: -430, y: 33}
   m_SizeDelta: {x: 34, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1701039638
@@ -20042,6 +20579,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720991694}
+  m_CullTransparentMesh: 1
+--- !u!1 &1726245399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1726245400}
+  - component: {fileID: 1726245402}
+  - component: {fileID: 1726245401}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1726245400
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726245399}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2011447459}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0.00000047683716, y: 0.00000047683716}
+  m_SizeDelta: {x: 14.814812, y: 14.814812}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1726245401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726245399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1.35
+--- !u!222 &1726245402
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726245399}
   m_CullTransparentMesh: 1
 --- !u!1 &1728064707
 GameObject:
@@ -20309,7 +20922,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -350, y: -15}
+  m_AnchoredPosition: {x: 222, y: -15}
   m_SizeDelta: {x: 240, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1736762908
@@ -21167,6 +21780,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1037070474}
   - {fileID: 1330540029}
   - {fileID: 728217132}
   m_Father: {fileID: 796383086}
@@ -21245,7 +21859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -21293,7 +21907,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1853140736}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -21316,8 +21930,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -22357,6 +22972,82 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1944903161}
   m_CullTransparentMesh: 1
+--- !u!1 &1946296497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1946296498}
+  - component: {fileID: 1946296500}
+  - component: {fileID: 1946296499}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1946296498
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946296497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614122705}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1946296499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946296497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1946296500
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1946296497}
+  m_CullTransparentMesh: 1
 --- !u!1 &1948775413
 GameObject:
   m_ObjectHideFlags: 0
@@ -23052,6 +23743,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1726245400}
   - {fileID: 1132917360}
   m_Father: {fileID: 796383086}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -23083,7 +23775,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2011447458}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -23104,7 +23796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.075, g: 0.105, b: 0.22, a: 0.96}
+  m_Color: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23200,8 +23892,9 @@ MonoBehaviour:
   highlightOutlineByDefault: 0
   disableAutomaticNavigation: 1
   isSelectedState: 0
-  selectedFillColor: {r: 0.106, g: 0.165, b: 0.42, a: 0.98}
+  selectedFillColor: {r: 0.135, g: 0.105, b: 0.285, a: 0.98}
   selectedOutlineColor: {r: 1, g: 0.69, b: 0, a: 1}
+  selectedRimAlpha: 0.86
   normalFillColor: {r: 0.067, g: 0.082, b: 0.173, a: 0.97}
   defaultLitFillColor: {r: 0.09803922, g: 0.10980392, b: 0.21960784, a: 1}
   pressedFillColor: {r: 1, g: 0, b: 0.49803922, a: 1}
@@ -23862,7 +24555,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -418, y: 31}
+  m_AnchoredPosition: {x: 154, y: 31}
   m_SizeDelta: {x: 34, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2038916583
@@ -24706,7 +25399,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 232, y: 33}
+  m_AnchoredPosition: {x: -340, y: 33}
   m_SizeDelta: {x: 170, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2112929305
@@ -24865,11 +25558,11 @@ MonoBehaviour:
   glowMaxAlpha: 1
   catchGlowSpike: 0.48
   musicGlowWeight: 0.45
-  glowEmissionBase: 1.65
+  glowEmissionBase: 1.25
   leftTipLight2D: {fileID: 126449561}
   rightTipLight2D: {fileID: 144108279}
-  tipSpotBaseIntensity: 11.5
-  tipSpotBeatBoost: 3.2
+  tipSpotBaseIntensity: 3.8
+  tipSpotBeatBoost: 0.85
   aimSmoothSpeed: 7.5
   leftMinWorldAngle: -88
   leftMaxWorldAngle: -14
@@ -25151,6 +25844,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 168722285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2133474686
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2133474687}
+  - component: {fileID: 2133474689}
+  - component: {fileID: 2133474688}
+  m_Layer: 0
+  m_Name: NeonLedRim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2133474687
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133474686}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1424757674}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 20, y: 20}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2133474688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133474686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: cc6bf5af17fd924ef91bf6de79a6d535, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 0
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2133474689
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133474686}
+  m_CullTransparentMesh: 1
 --- !u!1 &2141651269
 GameObject:
   m_ObjectHideFlags: 0

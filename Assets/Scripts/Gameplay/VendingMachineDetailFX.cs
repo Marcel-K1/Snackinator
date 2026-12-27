@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class VendingMachineDetailFX : MonoBehaviour
 {
+    public static VendingMachineDetailFX Instance { get; private set; }
+
     [Header("Keypad 3x4 Glows (Index 0..11)")]
     [SerializeField] private SpriteRenderer[] keypadKeys;
 
@@ -34,6 +36,7 @@ public class VendingMachineDetailFX : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         mpb = new MaterialPropertyBlock();
         if (playerMovement == null)
         {
@@ -44,6 +47,19 @@ public class VendingMachineDetailFX : MonoBehaviour
             keyFlashes = new float[keypadKeys.Length];
         }
         chuteFlashColor = amberColor;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+    public void TriggerCoinSlotInsertFlash()
+    {
+        coinFlash = 1.25f;
     }
 
     private void Start()

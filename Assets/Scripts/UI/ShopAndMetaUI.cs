@@ -254,6 +254,11 @@ public class ShopAndMetaUI : MonoBehaviour
                 }
             }
 
+            if (difficultyButtons != null && i < difficultyButtons.Length && difficultyButtons[i] != null)
+            {
+                difficultyButtons[i].interactable = unlocked;
+            }
+
             if (difficultyBackgrounds != null && i < difficultyBackgrounds.Length && difficultyBackgrounds[i] != null)
             {
                 if (difficultyBackgrounds[i].TryGetComponent(out UINeonButtonStyle bs))
@@ -264,11 +269,6 @@ public class ShopAndMetaUI : MonoBehaviour
                 {
                     difficultyBackgrounds[i].color = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
                 }
-            }
-
-            if (difficultyButtons != null && i < difficultyButtons.Length && difficultyButtons[i] != null)
-            {
-                difficultyButtons[i].interactable = unlocked;
             }
         }
     }

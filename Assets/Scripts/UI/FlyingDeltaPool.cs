@@ -15,6 +15,7 @@ public class FlyingDeltaPool : MonoBehaviour
     [Header("References")]
     [SerializeField] private Canvas targetCanvas;
     [SerializeField] private TMP_FontAsset fontAsset;
+    [SerializeField] private Sprite pillBackgroundSprite;
 
     [Header("Flight Tuning (Inspector)")]
     [Min(4)] [SerializeField] private int poolSize = 20;
@@ -29,8 +30,10 @@ public class FlyingDeltaPool : MonoBehaviour
     {
         public GameObject go;
         public RectTransform rect;
+        public Image bg;
         public Image icon;
         public TextMeshProUGUI label;
+        public Color baseBgColor;
         public Vector2 startLocal;
         public Vector2 controlLocal;
         public Vector2 endLocal;
@@ -88,9 +91,15 @@ public class FlyingDeltaPool : MonoBehaviour
             var rt = go.GetComponent<RectTransform>();
             rt.sizeDelta = new Vector2(210f, 68f);
 
-            // Subtle dark pill backing so flying icons & numbers pop sharply over neon LEDs
+            // Subtle rounded dark pill backing so flying icons & numbers pop sharply over neon LEDs
             var bgImg = go.AddComponent<Image>();
-            bgImg.color = new Color(0.03f, 0.05f, 0.13f, 0.72f);
+            if (pillBackgroundSprite != null)
+            {
+                bgImg.sprite = pillBackgroundSprite;
+                bgImg.type = Image.Type.Sliced;
+                bgImg.pixelsPerUnitMultiplier = 1.6f;
+            }
+            bgImg.color = new Color(0.03f, 0.05f, 0.13f, 0.82f);
             bgImg.raycastTarget = false;
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -120,6 +129,7 @@ public class FlyingDeltaPool : MonoBehaviour
             {
                 go = go,
                 rect = rt,
+                bg = bgImg,
                 icon = img,
                 label = tmp,
                 active = false,
@@ -221,6 +231,19 @@ public class FlyingDeltaPool : MonoBehaviour
         item.label.rectTransform.anchoredPosition = hasIcon ? new Vector2(22f, 0f) : Vector2.zero;
         item.label.alignment = hasIcon ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center;
 
+        if (item.bg != null)
+        {
+            if (pillBackgroundSprite != null && item.bg.sprite != pillBackgroundSprite)
+            {
+                item.bg.sprite = pillBackgroundSprite;
+                item.bg.type = Image.Type.Sliced;
+                item.bg.pixelsPerUnitMultiplier = 1.6f;
+            }
+            Color bgCol = Color.Lerp(new Color(0.03f, 0.05f, 0.13f, 0.82f), new Color(color.r, color.g, color.b, 0.82f), 0.14f);
+            item.baseBgColor = bgCol;
+            item.bg.color = bgCol;
+        }
+
         item.rect.anchoredPosition = startLocal;
         item.rect.localScale = Vector3.one * (0.7f * item.peakScale);
         item.go.transform.SetAsLastSibling();
@@ -263,6 +286,12 @@ public class FlyingDeltaPool : MonoBehaviour
             Color c = item.baseColor;
             c.a = alpha;
             item.label.color = c;
+            if (item.bg != null)
+            {
+                Color bc = item.baseBgColor;
+                bc.a = item.baseBgColor.a * alpha;
+                item.bg.color = bc;
+            }
             if (item.icon.gameObject.activeSelf)
             {
                 item.icon.color = new Color(1f, 1f, 1f, alpha);

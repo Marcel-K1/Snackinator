@@ -101,7 +101,7 @@ public class SnackinatorAssetPostprocessor : AssetPostprocessor
         }
         else if (fileName == "ui_neon_rim.png")
         {
-            settings.spriteBorder = new Vector4(64f, 64f, 64f, 64f);
+            settings.spriteBorder = new Vector4(36f, 36f, 36f, 36f);
             settings.spriteMeshType = SpriteMeshType.FullRect;
         }
         else if (fileName == "vfx_thruster_plume.png")

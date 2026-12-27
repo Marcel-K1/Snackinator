@@ -755,11 +755,107 @@ public class PipelineV5VerificationTests
         foreach (var l in lights)
         {
             if (l.name == "LeftArmTipLight2D" || l.name == "RightArmTipLight2D")
-                Assert.GreaterOrEqual(l.intensity, 10f, $"{l.name} must be significantly brighter.");
+            {
+                Assert.GreaterOrEqual(l.intensity, 2.5f, $"{l.name} must remain bright enough for clear 80s contrast.");
+                Assert.LessOrEqual(l.intensity, 5.5f, $"V15: {l.name} spotlight must be balanced without overexposure.");
+            }
         }
 
         var pauseIcon = GameObject.Find("Canvas/SafeAreaPanel/LevelManager/TopHudBar/PauseButton/PauseIcon")?.GetComponent<UnityEngine.UI.Image>();
         Assert.IsNotNull(pauseIcon, "PauseButton must contain crisp PauseIcon.");
         Assert.IsNotNull(pauseIcon.sprite, "PauseIcon sprite missing.");
+    }
+
+    [Test]
+    public void V15_CoinInsert_TopRightScoreFlight_BalancedSpots_And_ButtonOutlines_Valid()
+    {
+        // 1. ui_neon_rim 9-slice border matches ui_arcade_badge curve
+        var rimImp = AssetImporter.GetAtPath("Assets/Sprites/ui_neon_rim.png") as TextureImporter;
+        Assert.IsNotNull(rimImp, "ui_neon_rim.png importer missing.");
+        Assert.AreEqual(new Vector4(36f, 36f, 36f, 36f), rimImp.spriteBorder, "ui_neon_rim spriteBorder must be (36,36,36,36).");
+
+        // 2. Game.unity: CoinSlotInsertPool, top-right score target, coinSlotWorldTarget, balanced spots
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var gameCoinPool = Object.FindAnyObjectByType<CoinSlotInsertPool>(FindObjectsInactive.Include);
+        Assert.IsNotNull(gameCoinPool, "Game.unity must contain CoinSlotInsertPool.");
+        Assert.IsNotNull(gameCoinPool.CoinSprite, "Game CoinSlotInsertPool must wire coinSprite.");
+
+        var kps = Object.FindAnyObjectByType<KeepPlayerScore>(FindObjectsInactive.Include);
+        Assert.IsNotNull(kps);
+        var kso = new SerializedObject(kps);
+        var scoreRect = kso.FindProperty("scoreTargetRect").objectReferenceValue as RectTransform;
+        Assert.IsNotNull(scoreRect, "KeepPlayerScore.scoreTargetRect must be wired.");
+        Assert.Greater(scoreRect.anchoredPosition.x, 0f, "Score target must sit in the top-right HUD area.");
+        Assert.IsNotNull(kso.FindProperty("coinSlotWorldTarget").objectReferenceValue, "KeepPlayerScore.coinSlotWorldTarget must be wired.");
+
+        var gameLights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        Assert.LessOrEqual(gameLights.Length, 6, "Game Light2D budget exceeded.");
+        foreach (var l in gameLights)
+        {
+            if (l.name == "LeftArmTipLight2D" || l.name == "RightArmTipLight2D")
+            {
+                Assert.GreaterOrEqual(l.intensity, 2.5f);
+                Assert.LessOrEqual(l.intensity, 5.5f);
+            }
+        }
+
+        // 3. MainMenu.unity: CoinSlotInsertPool draw order, CoinSlotAnchor, DiffBtn_0/1/2 outlines
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var menuCoinPool = Object.FindAnyObjectByType<CoinSlotInsertPool>(FindObjectsInactive.Include);
+        Assert.IsNotNull(menuCoinPool, "MainMenu.unity must contain CoinSlotInsertPool.");
+        var menuCanvasTr = GameObject.Find("Canvas").transform;
+        var optTr = menuCanvasTr.Find("OptionsMenu");
+        var shopTr = menuCanvasTr.Find("ShopPanel");
+        Assert.IsNotNull(optTr, "Canvas/OptionsMenu missing.");
+        Assert.IsNotNull(shopTr, "Canvas/ShopPanel missing.");
+        Assert.Greater(optTr.GetSiblingIndex(), menuCoinPool.transform.GetSiblingIndex(), "OptionsMenu must draw ABOVE CoinSlotInsertPool.");
+        Assert.Greater(shopTr.GetSiblingIndex(), menuCoinPool.transform.GetSiblingIndex(), "ShopPanel must draw ABOVE CoinSlotInsertPool.");
+
+        var catcher = Object.FindAnyObjectByType<MenuRobotCatcher>(FindObjectsInactive.Include);
+        Assert.IsNotNull(catcher);
+        Assert.IsNotNull(catcher.CoinSlotAnchor, "MenuRobotCatcher.coinSlotAnchor must be wired.");
+
+        foreach (var dn in new[] { "DiffBtn_0", "DiffBtn_1", "DiffBtn_2" })
+        {
+            var go = GameObject.Find("Canvas/MainMenu/DifficultyRow/" + dn);
+            Assert.IsNotNull(go, $"{dn} missing.");
+            var st = go.GetComponent<UINeonButtonStyle>();
+            Assert.IsNotNull(st, $"{dn} missing UINeonButtonStyle.");
+            Assert.IsNotNull(st.NeonRimSprite, $"{dn} missing NeonRimSprite.");
+            Assert.AreEqual("ui_neon_rim", st.NeonRimSprite.name);
+            foreach (var ol in go.GetComponents<UnityEngine.UI.Outline>())
+            {
+                Assert.IsFalse(ol.enabled, $"{dn} legacy Outline must be disabled to prevent jagged artifacts.");
+            }
+        }
+        Assert.LessOrEqual(Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude).Length, 5, "MainMenu Light2D budget exceeded.");
+
+        // 4. UINeonButtonStyle PPU scaling & selected-state rim
+        UINeonButtonStyle.ResetFocusState();
+        var tGo = new GameObject("PpuTestBtn", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        try
+        {
+            var img = tGo.GetComponent<UnityEngine.UI.Image>();
+            img.pixelsPerUnitMultiplier = 1.8f;
+            var st = tGo.GetComponent<UINeonButtonStyle>();
+            var sso = new SerializedObject(st);
+            sso.FindProperty("neonRimSprite").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/ui_neon_rim.png");
+            sso.ApplyModifiedPropertiesWithoutUndo();
+            st.SyncRimNow();
+            Assert.AreEqual(1.8f, st.NeonRimImage.pixelsPerUnitMultiplier, 0.001f, "NeonRimImage PPU must mirror button PPU.");
+
+            st.SetSelectedState(true);
+            Assert.IsFalse(st.IsOutlineLitNow, "Selected state must keep IsOutlineLitNow false until hovered.");
+            Assert.Greater(st.NeonRimImage.color.a, 0.5f, "Selected state must illuminate NeonRimImage cleanly.");
+        }
+        finally
+        {
+            UINeonButtonStyle.ResetFocusState();
+            Object.DestroyImmediate(tGo);
+        }
+
+        // 5. OptionMenu active language segment uses SunsetMagenta (NOT LaserCobalt blue)
+        string optCode = File.ReadAllText("Assets/Scripts/MenuManager/OptionMenu.cs");
+        StringAssert.Contains("active ? SnackinatorTheme.SunsetMagenta", optCode, "OptionMenu active language segment must use SunsetMagenta.");
     }
 }

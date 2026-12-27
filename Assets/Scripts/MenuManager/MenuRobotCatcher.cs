@@ -17,14 +17,15 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private Sprite lookUpSprite;
 
     [Header("Look-Up Anticipation State (Inspector)")]
-    [Min(0.1f)] [SerializeField] private float lookUpAfterReactionDuration = 0.72f;
-    [SerializeField] private float lookUpHeightThresholdY = 2.6f;
-    [SerializeField] private float lookUpScaleLiftY = 1.045f;
-    [SerializeField] private float lookUpPosLiftY = 0.09f;
+    [Min(0.1f)] [SerializeField] private float lookUpAfterReactionDuration = 0.90f;
+    [SerializeField] private float lookUpHeightThresholdY = 1.35f;
+    [SerializeField] private float lookUpScaleLiftY = 1.055f;
+    [SerializeField] private float lookUpPosLiftY = 0.12f;
 
     [Header("Visual Economy Catch Flights (NEVER Persisted!)")]
     [SerializeField] private RectTransform bestTargetRect;
     [SerializeField] private RectTransform coinsTargetRect;
+    [SerializeField] private RectTransform coinSlotAnchor;
     [SerializeField] private Sprite scoreIcon;
     [SerializeField] private Sprite coinIcon;
     [SerializeField] private Color coinPopupColor = new Color(1.000f, 0.722f, 0.180f, 1f); // Gold #FFB82E
@@ -53,7 +54,7 @@ public class MenuRobotCatcher : MonoBehaviour
 
     [Header("Facial Reactions")]
     [SerializeField] private float catchReactionDuration = 0.50f;
-    [SerializeField] private float missReactionDuration = 0.65f;
+    [SerializeField] private float missReactionDuration = 1.05f;
     [SerializeField] private float catchPopDuration = 0.22f;
 
     [Header("Visual Juice (No Highscore Change!)")]
@@ -69,7 +70,12 @@ public class MenuRobotCatcher : MonoBehaviour
     private float blinkCooldown;
     private float blinkTimer;
     private float idlePhase;
+    private float lookUpBlend;
+    private float sadBlend;
+    private float sadTiltDir = 1f;
+    private float curiousLookUpCooldown = 3.2f;
 
+    public RectTransform CoinSlotAnchor => coinSlotAnchor;
     public int VisualCatchCount { get; private set; }
     public string CurrentExpression { get; private set; } = "Idle";
 
@@ -126,6 +132,7 @@ public class MenuRobotCatcher : MonoBehaviour
             return;
         }
         missTimer = missReactionDuration;
+        sadTiltDir = -sadTiltDir;
     }
 
     private void Update()
@@ -150,7 +157,23 @@ public class MenuRobotCatcher : MonoBehaviour
 
         MenuFallingSnack target = FindBestAirborneSnack();
         bool incomingHigh = target != null && target.transform.position.y > transform.position.y + lookUpHeightThresholdY;
-        bool isLookingUp = lookUpTimer > 0f || (incomingHigh && happyTimer <= 0f && missTimer <= 0f);
+
+        if (target == null && happyTimer <= 0f && missTimer <= 0f && lookUpTimer <= 0f)
+        {
+            curiousLookUpCooldown -= dt;
+            if (curiousLookUpCooldown <= 0f)
+            {
+                lookUpTimer = 0.75f;
+                curiousLookUpCooldown = UnityEngine.Random.Range(3.8f, 6.2f);
+            }
+        }
+
+        bool isSad = missTimer > 0f && happyTimer <= 0f;
+        bool isLookingUp = !isSad && happyTimer <= 0f && (lookUpTimer > 0f || incomingHigh);
+
+        float blendStep = Mathf.Clamp01(dt * 8.0f);
+        lookUpBlend = Mathf.Lerp(lookUpBlend, isLookingUp ? 1f : 0f, blendStep);
+        sadBlend = Mathf.Lerp(sadBlend, isSad ? 1f : 0f, blendStep);
 
         float desiredX = target != null
             ? Mathf.Clamp(target.transform.position.x, minX, maxX)
@@ -159,24 +182,31 @@ public class MenuRobotCatcher : MonoBehaviour
         float newX = Mathf.SmoothDamp(transform.position.x, desiredX, ref velX, smoothTime, moveSpeed, dt);
         float moveFactor = Mathf.Clamp01(Mathf.Abs(velX) / Mathf.Max(0.1f, moveSpeed));
         float bobY = Mathf.Sin(idlePhase * walkBobFreq) * walkBobAmplitude * moveFactor + Mathf.Sin(idlePhase * 2.0f) * 0.035f;
-        if (isLookingUp) bobY += lookUpPosLiftY;
+        bobY += lookUpPosLiftY * lookUpBlend;
+        bobY -= 0.13f * sadBlend;
 
         transform.position = new Vector3(newX, baseY + bobY, transform.position.z);
 
         float tilt = Mathf.Clamp(-velX * 1.85f, -maxTiltDeg, maxTiltDeg);
-        if (missTimer > 0f)
+        if (target != null && lookUpBlend > 0.05f)
         {
-            tilt += Mathf.Sin(idlePhase * 28f) * 4.2f * (missTimer / Mathf.Max(0.05f, missReactionDuration));
+            float leanTowardSnack = Mathf.Clamp(-(target.transform.position.x - transform.position.x) * 2.2f, -5.5f, 5.5f);
+            tilt += leanTowardSnack * lookUpBlend;
+        }
+        if (sadBlend > 0.01f)
+        {
+            // Cute gentle sigh-droop head tilt instead of harsh jitter
+            tilt += (sadTiltDir * 8.5f + Mathf.Sin(idlePhase * 5.2f) * 1.8f) * sadBlend;
         }
         transform.rotation = Quaternion.Euler(0f, 0f, tilt);
 
-        float popSx = 1f;
-        float popSy = isLookingUp ? lookUpScaleLiftY : 1f;
+        float popSx = Mathf.Lerp(1f, 0.965f, lookUpBlend) * Mathf.Lerp(1f, 1.05f, sadBlend);
+        float popSy = Mathf.Lerp(1f, lookUpScaleLiftY, lookUpBlend) * Mathf.Lerp(1f, 0.92f, sadBlend);
         if (popTimer > 0f)
         {
             float t = popTimer / Mathf.Max(0.01f, catchPopDuration);
-            popSx = Mathf.Lerp(1f, 1.14f, t);
-            popSy = Mathf.Lerp(1f, 0.89f, t);
+            popSx *= Mathf.Lerp(1f, 1.14f, t);
+            popSy *= Mathf.Lerp(1f, 0.89f, t);
         }
 
         transform.localScale = new Vector3(baseScale.x * popSx, baseScale.y * popSy, baseScale.z);
@@ -303,17 +333,20 @@ public class MenuRobotCatcher : MonoBehaviour
         popTimer = catchPopDuration;
 
         // Purely visual feedback — NEVER touches HighScore, ScoreData, or PlayerPrefs!
-        FloatingTextPool.Instance?.SpawnAtWorld(fxPos, $"+{pts}", popupColor, 1.08f);
-        if (FlyingDeltaPool.Instance != null)
+        if (FlyingDeltaPool.Instance != null && bestTargetRect != null)
         {
-            if (bestTargetRect != null)
-            {
-                FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos, scoreIcon, $"+{pts}", popupColor, bestTargetRect, 0.92f);
-            }
-            if (coinsTargetRect != null)
-            {
-                FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos + new Vector3(0.45f, 0.35f, 0f), coinIcon, "+1", coinPopupColor, coinsTargetRect, 0.90f);
-            }
+            Color scoreCol = pts >= 0 ? SnackinatorTheme.SemanticBonusGreen : SnackinatorTheme.SignalRed;
+            string scoreTxt = pts >= 0 ? $"+{pts}" : pts.ToString();
+            FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos, scoreIcon, scoreTxt, scoreCol, bestTargetRect, 0.96f);
+        }
+        if (CoinSlotInsertPool.Instance != null && (coinSlotAnchor != null || coinsTargetRect != null))
+        {
+            CoinSlotInsertPool.Instance.SpawnCoinInsertFromWorld(
+                fxPos + new Vector3(0.35f, 0.25f, 0f),
+                1,
+                null,
+                coinSlotAnchor != null ? coinSlotAnchor : coinsTargetRect,
+                coinsTargetRect);
         }
         if (CatchSunburstPool.Instance != null)
         {

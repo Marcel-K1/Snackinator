@@ -18,8 +18,9 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [SerializeField] private bool highlightOutlineByDefault = false;
     [SerializeField] private bool disableAutomaticNavigation = true;
     [SerializeField] private bool isSelectedState = false;
-    [SerializeField] private Color selectedFillColor = new Color(0.106f, 0.165f, 0.420f, 0.98f);   // Rich Cobalt-Indigo
+    [SerializeField] private Color selectedFillColor = new Color(0.135f, 0.105f, 0.285f, 0.98f);   // Sleek Deep Indigo-Plum
     [SerializeField] private Color selectedOutlineColor = new Color(1.000f, 0.690f, 0.000f, 1.00f); // Amber Gold #FFB000
+    [Range(0f, 1f)] [SerializeField] private float selectedRimAlpha = 0.86f;
 
     [Header("Hybrid Fill Colors (Obsidian / Deep Indigo / Sunset Magenta)")]
     [SerializeField] private Color normalFillColor = new Color(0.067f, 0.082f, 0.173f, 0.97f);     // Obsidian-Indigo
@@ -139,6 +140,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
             defaultOutlineSuppressed = false;
         }
         EnsureRefs();
+        SyncRimGeometry();
         ApplyImmediate();
     }
 
@@ -167,10 +169,14 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (labelText != null) baseLabelColor = labelText.color;
 
         var outlines = GetComponents<Outline>();
-        innerOutline = (outlines != null && outlines.Length >= 1) ? outlines[0] : gameObject.AddComponent<Outline>();
-        innerOutline.effectDistance = innerOutlineDistance;
-        innerOutline.useGraphicAlpha = false;
-        if (outlines != null && outlines.Length >= 2) outlines[1].enabled = false;
+        if (outlines != null && outlines.Length > 0)
+        {
+            innerOutline = outlines[0];
+            for (int i = 0; i < outlines.Length; i++)
+            {
+                if (outlines[i] != null) outlines[i].enabled = false;
+            }
+        }
 
         Transform existingRim = transform.Find("NeonLedRim");
         neonRimImage = existingRim != null ? existingRim.GetComponent<Image>() : null;
@@ -186,21 +192,41 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
             neonRimImage.transform.SetAsFirstSibling();
         }
 
+        SyncRimGeometry();
+    }
+
+    private void SyncRimGeometry()
+    {
+        if (neonRimImage == null) return;
+        float btnPpu = (targetImage != null && targetImage.pixelsPerUnitMultiplier > 0.01f)
+            ? targetImage.pixelsPerUnitMultiplier
+            : 1f;
         var rimRt = neonRimImage.rectTransform;
         rimRt.anchorMin = Vector2.zero;
         rimRt.anchorMax = Vector2.one;
-        rimRt.offsetMin = new Vector2(-rimOutset.x, -rimOutset.y);
-        rimRt.offsetMax = new Vector2(rimOutset.x, rimOutset.y);
+        float ox = rimOutset.x / btnPpu;
+        float oy = rimOutset.y / btnPpu;
+        rimRt.offsetMin = new Vector2(-ox, -oy);
+        rimRt.offsetMax = new Vector2(ox, oy);
         neonRimImage.raycastTarget = false;
         neonRimImage.type = Image.Type.Sliced;
-        neonRimImage.pixelsPerUnitMultiplier = 1f;
+        neonRimImage.fillCenter = false;
+        neonRimImage.pixelsPerUnitMultiplier = btnPpu;
         if (neonRimSprite != null) neonRimImage.sprite = neonRimSprite;
+    }
+
+    public void SyncRimNow()
+    {
+        EnsureRefs();
+        SyncRimGeometry();
+        ApplyImmediate();
     }
 
     public void SetHighlightOutlineByDefault(bool value)
     {
         highlightOutlineByDefault = value;
         EnsureRefs();
+        SyncRimGeometry();
         ApplyImmediate();
     }
 
@@ -208,6 +234,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         isSelectedState = selected;
         EnsureRefs();
+        SyncRimGeometry();
         ApplyImmediate();
     }
 
@@ -289,7 +316,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     private void Update()
     {
-        if (targetImage == null || innerOutline == null) return;
+        if (targetImage == null) return;
         bool interactable = button == null || button.interactable;
         bool suppressed = IsDefaultSuppressed();
         bool glowOutline = interactable && (isHovered || isPressed || isKeyboardSelected || (highlightOutlineByDefault && !suppressed));
@@ -303,7 +330,6 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Color activePressCol = hasCurrentPressColor ? currentPressColor : pressedFillColor;
         Color restFill = isSelectedState ? selectedFillColor : normalFillColor;
         Color targetFill = !interactable ? disabledFillColor : (isPressed ? activePressCol : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
-        Color targetInner = (interactable && isSelectedState) ? selectedOutlineColor : normalOutlineColor;
         Color targetRim = new Color(1f, 1f, 1f, 0f);
 
         if (glowOutline)
@@ -314,12 +340,17 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
             float rimAlpha = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
             rimCol.a = Mathf.Clamp01(rimAlpha * breath);
             targetRim = rimCol;
-            targetInner = isSelectedState && !isPressed ? selectedOutlineColor : Color.Lerp(baseCol, Color.white, 0.22f);
+        }
+        else if (interactable && isSelectedState)
+        {
+            Color selCol = Color.Lerp(selectedOutlineColor, Color.white, neonCoreWhiten * 0.6f);
+            selCol.a = Mathf.Clamp01(selectedRimAlpha * (0.94f + energy * musicBreathWeight * 0.5f));
+            targetRim = selCol;
         }
 
         float blend = Mathf.Clamp01(Time.unscaledDeltaTime * colorLerpSpeed);
         targetImage.color = Color.Lerp(targetImage.color, targetFill, blend);
-        innerOutline.effectColor = Color.Lerp(innerOutline.effectColor, targetInner, blend);
+        if (innerOutline != null && innerOutline.enabled) innerOutline.enabled = false;
         if (neonRimImage != null && neonRimImage.sprite != null)
         {
             neonRimImage.color = Color.Lerp(neonRimImage.color, targetRim, blend);
@@ -336,7 +367,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     private void ApplyImmediate()
     {
-        if (targetImage == null || innerOutline == null) return;
+        if (targetImage == null) return;
         bool interactable = button == null || button.interactable;
         bool suppressed = IsDefaultSuppressed();
         bool glowOutline = interactable && (isHovered || isPressed || isKeyboardSelected || (highlightOutlineByDefault && !suppressed));
@@ -345,7 +376,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Color activePressCol = hasCurrentPressColor ? currentPressColor : pressedFillColor;
         Color restFill = isSelectedState ? selectedFillColor : normalFillColor;
         targetImage.color = !interactable ? disabledFillColor : (isPressed ? activePressCol : (glowOutline ? (isSelectedState ? selectedFillColor : defaultLitFillColor) : restFill));
-        innerOutline.effectDistance = innerOutlineDistance;
+        if (innerOutline != null && innerOutline.enabled) innerOutline.enabled = false;
 
         if (glowOutline)
         {
@@ -353,16 +384,24 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
             Color baseCol = isPressed ? activePressCol : accent;
             Color rimCol = Color.Lerp(baseCol, Color.white, neonCoreWhiten);
             rimCol.a = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
-            innerOutline.effectColor = (isSelectedState && !isPressed) ? selectedOutlineColor : Color.Lerp(baseCol, Color.white, 0.22f);
             if (neonRimImage != null)
             {
                 neonRimImage.enabled = neonRimImage.sprite != null;
                 neonRimImage.color = rimCol;
             }
         }
+        else if (interactable && isSelectedState)
+        {
+            Color selCol = Color.Lerp(selectedOutlineColor, Color.white, neonCoreWhiten * 0.6f);
+            selCol.a = selectedRimAlpha;
+            if (neonRimImage != null)
+            {
+                neonRimImage.enabled = neonRimImage.sprite != null;
+                neonRimImage.color = selCol;
+            }
+        }
         else
         {
-            innerOutline.effectColor = (interactable && isSelectedState) ? selectedOutlineColor : normalOutlineColor;
             if (neonRimImage != null)
             {
                 neonRimImage.enabled = neonRimImage.sprite != null;
@@ -427,6 +466,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         {
             EventSystem.current.SetSelectedGameObject(null);
         }
+        ApplyImmediate();
     }
 
     public void OnSelect(BaseEventData eventData)
