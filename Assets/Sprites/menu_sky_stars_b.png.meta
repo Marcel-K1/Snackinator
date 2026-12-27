@@ -1,0 +1,1069 @@
+fileFormatVersion: 2
+guid: 5a87e894f18e4c603b178768dbee0419
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4895617440986140198
+    second: menu_sky_stars_b_0
+  - first:
+      213: 2551585762268003829
+    second: menu_sky_stars_b_1
+  - first:
+      213: 2958695631212747168
+    second: menu_sky_stars_b_2
+  - first:
+      213: 6568267250090375141
+    second: menu_sky_stars_b_3
+  - first:
+      213: 4017229033152187084
+    second: menu_sky_stars_b_4
+  - first:
+      213: -7137103053314308219
+    second: menu_sky_stars_b_5
+  - first:
+      213: -2197343104399464507
+    second: menu_sky_stars_b_6
+  - first:
+      213: 1040167493891684194
+    second: menu_sky_stars_b_7
+  - first:
+      213: 408916810968688211
+    second: menu_sky_stars_b_8
+  - first:
+      213: -7634944857355940216
+    second: menu_sky_stars_b_9
+  - first:
+      213: -8273804262856036167
+    second: menu_sky_stars_b_10
+  - first:
+      213: 6492770537307485051
+    second: menu_sky_stars_b_11
+  - first:
+      213: 2806079573594242741
+    second: menu_sky_stars_b_12
+  - first:
+      213: 3987252394433127924
+    second: menu_sky_stars_b_13
+  - first:
+      213: -1360001975450391035
+    second: menu_sky_stars_b_14
+  - first:
+      213: 1965111430056741802
+    second: menu_sky_stars_b_15
+  - first:
+      213: -8335208207723413571
+    second: menu_sky_stars_b_16
+  - first:
+      213: 7163729534307199098
+    second: menu_sky_stars_b_17
+  - first:
+      213: 3653145751527218129
+    second: menu_sky_stars_b_18
+  - first:
+      213: 3058863380268134153
+    second: menu_sky_stars_b_19
+  - first:
+      213: 8596386229555853710
+    second: menu_sky_stars_b_20
+  - first:
+      213: -6776625973287724501
+    second: menu_sky_stars_b_21
+  - first:
+      213: -5882492084636528120
+    second: menu_sky_stars_b_22
+  - first:
+      213: -5122840020565557111
+    second: menu_sky_stars_b_23
+  - first:
+      213: 1309040743676072738
+    second: menu_sky_stars_b_24
+  - first:
+      213: 3243754985238113378
+    second: menu_sky_stars_b_25
+  - first:
+      213: 4690687483715125500
+    second: menu_sky_stars_b_26
+  - first:
+      213: -7881779710433518296
+    second: menu_sky_stars_b_27
+  - first:
+      213: 7297916541038486029
+    second: menu_sky_stars_b_28
+  - first:
+      213: -3286647539915878511
+    second: menu_sky_stars_b_29
+  - first:
+      213: -6064102225158142210
+    second: menu_sky_stars_b_30
+  - first:
+      213: -1243246030428511060
+    second: menu_sky_stars_b_31
+  - first:
+      213: -5599614285953666672
+    second: menu_sky_stars_b_32
+  - first:
+      213: -6946593580686435590
+    second: menu_sky_stars_b_33
+  - first:
+      213: -6198022726500170804
+    second: menu_sky_stars_b_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: menu_sky_stars_b_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 611
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e8f2edf1ab0f340800000000000000
+      internalID: 4895617440986140198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_1
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 588
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fdbded5bbd096320800000000000000
+      internalID: 2551585762268003829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_2
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 575
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a99fe030066f0920800000000000000
+      internalID: 2958695631212747168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_3
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 547
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7f777834c272b50800000000000000
+      internalID: 6568267250090375141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_4
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 556
+        width: 36
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca0c6e758010c730800000000000000
+      internalID: 4017229033152187084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_5
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 551
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58748d5469ae3fc90800000000000000
+      internalID: -7137103053314308219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_6
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 556
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7ad9ca6187181e0800000000000000
+      internalID: -2197343104399464507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_7
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 477
+        width: 60
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267725c13da6f6e00800000000000000
+      internalID: 1040167493891684194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_8
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 440
+        width: 126
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356697c4ca3cca500800000000000000
+      internalID: 408916810968688211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_9
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 532
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e8a999a1a3b0690800000000000000
+      internalID: -7634944857355940216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_10
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 521
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b07a530cda8d2d80800000000000000
+      internalID: -8273804262856036167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_11
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 465
+        width: 45
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73b55c4764fa1a50800000000000000
+      internalID: 6492770537307485051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_12
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 509
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be7093418231f620800000000000000
+      internalID: 2806079573594242741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_13
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 421
+        width: 46
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f523086de0955730800000000000000
+      internalID: 3987252394433127924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_14
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 456
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e237fa86d402de0800000000000000
+      internalID: -1360001975450391035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_15
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 333
+        width: 74
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab879c1f6a754b10800000000000000
+      internalID: 1965111430056741802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_16
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 334
+        width: 57
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbfb9b10c44635c80800000000000000
+      internalID: -8335208207723413571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_17
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 379
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78ea5f6e0eaa6360800000000000000
+      internalID: 7163729534307199098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_18
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 409
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbd180b4b492b230800000000000000
+      internalID: 3653145751527218129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_19
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 388
+        width: 46
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f255da904437a20800000000000000
+      internalID: 3058863380268134153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_20
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 399
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e897cbceabf7c4770800000000000000
+      internalID: 8596386229555853710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_21
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 338
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2adf76d49694f1a0800000000000000
+      internalID: -6776625973287724501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_22
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 297
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8025135ad903d5ea0800000000000000
+      internalID: -5882492084636528120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_23
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 255
+        width: 52
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 980090da42408e8b0800000000000000
+      internalID: -5122840020565557111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_24
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 253
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223535bee95aa2210800000000000000
+      internalID: 1309040743676072738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_25
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 239
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c258119f1240d20800000000000000
+      internalID: 3243754985238113378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_26
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 245
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf006330a6ba81140800000000000000
+      internalID: 4690687483715125500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_27
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 152
+        width: 72
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d9ab1ec1b4e9290800000000000000
+      internalID: -7881779710433518296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_28
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 150
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02eb059d68674560800000000000000
+      internalID: 7297916541038486029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_29
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 105
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f0761d97b7362d0800000000000000
+      internalID: -3286647539915878511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_30
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 84
+        width: 43
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef60bcbb72bf7dba0800000000000000
+      internalID: -6064102225158142210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_31
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 111
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4e4e3825a1fbee0800000000000000
+      internalID: -1243246030428511060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_32
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0917786997c2a42b0800000000000000
+      internalID: -5599614285953666672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_33
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 48
+        width: 139
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa1d2861fdb89f90800000000000000
+      internalID: -6946593580686435590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: menu_sky_stars_b_34
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 39
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3c8253b233cf9a0800000000000000
+      internalID: -6198022726500170804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      menu_sky_stars_b_0: 4895617440986140198
+      menu_sky_stars_b_1: 2551585762268003829
+      menu_sky_stars_b_10: -8273804262856036167
+      menu_sky_stars_b_11: 6492770537307485051
+      menu_sky_stars_b_12: 2806079573594242741
+      menu_sky_stars_b_13: 3987252394433127924
+      menu_sky_stars_b_14: -1360001975450391035
+      menu_sky_stars_b_15: 1965111430056741802
+      menu_sky_stars_b_16: -8335208207723413571
+      menu_sky_stars_b_17: 7163729534307199098
+      menu_sky_stars_b_18: 3653145751527218129
+      menu_sky_stars_b_19: 3058863380268134153
+      menu_sky_stars_b_2: 2958695631212747168
+      menu_sky_stars_b_20: 8596386229555853710
+      menu_sky_stars_b_21: -6776625973287724501
+      menu_sky_stars_b_22: -5882492084636528120
+      menu_sky_stars_b_23: -5122840020565557111
+      menu_sky_stars_b_24: 1309040743676072738
+      menu_sky_stars_b_25: 3243754985238113378
+      menu_sky_stars_b_26: 4690687483715125500
+      menu_sky_stars_b_27: -7881779710433518296
+      menu_sky_stars_b_28: 7297916541038486029
+      menu_sky_stars_b_29: -3286647539915878511
+      menu_sky_stars_b_3: 6568267250090375141
+      menu_sky_stars_b_30: -6064102225158142210
+      menu_sky_stars_b_31: -1243246030428511060
+      menu_sky_stars_b_32: -5599614285953666672
+      menu_sky_stars_b_33: -6946593580686435590
+      menu_sky_stars_b_34: -6198022726500170804
+      menu_sky_stars_b_4: 4017229033152187084
+      menu_sky_stars_b_5: -7137103053314308219
+      menu_sky_stars_b_6: -2197343104399464507
+      menu_sky_stars_b_7: 1040167493891684194
+      menu_sky_stars_b_8: 408916810968688211
+      menu_sky_stars_b_9: -7634944857355940216
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

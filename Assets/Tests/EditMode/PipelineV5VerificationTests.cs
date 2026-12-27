@@ -330,7 +330,10 @@ public class PipelineV5VerificationTests
 
             other.OnPointerExit(null);
             start.SetHighlightOutlineByDefault(true);
-            Assert.IsTrue(start.IsOutlineLitNow, "START outline returns when hover exits other button.");
+            Assert.IsFalse(start.IsOutlineLitNow, "V12: START outline MUST stay OFF after exiting another button until START itself is hovered.");
+
+            start.OnPointerEnter(null);
+            Assert.IsTrue(start.IsOutlineLitNow, "V12: START outline returns ONLY when START itself is hovered again.");
         }
         finally
         {
@@ -430,5 +433,132 @@ public class PipelineV5VerificationTests
         {
             if (src.loop && src.clip != null) Assert.AreEqual("Music", src.outputAudioMixerGroup?.name, "MainMenu looping music must route to Music group.");
         }
+    }
+
+    [Test]
+    public void V12_SinglePersistentEventSystemPerScene()
+    {
+        string[] scenes = { "Assets/Scenes/MainMenu.unity", "Assets/Scenes/Game.unity", "Assets/Scenes/Win.unity", "Assets/Scenes/Loose.unity" };
+        foreach (string s in scenes)
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(s, UnityEditor.SceneManagement.OpenSceneMode.Single);
+            var ess = Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsInactive.Include);
+            Assert.AreEqual(1, ess.Length, $"{s} MUST have strictly 1 EventSystem.");
+            Assert.IsNull(ess[0].firstSelectedGameObject, $"{s} EventSystem.firstSelectedGameObject must be null to prevent auto-focus snap-back.");
+            if (!s.Contains("Game"))
+            {
+                Assert.IsNull(ess[0].transform.parent, $"{s} EventSystem must sit at scene root so panel toggles never kill input.");
+            }
+        }
+    }
+
+    [Test]
+    public void V12_ExclusiveButtonOutline_NeverSnapsBackToStartOnExit()
+    {
+        UINeonButtonStyle.ResetFocusState();
+        var sGo = new GameObject("Start", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        var oGo = new GameObject("Options", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Button), typeof(UINeonButtonStyle));
+        try
+        {
+            var start = sGo.GetComponent<UINeonButtonStyle>();
+            var options = oGo.GetComponent<UINeonButtonStyle>();
+            start.SetHighlightOutlineByDefault(true);
+            options.SetHighlightOutlineByDefault(false);
+
+            Assert.IsTrue(start.IsOutlineLitNow, "Fresh idle START should glow by default.");
+            options.OnPointerEnter(null);
+            Assert.IsTrue(options.IsOutlineLitNow, "Options should glow when hovered.");
+            start.SetHighlightOutlineByDefault(true); // EditMode doesn't run OnEnable/Update automatically
+            Assert.IsFalse(start.IsOutlineLitNow, "START must turn OFF when Options is hovered.");
+
+            options.OnPointerExit(null);
+            Assert.IsFalse(options.IsOutlineLitNow, "Options turns OFF on exit.");
+            start.SetHighlightOutlineByDefault(true);
+            Assert.IsFalse(start.IsOutlineLitNow, "START must NOT snap back on exit across gap!");
+
+            start.OnPointerEnter(null);
+            Assert.IsTrue(start.IsOutlineLitNow, "START turns back ON when START itself is hovered.");
+        }
+        finally
+        {
+            UINeonButtonStyle.ResetFocusState();
+            Object.DestroyImmediate(sGo);
+            Object.DestroyImmediate(oGo);
+        }
+    }
+
+    [Test]
+    public void V12_SettingsBackButton_And_ItemGuideRoundtrip_Reliable()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var canvas = GameObject.Find("Canvas");
+        var mm = canvas.GetComponent<MenuManager>();
+        var mainMenu = canvas.transform.Find("MainMenu");
+        var options = canvas.transform.Find("OptionsMenu");
+        var guideTr = canvas.transform.Find("ItemGuidePanel");
+        var vfx = canvas.transform.Find("FlyingDeltaPool");
+
+        Assert.IsNotNull(mm);
+        Assert.IsNotNull(mainMenu);
+        Assert.IsNotNull(options);
+        Assert.IsNotNull(guideTr);
+        Assert.IsNotNull(vfx);
+
+        // Draw order: modal panels strictly above FlyingDeltaPool
+        Assert.Greater(options.GetSiblingIndex(), vfx.GetSiblingIndex(), "OptionsMenu must draw ABOVE FlyingDeltaPool.");
+        Assert.Greater(guideTr.GetSiblingIndex(), vfx.GetSiblingIndex(), "ItemGuidePanel must draw ABOVE FlyingDeltaPool.");
+
+        var opt = options.GetComponent<OptionMenu>();
+        var guide = guideTr.GetComponent<ItemGuidePanelUI>();
+        var optSo = new SerializedObject(opt);
+        Assert.IsNotNull(opt.BackButton, "OptionMenu.BackButton must be wired.");
+        Assert.IsNotNull(optSo.FindProperty("m_masterPercentText").objectReferenceValue, "MasterPercentText must be wired.");
+        Assert.IsNotNull(optSo.FindProperty("m_musicPercentText").objectReferenceValue, "MusicPercentText must be wired.");
+        Assert.IsNotNull(optSo.FindProperty("m_effectsPercentText").objectReferenceValue, "EffectsPercentText must be wired.");
+        Assert.IsNotNull(opt.LangEnButton, "LangEnButton must be wired.");
+        Assert.IsNotNull(opt.LangDeButton, "LangDeButton must be wired.");
+
+        GameLanguage prevLang = LocalizationManager.CurrentLanguage;
+        try
+        {
+            mm.ShowNext(options);
+            Assert.IsTrue(options.gameObject.activeSelf);
+            Assert.IsFalse(mainMenu.gameObject.activeSelf);
+
+            opt.SelectGerman();
+            opt.SelectEnglish();
+            opt.OpenItemGuide();
+            Assert.IsTrue(guide.gameObject.activeSelf);
+            Assert.IsFalse(options.gameObject.activeSelf);
+
+            guide.Close();
+            Assert.IsFalse(guide.gameObject.activeSelf);
+            Assert.IsTrue(options.gameObject.activeSelf);
+
+            opt.CloseSettings();
+            Assert.IsFalse(options.gameObject.activeSelf, "OptionsMenu MUST close after ZURÜCK.");
+            Assert.IsTrue(mainMenu.gameObject.activeSelf, "MainMenu MUST be active again after ZURÜCK.");
+        }
+        finally
+        {
+            LocalizationManager.SetLanguage(prevLang);
+        }
+    }
+
+    [Test]
+    public void V12_MainMenuNightSky_WiredWithZeroExtraLights()
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var sky = Object.FindAnyObjectByType<MenuNightSkyController>();
+        Assert.IsNotNull(sky, "MenuNightSkyController missing in MainMenu.");
+        Assert.IsNotNull(sky.MoonRenderer, "MoonRenderer missing.");
+        Assert.IsNotNull(sky.MoonRenderer.sprite, "Moon sprite missing.");
+        Assert.IsNotNull(sky.StarLayerA, "StarLayerA missing.");
+        Assert.IsNotNull(sky.StarLayerA.sprite, "StarLayerA sprite missing.");
+        Assert.IsNotNull(sky.StarLayerB, "StarLayerB missing.");
+        Assert.IsNotNull(sky.StarLayerB.sprite, "StarLayerB sprite missing.");
+
+        var lights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
+        Assert.LessOrEqual(lights.Length, 5, "MainMenu Light2D budget exceeded (night sky must add 0 extra Light2Ds).");
     }
 }

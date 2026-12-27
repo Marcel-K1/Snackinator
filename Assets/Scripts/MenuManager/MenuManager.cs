@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
@@ -64,10 +65,19 @@ public class MenuManager : MonoBehaviour
             return;
         }
 
+        EnsureStackInitialized();
+        ClearUiSelection();
+
+        if (m_activePanels.Count > 0 && m_activePanels.Peek() == next)
+        {
+            next.gameObject.SetActive(true);
+            return;
+        }
+
         if (m_activePanels.Count > 0)
         {
             Transform currentPanel = m_activePanels.Peek();
-            if (currentPanel != null)
+            if (currentPanel != null && currentPanel != next)
             {
                 currentPanel.gameObject.SetActive(false);
             }
@@ -79,8 +89,17 @@ public class MenuManager : MonoBehaviour
 
     public void Close()
     {
+        EnsureStackInitialized();
+        ClearUiSelection();
+
         if (m_activePanels.Count <= 1)
         {
+            // Defensive fallback: always return cleanly to m_firstPanel and hide overlay siblings
+            if (m_firstPanel != null)
+            {
+                DeactivateKnownOverlaySiblings();
+                m_firstPanel.gameObject.SetActive(true);
+            }
             return;
         }
 
@@ -95,6 +114,67 @@ public class MenuManager : MonoBehaviour
         {
             currentPanel.gameObject.SetActive(true);
         }
+    }
+
+    public void CloseCurrentOrReturnHome(Transform callerPanel)
+    {
+        EnsureStackInitialized();
+        ClearUiSelection();
+
+        if (m_activePanels.Count > 1)
+        {
+            Close();
+            return;
+        }
+
+        if (callerPanel != null && callerPanel != m_firstPanel)
+        {
+            callerPanel.gameObject.SetActive(false);
+        }
+        DeactivateKnownOverlaySiblings();
+        if (m_firstPanel != null)
+        {
+            m_firstPanel.gameObject.SetActive(true);
+        }
+    }
+
+    private void EnsureStackInitialized()
+    {
+        if (m_activePanels == null)
+        {
+            m_activePanels = new Stack<Transform>();
+            if (m_firstPanel != null)
+            {
+                m_activePanels.Push(m_firstPanel);
+            }
+        }
+    }
+
+    private void DeactivateKnownOverlaySiblings()
+    {
+        string[] overlays = { "OptionsMenu", "ItemGuidePanel", "ShopPanel", "LeaderboardPanel" };
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Transform ch = transform.GetChild(i);
+            if (ch == m_firstPanel) continue;
+            for (int j = 0; j < overlays.Length; j++)
+            {
+                if (ch.name == overlays[j])
+                {
+                    ch.gameObject.SetActive(false);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static void ClearUiSelection()
+    {
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+        UINeonButtonStyle.ResetFocusState();
     }
 
     public void DeleteHighscoreAndName()

@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
@@ -31,6 +32,7 @@ public class ItemGuidePanelUI : MonoBehaviour
     [SerializeField] private Color malusTagColor = new Color(1.000f, 0.000f, 0.498f, 1f); // Sunset Magenta #FF007F
 
     public GuideRow[] Rows => rows;
+    public Button BackButton => backButton;
 
     private void Awake()
     {
@@ -55,6 +57,11 @@ public class ItemGuidePanelUI : MonoBehaviour
 
     public void Open()
     {
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+        UINeonButtonStyle.ResetFocusState();
         if (optionsMenuRoot != null) optionsMenuRoot.SetActive(false);
         gameObject.SetActive(true);
         Refresh();
@@ -62,6 +69,11 @@ public class ItemGuidePanelUI : MonoBehaviour
 
     public void Close()
     {
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+        UINeonButtonStyle.ResetFocusState();
         gameObject.SetActive(false);
         if (optionsMenuRoot != null) optionsMenuRoot.SetActive(true);
     }

@@ -42,7 +42,9 @@ public static class LocalizationManager
         { "lbl_music",        ("MUSIC", "MUSIK") },
         { "lbl_sfx",          ("SFX", "EFFEKTE") },
         { "lbl_mute",         ("MUTE ALL", "STUMM") },
+        { "lbl_mute_short",   ("MUTE", "STUMM") },
         { "lbl_language",     ("LANGUAGE", "SPRACHE") },
+        { "lbl_items_sub",    ("6 POWER-UPS & HAZARDS", "6 POWER-UPS & GEFAHREN") },
         { "lbl_controls",     ("CONTROLS: DRAG LEFT / RIGHT OR A / D", "STEUERUNG: LINKS / RECHTS ZIEHEN ODER A / D") },
 
         // Difficulty

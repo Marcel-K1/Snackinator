@@ -6,15 +6,17 @@ using UnityEngine.UI;
 /// <summary>
 /// Unified Hybrid 3-state button styling across ALL menus, submenus, Win & Loose screens:
 /// - Normal: calm Obsidian/Indigo fill, subtle border (except START default = Laser Cobalt #004DFF outline).
-/// - Hover:  exclusive Laser Cobalt (#004DFF) neon rim on hovered button; START outline turns OFF & dims label gently!
+/// - Hover/Focus: exclusive Laser Cobalt (#004DFF) neon rim on focused button; START turns OFF
+///   and stays OFF across gaps/exits until START itself is hovered again or menu re-enables!
 /// - Press:  Sunset Magenta (#FF007F) fill + Magenta neon rim, ONLY while pressed.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Image))]
-public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
 {
     [Header("Default State")]
     [SerializeField] private bool highlightOutlineByDefault = false;
+    [SerializeField] private bool disableAutomaticNavigation = true;
 
     [Header("Hybrid Fill Colors (Obsidian / Deep Indigo / Sunset Magenta)")]
     [SerializeField] private Color normalFillColor = new Color(0.067f, 0.082f, 0.173f, 0.97f);     // Obsidian-Indigo
@@ -38,7 +40,10 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [SerializeField] private float musicBreathWeight = 0.10f;
     [SerializeField] private float colorLerpSpeed = 24f;
 
-    private static UINeonButtonStyle activeHoveredButton;
+    private static event System.Action OnFocusStateChanged;
+    private static UINeonButtonStyle activePointerButton;
+    private static UINeonButtonStyle activeSelectedButton;
+    private static bool defaultOutlineSuppressed;
 
     private Image targetImage;
     private Image neonRimImage;
@@ -48,6 +53,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private Color baseLabelColor = Color.white;
     private bool isHovered;
     private bool isPressed;
+    private bool isKeyboardSelected;
     private bool initialized;
 
     public bool HighlightOutlineByDefault => highlightOutlineByDefault;
@@ -57,31 +63,62 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public Sprite NeonRimSprite => neonRimSprite;
     public Image NeonRimImage => neonRimImage;
 
-    public static void ResetHoveredForTest() => activeHoveredButton = null;
+    public static void ResetHoveredForTest() => ResetFocusState();
+
+    public static void ResetFocusState()
+    {
+        activePointerButton = null;
+        activeSelectedButton = null;
+        defaultOutlineSuppressed = false;
+        OnFocusStateChanged?.Invoke();
+    }
 
     private void Awake()
     {
         EnsureRefs();
-        if (button != null && button.transition == Selectable.Transition.ColorTint)
+        if (button != null)
         {
-            button.transition = Selectable.Transition.None;
+            if (button.transition == Selectable.Transition.ColorTint)
+            {
+                button.transition = Selectable.Transition.None;
+            }
+            if (disableAutomaticNavigation)
+            {
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
+            }
         }
         ApplyImmediate();
     }
 
     private void OnEnable()
     {
+        OnFocusStateChanged += HandleFocusStateChanged;
         isHovered = false;
         isPressed = false;
+        isKeyboardSelected = false;
+        if (activePointerButton != null && !activePointerButton.isActiveAndEnabled) activePointerButton = null;
+        if (activeSelectedButton != null && !activeSelectedButton.isActiveAndEnabled) activeSelectedButton = null;
+        if (highlightOutlineByDefault)
+        {
+            defaultOutlineSuppressed = false;
+        }
         EnsureRefs();
         ApplyImmediate();
     }
 
     private void OnDisable()
     {
+        OnFocusStateChanged -= HandleFocusStateChanged;
         isHovered = false;
         isPressed = false;
-        if (activeHoveredButton == this) activeHoveredButton = null;
+        isKeyboardSelected = false;
+        if (activePointerButton == this) activePointerButton = null;
+        if (activeSelectedButton == this) activeSelectedButton = null;
+    }
+
+    private void HandleFocusStateChanged()
+    {
+        ApplyImmediate();
     }
 
     private void EnsureRefs()
@@ -142,12 +179,21 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         }
     }
 
+    private bool IsDefaultSuppressed()
+    {
+        if (!highlightOutlineByDefault) return false;
+        bool otherFocused =
+            (activePointerButton != null && activePointerButton != this && activePointerButton.isActiveAndEnabled) ||
+            (activeSelectedButton != null && activeSelectedButton != this && activeSelectedButton.isActiveAndEnabled);
+        return otherFocused || defaultOutlineSuppressed;
+    }
+
     private void Update()
     {
         if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
-        bool otherHovered = activeHoveredButton != null && activeHoveredButton != this && activeHoveredButton.isActiveAndEnabled;
-        bool glowOutline = interactable && (isHovered || isPressed || (highlightOutlineByDefault && !otherHovered));
+        bool suppressed = IsDefaultSuppressed();
+        bool glowOutline = interactable && (isHovered || isPressed || isKeyboardSelected || (highlightOutlineByDefault && !suppressed));
         IsOutlineLitNow = glowOutline;
 
         float energy = 0f;
@@ -163,7 +209,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         {
             Color baseCol = isPressed ? pressedRimColor : activeRimColor;
             Color rimCol = Color.Lerp(baseCol, Color.white, neonCoreWhiten);
-            float rimAlpha = (isHovered || isPressed) ? hoverRimAlpha : defaultRimAlpha;
+            float rimAlpha = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
             rimCol.a = Mathf.Clamp01(rimAlpha * breath);
             targetRim = rimCol;
             targetInner = Color.Lerp(baseCol, Color.white, 0.25f);
@@ -179,7 +225,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
         if (labelText != null)
         {
-            float targetAlpha = !interactable ? 0.50f : ((highlightOutlineByDefault && otherHovered && !isHovered && !isPressed) ? dimmedLabelAlpha : baseLabelColor.a);
+            float targetAlpha = !interactable ? 0.50f : ((suppressed && !isHovered && !isPressed) ? dimmedLabelAlpha : baseLabelColor.a);
             Color lc = labelText.color;
             lc.a = Mathf.Lerp(lc.a, targetAlpha, blend);
             labelText.color = lc;
@@ -190,8 +236,8 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         if (targetImage == null || innerOutline == null) return;
         bool interactable = button == null || button.interactable;
-        bool otherHovered = activeHoveredButton != null && activeHoveredButton != this && activeHoveredButton.isActiveAndEnabled;
-        bool glowOutline = interactable && (isHovered || isPressed || (highlightOutlineByDefault && !otherHovered));
+        bool suppressed = IsDefaultSuppressed();
+        bool glowOutline = interactable && (isHovered || isPressed || isKeyboardSelected || (highlightOutlineByDefault && !suppressed));
         IsOutlineLitNow = glowOutline;
 
         targetImage.color = !interactable ? disabledFillColor : (isPressed ? pressedFillColor : (glowOutline ? defaultLitFillColor : normalFillColor));
@@ -201,7 +247,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         {
             Color baseCol = isPressed ? pressedRimColor : activeRimColor;
             Color rimCol = Color.Lerp(baseCol, Color.white, neonCoreWhiten);
-            rimCol.a = (isHovered || isPressed) ? hoverRimAlpha : defaultRimAlpha;
+            rimCol.a = (isHovered || isPressed || isKeyboardSelected) ? hoverRimAlpha : defaultRimAlpha;
             innerOutline.effectColor = Color.Lerp(baseCol, Color.white, 0.25f);
             if (neonRimImage != null)
             {
@@ -222,7 +268,7 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
         if (labelText != null)
         {
             Color lc = baseLabelColor;
-            lc.a = !interactable ? 0.50f : ((highlightOutlineByDefault && otherHovered && !isHovered && !isPressed) ? dimmedLabelAlpha : baseLabelColor.a);
+            lc.a = !interactable ? 0.50f : ((suppressed && !isHovered && !isPressed) ? dimmedLabelAlpha : baseLabelColor.a);
             labelText.color = lc;
         }
     }
@@ -230,23 +276,67 @@ public class UINeonButtonStyle : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
-        activeHoveredButton = this;
+        activePointerButton = this;
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+        activeSelectedButton = null;
+        defaultOutlineSuppressed = !highlightOutlineByDefault;
         ApplyImmediate();
+        OnFocusStateChanged?.Invoke();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovered = false;
         isPressed = false;
-        if (activeHoveredButton == this) activeHoveredButton = null;
+        if (activePointerButton == this) activePointerButton = null;
+        // Intentionally do NOT clear defaultOutlineSuppressed here so START stays OFF
+        // when moving across gaps or empty space until START itself is hovered again!
+        ApplyImmediate();
+        OnFocusStateChanged?.Invoke();
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
         if (button != null && !button.interactable) return;
         isPressed = true;
+        activePointerButton = this;
+        defaultOutlineSuppressed = !highlightOutlineByDefault;
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+        activeSelectedButton = null;
         ApplyImmediate();
+        OnFocusStateChanged?.Invoke();
     }
 
-    public void OnPointerUp(PointerEventData eventData) => isPressed = false;
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        isPressed = false;
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+    }
+
+    public void OnSelect(BaseEventData eventData)
+    {
+        if (activePointerButton != null && activePointerButton != this) return;
+        isKeyboardSelected = true;
+        activeSelectedButton = this;
+        defaultOutlineSuppressed = !highlightOutlineByDefault;
+        ApplyImmediate();
+        OnFocusStateChanged?.Invoke();
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        isKeyboardSelected = false;
+        if (activeSelectedButton == this) activeSelectedButton = null;
+        ApplyImmediate();
+        OnFocusStateChanged?.Invoke();
+    }
 }

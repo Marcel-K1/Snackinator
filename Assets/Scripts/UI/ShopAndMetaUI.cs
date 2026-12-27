@@ -75,6 +75,7 @@ public class ShopAndMetaUI : MonoBehaviour
         }
         if (shopPanel != null) shopPanel.SetActive(false);
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        UINeonButtonStyle.ResetFocusState();
         ApplyRekordeTab(0);
         RefreshAll();
     }
@@ -92,6 +93,7 @@ public class ShopAndMetaUI : MonoBehaviour
 
     public void OpenShop()
     {
+        UINeonButtonStyle.ResetFocusState();
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         if (shopPanel != null) shopPanel.SetActive(true);
         RefreshAll();
@@ -99,12 +101,14 @@ public class ShopAndMetaUI : MonoBehaviour
 
     public void CloseShop()
     {
+        UINeonButtonStyle.ResetFocusState();
         if (shopPanel != null) shopPanel.SetActive(false);
         RefreshAll();
     }
 
     public void OpenLeaderboard()
     {
+        UINeonButtonStyle.ResetFocusState();
         if (shopPanel != null) shopPanel.SetActive(false);
         if (leaderboardPanel != null) leaderboardPanel.SetActive(true);
         ApplyRekordeTab(activeRekordeTab);
@@ -113,6 +117,7 @@ public class ShopAndMetaUI : MonoBehaviour
 
     public void CloseLeaderboard()
     {
+        UINeonButtonStyle.ResetFocusState();
         if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
         RefreshAll();
     }
@@ -357,7 +362,7 @@ public class ShopAndMetaUI : MonoBehaviour
                 for (int i = 0; i < entries.Count; i++)
                 {
                     LeaderboardEntry e = entries[i];
-                    string colorHex = i == 0 ? "#FFB82E" : (i == 1 ? "#28E5C0" : "#FFF4D6");
+                    string colorHex = i == 0 ? SnackinatorTheme.HexSunGold : (i == 1 ? SnackinatorTheme.HexCobalt : SnackinatorTheme.HexIceWhite);
                     sb.AppendLine($"<color={colorHex}>#{i + 1}  {e.playerName.ToUpperInvariant()}</color>  —  <b>{e.score} {pts}</b>");
                 }
             }
@@ -377,11 +382,11 @@ public class ShopAndMetaUI : MonoBehaviour
             sb.AppendLine($"<color=#FFB82E>{LocalizationManager.Format("hdr_run_mission", ProgressionManager.GetCurrentMissionReward())}</color>");
             sb.AppendLine(ProgressionManager.GetCurrentMissionDescription());
             sb.AppendLine();
-            sb.AppendLine($"<color=#28E5C0>{LocalizationManager.Get("hdr_daily")}</color>");
+            sb.AppendLine($"<color={SnackinatorTheme.HexCobalt}>{LocalizationManager.Get("hdr_daily")}</color>");
             for (int i = 0; i < dailies.Count; i++)
             {
                 DailyMissionProgress dm = dailies[i];
-                string status = dm.completed ? "<color=#28E5C0>[OK]</color>" : $"[{dm.progress}/{dm.target}]";
+                string status = dm.completed ? "<color=#3CE67A>[OK]</color>" : $"[{dm.progress}/{dm.target}]";
                 sb.AppendLine($"{status}  {ProgressionManager.GetDailyMissionDisplayText(dm)} (+{dm.rewardCoins} C)");
             }
             dailyMissionsText.text = sb.ToString().TrimEnd();
@@ -394,8 +399,8 @@ public class ShopAndMetaUI : MonoBehaviour
             {
                 AchievementDefinition ach = ProgressionManager.Achievements[i];
                 bool unlocked = ProgressionManager.IsAchievementUnlocked(ach.id);
-                string tag = unlocked ? "<color=#28E5C0>[OK]</color>" : "<color=#6F8594>[--]</color>";
-                string titleCol = unlocked ? "#FFB82E" : "#93A8B6";
+                string tag = unlocked ? "<color=#3CE67A>[OK]</color>" : $"<color={SnackinatorTheme.HexMuted}>[--]</color>";
+                string titleCol = unlocked ? SnackinatorTheme.HexAmber : SnackinatorTheme.HexMuted;
                 sb.AppendLine($"{tag}  <color={titleCol}>{ProgressionManager.GetAchievementTitle(ach)}</color>  —  {ProgressionManager.GetAchievementDescription(ach)} (+{ach.rewardCoins} C)");
             }
             achievementsText.text = sb.ToString().TrimEnd();
