@@ -24,8 +24,9 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [SerializeField] private float spotEnergyBoost = 1.1f;
     [SerializeField] private float spotSweepAngle = 10f;
     [SerializeField] private float spotSweepSpeed = 0.34f;
-    [SerializeField] private float vendingBaseIntensity = 2.2f;
-    [SerializeField] private float vendingEnergyBoost = 0.8f;
+    [SerializeField] private float vendingBaseIntensity = 3.2f;
+    [SerializeField] private float vendingEnergyBoost = 1.2f;
+    [SerializeField] private float vendingWindowAlphaBoost = 1.65f;
 
     [Header("Hybrid 80s Outrun + Cobalt Palette (NO generic turquoise)")]
     [SerializeField] private Color[] discoPalette =
@@ -46,8 +47,8 @@ public class MenuMusicReactiveLights : MonoBehaviour
     [SerializeField] private float colorCycleSpeed = 0.07f;
     [SerializeField] private float beatCooldown = 0.55f;
     [SerializeField] private float beatDecayRate = 2.2f;
-    [SerializeField] private float emissionBase = 0.95f;
-    [SerializeField] private float emissionBoost = 0.35f;
+    [SerializeField] private float emissionBase = 1.25f;
+    [SerializeField] private float emissionBoost = 0.65f;
 
     private static readonly int EmissionBoostId = Shader.PropertyToID("_EmissionBoost");
     private readonly float[] spectrum = new float[128];
@@ -201,6 +202,10 @@ public class MenuMusicReactiveLights : MonoBehaviour
                 if (sr == null) continue;
                 Color baseTint = (baseWorldColors != null && i < baseWorldColors.Length) ? baseWorldColors[i] : Color.white;
                 ApplyLight(i, baseTint, out Color c, out float p);
+                if (sr.name.Contains("Vending") || sr.name.Contains("Windows"))
+                {
+                    c.a = Mathf.Clamp(c.a * vendingWindowAlphaBoost, 0.42f, 0.88f);
+                }
                 sr.color = c;
                 sr.SetPropertyBlock(mpb);
                 if (baseWorldScales != null && i < baseWorldScales.Length) sr.transform.localScale = baseWorldScales[i] * p;

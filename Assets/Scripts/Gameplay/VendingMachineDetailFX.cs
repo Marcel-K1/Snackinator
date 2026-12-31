@@ -30,6 +30,7 @@ public class VendingMachineDetailFX : MonoBehaviour
     private float hazardFlash;
     private Color chuteFlashColor;
     private float[] keyFlashes;
+    private Vector3[] keypadBaseScales;
     private int keypadStep;
 
     public bool IsKeypadMusicDriven => true;
@@ -45,6 +46,11 @@ public class VendingMachineDetailFX : MonoBehaviour
         if (keypadKeys != null)
         {
             keyFlashes = new float[keypadKeys.Length];
+            keypadBaseScales = new Vector3[keypadKeys.Length];
+            for (int i = 0; i < keypadKeys.Length; i++)
+            {
+                if (keypadKeys[i] != null) keypadBaseScales[i] = keypadKeys[i].transform.localScale;
+            }
         }
         chuteFlashColor = amberColor;
     }
@@ -95,7 +101,6 @@ public class VendingMachineDetailFX : MonoBehaviour
             return;
         }
 
-        coinFlash = 1f;
         chuteFlash = 1f;
 
         if (snack.ItemType != SnackItemType.Regular)
@@ -141,39 +146,40 @@ public class VendingMachineDetailFX : MonoBehaviour
         if (mpb == null) mpb = new MaterialPropertyBlock();
         mpb.SetFloat(EmissionBoostId, 1.45f + energy * 0.72f + beat * 0.50f + (isFever ? 0.35f : 0f));
 
-        // 1. Keypad 3x4 lights PURELY MUSIC-DRIVEN (colorful multi-band equalizer wave, NO player input!)
+        // 1. Keypad 3x4 lights as a bold MUSIC-DRIVEN 3-band x 4-row equalizer!
         if (keypadKeys != null && keyFlashes != null)
         {
-            float speed = isFever ? 6.2f : 3.6f;
             for (int i = 0; i < keypadKeys.Length; i++)
             {
                 SpriteRenderer sr = keypadKeys[i];
                 if (sr == null) continue;
 
                 keyFlashes[i] = Mathf.Max(0f, keyFlashes[i] - dt * (flashDecaySpeed * 1.15f));
-                int row = i / 3;
-                int col = i % 3;
-                float band = row == 0 ? treble : (row == 1 ? mid : (row == 2 ? (mid * 0.5f + bass * 0.5f) : bass));
-                float musicWave = 0.5f + 0.5f * Mathf.Sin(t * speed - row * 0.85f + col * 1.05f);
-                float baseGlow = Mathf.Clamp01(0.46f + band * 0.42f + musicWave * 0.26f + beat * 0.28f);
+                int row = i / 3;          // 0 = top, 3 = bottom
+                int col = i % 3;          // 0 = Bass, 1 = Mid, 2 = Treble
+                float bandLevel = col == 0 ? bass : (col == 1 ? mid : treble);
+                float boostedLevel = Mathf.Clamp01(bandLevel * 1.18f + beat * 0.42f);
+                int eqHeightRow = 3 - row; // 0 = bottom bar, 3 = top peak bar
+                float threshold = eqHeightRow * 0.23f;
+                float litAmount = Mathf.Clamp01((boostedLevel - threshold) / 0.22f);
 
-                float hueT = Mathf.Repeat(t * (isFever ? 0.42f : 0.20f) + row * 0.20f + col * 0.14f, 1f);
+                float hueT = Mathf.Repeat(t * (isFever ? 0.55f : 0.24f) + col * 0.28f + eqHeightRow * 0.14f, 1f);
                 Color c = leds != null ? leds.EvaluateDisco(hueT) : amberColor;
-                c = Color.Lerp(c, Color.white, beat * 0.16f + musicWave * 0.08f);
+                c = Color.Lerp(c, Color.white, litAmount * 0.22f + beat * 0.22f);
 
                 if (hazardFlash > 0.05f)
                 {
                     c = coralColor;
-                    baseGlow = Mathf.Max(baseGlow, hazardFlash * 0.92f);
+                    litAmount = Mathf.Max(litAmount, hazardFlash * 0.96f);
                 }
                 else if (isFever)
                 {
-                    float chase = 0.5f + 0.5f * Mathf.Sin(t * 7.8f - i * 0.65f);
+                    float chase = 0.5f + 0.5f * Mathf.Sin(t * 9.0f - i * 0.65f);
                     c = Color.Lerp(amberColor, coralColor, chase);
-                    baseGlow = Mathf.Max(baseGlow, 0.55f + chase * 0.45f);
+                    litAmount = Mathf.Max(litAmount, 0.45f + chase * 0.55f);
                 }
 
-                float finalA = Mathf.Clamp01(Mathf.Lerp(0.48f, 1.00f, baseGlow + keyFlashes[i] * 0.40f));
+                float finalA = Mathf.Clamp01(Mathf.Lerp(0.16f, 1.00f, Mathf.Max(litAmount, keyFlashes[i] * 0.85f)));
                 if (keyFlashes[i] > 0.2f && !isFever && hazardFlash <= 0.05f)
                 {
                     c = Color.Lerp(c, Color.white, keyFlashes[i] * 0.55f);
@@ -182,6 +188,11 @@ public class VendingMachineDetailFX : MonoBehaviour
                 c.a = finalA;
                 sr.color = c;
                 sr.SetPropertyBlock(mpb);
+                if (keypadBaseScales != null && i < keypadBaseScales.Length)
+                {
+                    float pop = 1f + litAmount * 0.16f + beat * 0.10f + keyFlashes[i] * 0.12f;
+                    sr.transform.localScale = keypadBaseScales[i] * pop;
+                }
             }
         }
 

@@ -183,6 +183,11 @@ public struct RunSummary
     public int achievementBonusCoins;
     public bool missionCompleted;
     public string completedMissionName;
+    public bool beatBest;
+    public int coinsBefore;
+    public int coinsAfter;
+    public int coinsInserted;
+    public int coinDelta;
     public List<string> newlyUnlockedAchievements;
     public List<string> newlyUnlockedDifficulties;
 }
@@ -203,9 +208,9 @@ public static class ProgressionManager
 
     public static readonly DifficultyDefinition[] Difficulties =
     {
-        new DifficultyDefinition(GameDifficultyMode.Normal, "NORMAL", 0,   1.00f, 1.00f, 1.00f, 1.00f, 1.00f, 1.00f),
-        new DifficultyDefinition(GameDifficultyMode.Turbo,  "TURBO",  250, 1.24f, 1.20f, 1.18f, 1.25f, 1.25f, 1.25f),
-        new DifficultyDefinition(GameDifficultyMode.Chaos,  "CHAOS",  550, 1.45f, 1.36f, 1.32f, 1.55f, 1.50f, 1.50f),
+        new DifficultyDefinition(GameDifficultyMode.Normal, "Raspberry PI",  0,   1.00f, 1.00f, 1.00f, 1.00f, 1.00f, 1.00f),
+        new DifficultyDefinition(GameDifficultyMode.Turbo,  "Intel Pentium", 250, 1.24f, 1.20f, 1.18f, 1.25f, 1.25f, 1.25f),
+        new DifficultyDefinition(GameDifficultyMode.Chaos,  "Quantum Dot",   550, 1.45f, 1.36f, 1.32f, 1.55f, 1.50f, 1.50f),
     };
 
     public static readonly SkinDefinition[] Skins =
@@ -248,8 +253,8 @@ public static class ProgressionManager
         new AchievementDefinition("combo_5",     "KOMBO-STARTER",  "Erreiche eine 5er-Combo",        20),
         new AchievementDefinition("combo_12",    "KOMBO-MEISTER",  "Erreiche eine 12er-Combo",       45),
         new AchievementDefinition("fever_first", "OVERDRIVE",      "Aktiviere den Fever-Modus",      25),
-        new AchievementDefinition("score_250",   "TURBO-PILOT",    "250 Punkte (Turbo frei)",        35),
-        new AchievementDefinition("score_550",   "CHAOS-LEGENDE",  "550 Punkte (Chaos frei)",        60),
+        new AchievementDefinition("score_250",   "TURBO-PILOT",    "250 KJ (Intel Pentium frei)",    35),
+        new AchievementDefinition("score_550",   "CHAOS-LEGENDE",  "550 KJ (Quantum Dot frei)",      60),
         new AchievementDefinition("shop_first",  "UPGRADE-PROFI",  "Kaufe 1 Upgrade oder Theme",     20),
     };
 
@@ -557,6 +562,52 @@ public static class ProgressionManager
         return best;
     }
 
+    public static int GetSyncedBestKilojoules()
+    {
+        int best = GetEffectiveHighScore();
+        if (activeSaveKey == DefaultSaveKey)
+        {
+            best = Mathf.Max(best, Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 0f)));
+        }
+        return Mathf.Max(0, best);
+    }
+
+    public static int GetSyncedCoins()
+    {
+        return Mathf.Max(0, Data.coins);
+    }
+
+    public static int GetUnlockedDifficultyCount()
+    {
+        int count = 0;
+        for (int i = 0; i < Difficulties.Length; i++)
+        {
+            if (IsDifficultyUnlocked(Difficulties[i].mode))
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public static bool HasMultipleDifficultiesUnlocked()
+    {
+        return GetUnlockedDifficultyCount() > 1;
+    }
+
+    public static GameDifficultyMode GetHighestUnlockedDifficulty()
+    {
+        GameDifficultyMode highest = GameDifficultyMode.Normal;
+        for (int i = 0; i < Difficulties.Length; i++)
+        {
+            if (IsDifficultyUnlocked(Difficulties[i].mode))
+            {
+                highest = Difficulties[i].mode;
+            }
+        }
+        return highest;
+    }
+
     public static DifficultyDefinition GetDifficultyDefinition(GameDifficultyMode mode)
     {
         int idx = Mathf.Clamp((int)mode, 0, Difficulties.Length - 1);
@@ -821,7 +872,7 @@ public static class ProgressionManager
         int powerUpsCaught,
         int hazardsHit)
     {
-        return RecordRunResult(rawScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, 0);
+        return RecordRunResult(rawScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, 0, true);
     }
 
     public static RunSummary RecordRunResult(
@@ -832,21 +883,44 @@ public static class ProgressionManager
         int hazardsHit,
         int runFeverActivations)
     {
+        return RecordRunResult(rawScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, runFeverActivations, true);
+    }
+
+    public static RunSummary RecordRunResult(
+        float rawScore,
+        int bestCombo,
+        int snacksCaught,
+        int powerUpsCaught,
+        int hazardsHit,
+        int runFeverActivations,
+        bool beatBest)
+    {
         ProgressionSaveData d = Data;
         int prevBest = GetEffectiveHighScore(d);
+        int coinsBefore = Mathf.Max(0, d.coins);
+        int coinsInserted = Mathf.Max(0, snacksCaught);
         int finalScore = Mathf.Max(0, Mathf.RoundToInt(rawScore));
         DifficultyDefinition diff = GetSelectedDifficultyDefinition();
         int scoreCoins = Mathf.Max(5, Mathf.RoundToInt((finalScore / 10f) * diff.coinMultiplier));
         int comboCoins = Mathf.Max(0, bestCombo / 3);
-        int baseCoins = scoreCoins + comboCoins;
+        int baseCoins = beatBest ? Mathf.Max(coinsInserted, scoreCoins + comboCoins) : 0;
 
         // Rotating main mission
         int missionIdx = Mathf.Abs(d.activeMissionIndex) % Missions.Length;
         bool missionDone = CheckMissionCompleted(missionIdx, finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit);
-        int missionBonus = missionDone ? Missions[missionIdx].reward : 0;
-        string missionName = missionDone ? LocalizationManager.Get(Missions[missionIdx].key) : string.Empty;
+        int missionBonus = (beatBest && missionDone) ? Missions[missionIdx].reward : 0;
+        string missionName = (beatBest && missionDone) ? LocalizationManager.Get(Missions[missionIdx].key) : string.Empty;
 
-        d.coins += baseCoins + missionBonus;
+        if (beatBest)
+        {
+            d.coins = Mathf.Max(0, coinsBefore + baseCoins + missionBonus);
+        }
+        else
+        {
+            // Lose run: deduct inserted coins from account, strictly clamped >= 0
+            d.coins = Mathf.Max(0, coinsBefore - coinsInserted);
+        }
+
         d.totalRuns++;
         d.totalSnacksCaught += Mathf.Max(0, snacksCaught);
         d.totalPowerUpsCaught += Mathf.Max(0, powerUpsCaught);
@@ -854,7 +928,7 @@ public static class ProgressionManager
         d.feverActivations += Mathf.Max(0, runFeverActivations);
         if (finalScore > d.highestScoreRecorded) d.highestScoreRecorded = finalScore;
 
-        if (missionDone)
+        if (missionDone && beatBest)
         {
             d.activeMissionIndex = (missionIdx + 1) % Missions.Length;
         }
@@ -896,32 +970,48 @@ public static class ProgressionManager
             {
                 dm.progress = dm.target;
                 dm.completed = true;
-                dailyBonus += dm.rewardCoins;
-                d.coins += dm.rewardCoins;
+                if (beatBest)
+                {
+                    dailyBonus += dm.rewardCoins;
+                    d.coins += dm.rewardCoins;
+                }
             }
         }
 
-        // Achievements check
+        // Achievements check (coin rewards credited on winning runs so Lose coin deduction stays exact & honest)
         int achBonus = 0;
         var newlyUnlockedAch = new List<string>();
-        CheckAndUnlock("first_run", d.totalRuns >= 1, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("snack_50", d.totalSnacksCaught >= 50, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("combo_5", d.bestComboEver >= 5, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("combo_12", d.bestComboEver >= 12, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("fever_first", d.feverActivations >= 1, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("score_250", d.highestScoreRecorded >= 250, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("score_550", d.highestScoreRecorded >= 550, ref achBonus, newlyUnlockedAch);
-        CheckAndUnlock("shop_first", d.plateWidthLevel > 0 || d.magnetLevel > 0 || d.bonusChanceLevel > 0 || d.unlockedSkins.Count > 1 || d.unlockedMachineThemes.Count > 1, ref achBonus, newlyUnlockedAch);
+        if (beatBest)
+        {
+            CheckAndUnlock("first_run", d.totalRuns >= 1, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("snack_50", d.totalSnacksCaught >= 50, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("combo_5", d.bestComboEver >= 5, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("combo_12", d.bestComboEver >= 12, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("fever_first", d.feverActivations >= 1, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("score_250", d.highestScoreRecorded >= 250, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("score_550", d.highestScoreRecorded >= 550, ref achBonus, newlyUnlockedAch);
+            CheckAndUnlock("shop_first", d.plateWidthLevel > 0 || d.magnetLevel > 0 || d.bonusChanceLevel > 0 || d.unlockedSkins.Count > 1 || d.unlockedMachineThemes.Count > 1, ref achBonus, newlyUnlockedAch);
+        }
 
         // Newly unlocked difficulty modes
         var newlyUnlockedDiff = new List<string>();
         int newBest = GetEffectiveHighScore(d);
+        int highestNewIdx = d.selectedDifficulty;
         for (int i = 0; i < Difficulties.Length; i++)
         {
             if (prevBest < Difficulties[i].unlockHighscore && newBest >= Difficulties[i].unlockHighscore)
             {
                 newlyUnlockedDiff.Add(Difficulties[i].displayName);
+                if (i > highestNewIdx)
+                {
+                    highestNewIdx = i;
+                }
             }
+        }
+
+        if (beatBest && newlyUnlockedDiff.Count > 0)
+        {
+            d.selectedDifficulty = highestNewIdx;
         }
 
         if (finalScore > 0)
@@ -934,6 +1024,9 @@ public static class ProgressionManager
             }
         }
 
+        d.coins = Mathf.Max(0, d.coins);
+        int coinsAfter = d.coins;
+        int coinDelta = coinsAfter - coinsBefore;
         int totalCoins = baseCoins + missionBonus + dailyBonus + achBonus;
 
         var summary = new RunSummary
@@ -946,16 +1039,29 @@ public static class ProgressionManager
             achievementBonusCoins = achBonus,
             missionCompleted = missionDone,
             completedMissionName = missionName,
+            beatBest = beatBest,
+            coinsBefore = coinsBefore,
+            coinsAfter = coinsAfter,
+            coinsInserted = coinsInserted,
+            coinDelta = coinDelta,
             newlyUnlockedAchievements = newlyUnlockedAch,
             newlyUnlockedDifficulties = newlyUnlockedDiff
         };
 
         var sb = new System.Text.StringBuilder();
-        sb.Append(LocalizationManager.Format("sum_breakdown_fmt", totalCoins, scoreCoins, comboCoins));
-        sb.Append($"  |  Best-Combo: {bestCombo}");
-        if (missionDone) sb.Append($"\n{LocalizationManager.Format("sum_mission_fmt", missionBonus)}");
-        if (dailyBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_daily_fmt", dailyBonus)}");
-        if (achBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_badge_fmt", achBonus)}");
+        if (beatBest)
+        {
+            sb.Append(LocalizationManager.Format("sum_win_coins_fmt", Mathf.Max(0, coinDelta), bestCombo));
+            if (missionBonus > 0) sb.Append($"\n{LocalizationManager.Format("sum_mission_fmt", missionBonus)}");
+            if (dailyBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_daily_fmt", dailyBonus)}");
+            if (achBonus > 0) sb.Append($"  |  {LocalizationManager.Format("sum_badge_fmt", achBonus)}");
+        }
+        else
+        {
+            int lostShown = Mathf.Max(0, coinsBefore - coinsAfter);
+            sb.Append(LocalizationManager.Format("sum_lose_coins_fmt", lostShown, coinsAfter));
+        }
+
         if (newlyUnlockedDiff.Count > 0)
         {
             sb.Append($"\n{LocalizationManager.Format("sum_unlocked_fmt", string.Join(", ", newlyUnlockedDiff))}");
@@ -964,6 +1070,11 @@ public static class ProgressionManager
         if (activeSaveKey == DefaultSaveKey)
         {
             PlayerPrefs.SetString(LastRunSummaryKey, sb.ToString());
+            PlayerPrefs.SetInt("LastRunBeatBest", beatBest ? 1 : 0);
+            PlayerPrefs.SetInt("LastRunInsertedCoins", coinsInserted);
+            PlayerPrefs.SetInt("LastRunCoinsBefore", coinsBefore);
+            PlayerPrefs.SetInt("LastRunCoinsAfter", coinsAfter);
+            PlayerPrefs.SetInt("LastRunCoinDelta", coinDelta);
         }
 
         Save();

@@ -15,13 +15,20 @@ public class AutomaticMovement : MonoBehaviour
     [SerializeField] private float bottomStartY = -12.34f;
     [SerializeField] private float topEndY = 14.58f;
 
-    [Header("Timing & Easing (Slightly Faster Start)")]
+    [Header("Timing & Easing (Auto-Return Descent)")]
     [Min(0.5f)] [SerializeField] private float riseDuration = 4.6f;
     [Min(0.3f)] [SerializeField] private float returnDuration = 1.35f;
-    [Min(0f)] [SerializeField] private float bottomPauseDuration = 0.24f;
-    [Min(0f)] [SerializeField] private float topPauseDuration = 0.16f;
+    [Min(0f)] [SerializeField] private float bottomPauseDuration = 0.10f;
+    [Min(0f)] [SerializeField] private float topPauseDuration = 0.14f;
     [SerializeField] private AnimationCurve riseEaseCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     [SerializeField] private AnimationCurve returnEaseCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+
+    [Header("Player Vertical Control (Up Only, Auto-Return Down)")]
+    [SerializeField] private bool enableManualUpwardControl = true;
+    [SerializeField] private float manualRiseSpeed = 16.5f;
+    [SerializeField] private float dragUpFollowGain = 14.0f;
+    [SerializeField] private float upwardDragDeadzone = 0.28f;
+    [SerializeField] private PlayerMovement playerMovement;
 
     [Header("Difficulty Scaling & Limits")]
     [Range(0.25f, 3f)] [SerializeField] private float speedMultiplier = 1.06f;
@@ -99,6 +106,10 @@ public class AutomaticMovement : MonoBehaviour
         {
             armRailRenderer = GetComponent<SpriteRenderer>();
         }
+        if (playerMovement == null)
+        {
+            playerMovement = GetComponentInChildren<PlayerMovement>();
+        }
         if (playerSpriteRenderer != null) defaultPlayerMat = playerSpriteRenderer.sharedMaterial;
         if (armRailRenderer != null) defaultRailMat = armRailRenderer.sharedMaterial;
     }
@@ -143,14 +154,44 @@ public class AutomaticMovement : MonoBehaviour
         {
             case ArmPhase.Rising:
             {
-                float t = Mathf.Clamp01(phaseTime / Mathf.Max(0.25f, riseDuration));
-                float eased = riseEaseCurve != null ? riseEaseCurve.Evaluate(t) : t;
-                targetY = Mathf.LerpUnclamped(bottomStartY, topEndY, eased);
-                if (t >= 1f)
+                if (enableManualUpwardControl)
                 {
-                    phase = ArmPhase.TopPause;
-                    phaseTime = 0f;
-                    targetY = topEndY;
+                    float kbUp = Mathf.Max(0f, Input.GetAxisRaw("Vertical"));
+                    if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) kbUp = 1f;
+
+                    float pointerUpStep = 0f;
+                    if (playerMovement != null && playerMovement.IsPointerDragging)
+                    {
+                        float deltaY = playerMovement.PointerWorldY - body.position.y;
+                        if (deltaY > upwardDragDeadzone)
+                        {
+                            float desiredStep = deltaY * Mathf.Clamp01(dragUpFollowGain * dt);
+                            pointerUpStep = Mathf.Min(Mathf.Max(desiredStep, deltaY * 0.15f), manualRiseSpeed * speedMultiplier * dt * 1.45f);
+                        }
+                    }
+
+                    float kbUpStep = kbUp * manualRiseSpeed * speedMultiplier * dt;
+                    float upwardDelta = Mathf.Max(kbUpStep, pointerUpStep);
+                    targetY = Mathf.Clamp(body.position.y + upwardDelta, bottomStartY, topEndY);
+
+                    if (targetY >= topEndY - 0.08f)
+                    {
+                        targetY = topEndY;
+                        phase = ArmPhase.TopPause;
+                        phaseTime = 0f;
+                    }
+                }
+                else
+                {
+                    float t = Mathf.Clamp01(phaseTime / Mathf.Max(0.25f, riseDuration));
+                    float eased = riseEaseCurve != null ? riseEaseCurve.Evaluate(t) : t;
+                    targetY = Mathf.LerpUnclamped(bottomStartY, topEndY, eased);
+                    if (t >= 1f)
+                    {
+                        phase = ArmPhase.TopPause;
+                        phaseTime = 0f;
+                        targetY = topEndY;
+                    }
                 }
                 break;
             }
@@ -248,6 +289,46 @@ public class AutomaticMovement : MonoBehaviour
         phase = newPhase;
         phaseTime = 0f;
         ApplyCatchState();
+    }
+
+    public float SimulateVerticalStepForTest(float currentY, float verticalInput, float dt)
+    {
+        if (phase != ArmPhase.Rising)
+        {
+            return currentY;
+        }
+        float upOnly = Mathf.Max(0f, verticalInput);
+        float nextY = Mathf.Clamp(currentY + upOnly * manualRiseSpeed * speedMultiplier * dt, bottomStartY, topEndY);
+        if (nextY >= topEndY - 0.08f)
+        {
+            nextY = topEndY;
+            phase = ArmPhase.TopPause;
+            phaseTime = 0f;
+        }
+        return nextY;
+    }
+
+    public float SimulateDragStepForTest(float currentY, float dragWorldY, float dt)
+    {
+        if (phase != ArmPhase.Rising)
+        {
+            return currentY;
+        }
+        float deltaY = dragWorldY - currentY;
+        float upStep = 0f;
+        if (deltaY > upwardDragDeadzone)
+        {
+            float desiredStep = deltaY * Mathf.Clamp01(dragUpFollowGain * dt);
+            upStep = Mathf.Min(Mathf.Max(desiredStep, deltaY * 0.15f), manualRiseSpeed * speedMultiplier * dt * 1.45f);
+        }
+        float nextY = Mathf.Clamp(currentY + upStep, bottomStartY, topEndY);
+        if (nextY >= topEndY - 0.08f)
+        {
+            nextY = topEndY;
+            phase = ArmPhase.TopPause;
+            phaseTime = 0f;
+        }
+        return nextY;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

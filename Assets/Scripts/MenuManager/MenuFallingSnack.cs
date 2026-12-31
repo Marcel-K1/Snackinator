@@ -15,6 +15,7 @@ public class MenuFallingSnack : MonoBehaviour
     [Min(0.15f)] [SerializeField] private float fadeOutDuration = 0.85f;
 
     private Rigidbody2D rb;
+    private Collider2D col;
     private SpriteRenderer spriteRenderer;
     private MenuRainSpawner owner;
     private Vector3 prefabBaseScale = Vector3.one;
@@ -26,9 +27,15 @@ public class MenuFallingSnack : MonoBehaviour
     private float assignedGroundedLifetime;
     private bool isFadingOut;
     private float fadeElapsed;
+    private bool isDissolving;
+    private float dissolveElapsed;
+    private float dissolveDuration = 0.26f;
+    private Vector3 dissolveStartScale = Vector3.one;
 
     public bool HasTouchedGround { get; private set; }
     public bool IsFadingOut => isFadingOut;
+    public bool IsDissolving => isDissolving;
+    public int DropId { get; private set; }
     public int VisualPoints => visualPoints;
     public float SpawnTimestamp => spawnTimestamp;
     public float GroundedTimer => groundedTimer;
@@ -43,6 +50,7 @@ public class MenuFallingSnack : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         prefabBaseScale = transform.localScale;
         baseScale = prefabBaseScale;
@@ -66,12 +74,18 @@ public class MenuFallingSnack : MonoBehaviour
 
     public void ResetForDrop()
     {
+        DropId++;
         HasTouchedGround = false;
         isFadingOut = false;
         fadeElapsed = 0f;
+        isDissolving = false;
+        dissolveElapsed = 0f;
         groundedTimer = 0f;
         assignedGroundedLifetime = 0f;
         spawnTimestamp = Time.unscaledTime;
+
+        if (col != null) col.enabled = true;
+        if (rb != null) rb.simulated = true;
 
         transform.localScale = baseScale;
         if (spriteRenderer != null)
@@ -91,12 +105,36 @@ public class MenuFallingSnack : MonoBehaviour
 
     private void Update()
     {
+        float dt = Time.deltaTime;
+        if (isDissolving)
+        {
+            dissolveElapsed += dt;
+            float dT = Mathf.Clamp01(dissolveElapsed / Mathf.Max(0.05f, dissolveDuration));
+            if (spriteRenderer != null)
+            {
+                Color energyCol = Color.Lerp(baseColor, SnackinatorTheme.SunGold, Mathf.Clamp01(dT * 1.4f));
+                energyCol.a = Mathf.Lerp(1f, 0f, dT * dT);
+                spriteRenderer.color = energyCol;
+            }
+            float s = dT < 0.25f
+                ? Mathf.Lerp(1.0f, 1.18f, dT / 0.25f)
+                : Mathf.Lerp(1.18f, 0.14f, (dT - 0.25f) / 0.75f);
+            transform.localScale = dissolveStartScale * s;
+            transform.position += Vector3.up * (0.95f * dt);
+            transform.Rotate(0f, 0f, 140f * dt);
+
+            if (dT >= 1f)
+            {
+                RecycleToPool();
+            }
+            return;
+        }
+
         if (!HasTouchedGround)
         {
             return;
         }
 
-        float dt = Time.deltaTime;
         if (!isFadingOut)
         {
             groundedTimer += dt;
@@ -124,6 +162,28 @@ public class MenuFallingSnack : MonoBehaviour
         }
     }
 
+    public void StartDissolveAndRecycle(float duration = 0.26f)
+    {
+        if (isDissolving) return;
+        HasTouchedGround = true;
+        isDissolving = true;
+        dissolveElapsed = 0f;
+        dissolveDuration = Mathf.Max(0.08f, duration);
+        dissolveStartScale = transform.localScale;
+        if (col != null) col.enabled = false;
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+            rb.simulated = false;
+        }
+        MenuRainSpawner.ActiveSnacks.Remove(this);
+        if (rb != null)
+        {
+            MenuRainSpawner.ActiveBodies.Remove(rb);
+        }
+    }
+
     public void MarkCaughtAndRecycle()
     {
         HasTouchedGround = true;
@@ -136,7 +196,9 @@ public class MenuFallingSnack : MonoBehaviour
         {
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
+            rb.simulated = true;
         }
+        if (col != null) col.enabled = true;
         transform.localScale = baseScale;
         if (spriteRenderer != null)
         {
@@ -144,6 +206,8 @@ public class MenuFallingSnack : MonoBehaviour
         }
         isFadingOut = false;
         fadeElapsed = 0f;
+        isDissolving = false;
+        dissolveElapsed = 0f;
         groundedTimer = 0f;
 
         if (owner != null)

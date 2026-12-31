@@ -30,24 +30,24 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     [SerializeField] private float spotSweepAngle = 9.0f;
     [SerializeField] private float spotSweepSpeed = 0.40f;
 
-    [Header("Reactivity & Beat Detection (Calm, Zero Strobe)")]
-    [SerializeField] private float sensitivity = 10f;
-    [SerializeField] private float smoothAttack = 8.0f;
-    [SerializeField] private float smoothDecay = 3.2f;
-    [SerializeField] private float beatThresholdMultiplier = 1.32f;
-    [SerializeField] private float minBeatEnergy = 0.18f;
-    [SerializeField] private float beatCooldown = 0.55f;
-    [SerializeField] private float beatDecayRate = 2.2f;
-    [SerializeField] private float colorCycleSpeed = 0.08f;
-    [SerializeField] private float colorLerpRate = 2.6f;
+    [Header("Reactivity & Beat Detection (Bold Music-Reactive LEDs)")]
+    [SerializeField] private float sensitivity = 15f;
+    [SerializeField] private float smoothAttack = 14.0f;
+    [SerializeField] private float smoothDecay = 4.2f;
+    [SerializeField] private float beatThresholdMultiplier = 1.18f;
+    [SerializeField] private float minBeatEnergy = 0.14f;
+    [SerializeField] private float beatCooldown = 0.20f;
+    [SerializeField] private float beatDecayRate = 3.1f;
+    [SerializeField] private float colorCycleSpeed = 0.14f;
+    [SerializeField] private float colorLerpRate = 4.8f;
 
-    [Header("Brightness & Emission (Thick Vivid Neon LED Tubes)")]
-    [SerializeField] private float minAlpha = 0.82f;
+    [Header("Brightness & Emission (Punchy Vivid Neon LED Tubes)")]
+    [SerializeField] private float minAlpha = 0.34f;
     [SerializeField] private float maxAlpha = 1.00f;
-    [SerializeField] private float widthPulseScale = 0.15f;
-    [SerializeField] private float beatFlashBoost = 0.12f;
-    [SerializeField] private float ledEmissionBase = 1.55f;
-    [SerializeField] private float ledEmissionBoost = 0.65f;
+    [SerializeField] private float widthPulseScale = 0.42f;
+    [SerializeField] private float beatFlashBoost = 0.42f;
+    [SerializeField] private float ledEmissionBase = 1.15f;
+    [SerializeField] private float ledEmissionBoost = 1.65f;
 
     [Header("Hybrid 80s Outrun + Cobalt Palette (NO generic turquoise)")]
     [SerializeField] private Color[] discoPalette =
@@ -64,8 +64,10 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
     private readonly float[] spectrum = new float[128];
     private MaterialPropertyBlock ledMpb;
     private Vector3[] baseScales;
+    private Vector3[] shelfBaseScales;
     private Quaternion[] spotBaseRotations;
     private int[] clockwiseOrder;
+    private float runningPeak = 0.006f;
     private float smoothedBass;
     private float smoothedMid;
     private float smoothedTreble;
@@ -121,6 +123,14 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
                 if (ledStrips[i] != null) baseScales[i] = ledStrips[i].transform.localScale;
             }
             BuildClockwisePerimeterOrder();
+        }
+        if (shelfLedStrips != null)
+        {
+            shelfBaseScales = new Vector3[shelfLedStrips.Length];
+            for (int i = 0; i < shelfLedStrips.Length; i++)
+            {
+                if (shelfLedStrips[i] != null) shelfBaseScales[i] = shelfLedStrips[i].transform.localScale;
+            }
         }
 
         if (discoLights2D != null)
@@ -190,9 +200,15 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
 
         if (hasLive)
         {
-            rawBass = Mathf.Clamp01((rawBass / 6f) * sensitivity * 1.45f);
-            rawMid = Mathf.Clamp01((rawMid / 19f) * sensitivity * 2.15f);
-            rawTreble = Mathf.Clamp01((rawTreble / 39f) * sensitivity * 2.90f);
+            float bassAvg = rawBass / 6f;
+            float midAvg = rawMid / 19f;
+            float trebAvg = rawTreble / 39f;
+            float framePeak = Mathf.Max(bassAvg, midAvg * 1.4f, trebAvg * 1.9f, 0.002f);
+            runningPeak = framePeak > runningPeak ? framePeak : Mathf.Max(0.002f, runningPeak - dt * runningPeak * 0.35f);
+            float gain = Mathf.Clamp(1f / runningPeak, 1.0f, sensitivity * 2.4f);
+            rawBass = Mathf.Clamp01(bassAvg * gain * 1.15f);
+            rawMid = Mathf.Clamp01(midAvg * gain * 1.75f);
+            rawTreble = Mathf.Clamp01(trebAvg * gain * 2.45f);
         }
         else
         {
@@ -286,20 +302,26 @@ public class MusicReactiveVendingLEDs : MonoBehaviour
             }
         }
 
-        // 2. Bold cascading glow strips beneath all 5 shelves
+        // 2. Bold 5-band equalizer glow strips beneath all 5 shelves
         if (shelfLedStrips != null && shelfLedStrips.Length > 0)
         {
             for (int i = 0; i < shelfLedStrips.Length; i++)
             {
                 SpriteRenderer sr = shelfLedStrips[i];
                 if (sr == null) continue;
-                float bandVal = (i <= 1) ? smoothedTreble : (i == 2 ? smoothedMid : smoothedBass);
-                float cascade = 0.5f + 0.5f * Mathf.Sin((i * 0.90f) - t * 2.8f * speedMult);
-                Color col = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + i * 0.18f, 1f));
-                col = Color.Lerp(col, Color.white, cascade * 0.14f + beatFlash * 0.10f);
-                col.a = Mathf.Clamp01(0.58f + bandVal * 0.28f + cascade * 0.20f + beatFlash * 0.10f);
+                float bandVal = (i == 0) ? smoothedTreble : (i == 1 ? Mathf.Lerp(smoothedTreble, smoothedMid, 0.5f) : (i == 2 ? smoothedMid : (i == 3 ? Mathf.Lerp(smoothedMid, smoothedBass, 0.5f) : smoothedBass)));
+                float cascade = 0.5f + 0.5f * Mathf.Sin((i * 1.05f) - t * 3.8f * speedMult);
+                Color col = EvaluateDisco(Mathf.Repeat(colorPhase + themePhaseBias + i * 0.20f, 1f));
+                col = Color.Lerp(col, Color.white, Mathf.Clamp01(bandVal * 0.26f + beatFlash * 0.28f));
+                col.a = Mathf.Clamp01(Mathf.Lerp(0.28f, 1.00f, bandVal * 0.72f + cascade * 0.22f + beatFlash * 0.34f));
                 sr.color = col;
                 sr.SetPropertyBlock(ledMpb);
+                if (shelfBaseScales != null && i < shelfBaseScales.Length)
+                {
+                    Vector3 bs = shelfBaseScales[i];
+                    float punchY = 1f + bandVal * 0.30f + beatFlash * 0.26f;
+                    sr.transform.localScale = new Vector3(bs.x, bs.y * punchY, bs.z);
+                }
             }
         }
 

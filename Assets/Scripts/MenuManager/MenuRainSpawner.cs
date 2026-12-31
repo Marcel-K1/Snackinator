@@ -16,10 +16,10 @@ public class MenuRainSpawner : MonoBehaviour
     [SerializeField] private float spawnY = 10.6f;
     [SerializeField] private float recycleBelowY = -13.0f;
 
-    [Header("Pooling & stark variierende Intervalle")]
-    [Min(1)] [SerializeField] private int maxSnacks = 26;
-    [Min(0.15f)] [SerializeField] private float minSpawnInterval = 0.45f;
-    [Min(0.25f)] [SerializeField] private float maxSpawnInterval = 2.55f;
+    [Header("Pooling & ruhigere Demo-Intervalle")]
+    [Min(1)] [SerializeField] private int maxSnacks = 10;
+    [Min(0.15f)] [SerializeField] private float minSpawnInterval = 1.45f;
+    [Min(0.25f)] [SerializeField] private float maxSpawnInterval = 3.40f;
     [SerializeField] private int initialBurstCount = 0;
     [SerializeField] private float maxStackRecycleAge = 22f;
 
@@ -165,9 +165,9 @@ public class MenuRainSpawner : MonoBehaviour
                 RecycleOldestGroundedSnack();
             }
 
-            // Strongly varied intervals: occasional quick flurry vs calm pause
+            // Calm varied intervals with rare small flurry
             float wait;
-            if (Random.value < 0.28f)
+            if (Random.value < 0.10f)
             {
                 wait = Random.Range(minSpawnInterval, Mathf.Lerp(minSpawnInterval, maxSpawnInterval, 0.30f));
             }

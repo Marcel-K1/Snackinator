@@ -31,6 +31,12 @@ public class ComboSystem : MonoBehaviour
     public int BestCombo => bestCombo;
     public bool IsFeverActive => isFeverActive;
     public float FeverTimeRemaining => feverTimeRemaining;
+    public float ComboDecayNormalized => currentCombo > 0 ? Mathf.Clamp01(comboDecayTimer / Mathf.Max(0.1f, comboDecaySeconds)) : 0f;
+    public int Tier2Combo => tier2Combo;
+    public int Tier3Combo => tier3Combo;
+    public int Tier4Combo => tier4Combo;
+    public int Tier5Combo => tier5Combo;
+    public int FeverComboStep => feverComboStep;
 
     public int BaseMultiplier
     {

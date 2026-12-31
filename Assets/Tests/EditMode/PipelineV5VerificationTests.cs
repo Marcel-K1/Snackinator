@@ -528,17 +528,18 @@ public class PipelineV5VerificationTests
 
             opt.SelectGerman();
             opt.SelectEnglish();
-            opt.OpenItemGuide();
-            Assert.IsTrue(guide.gameObject.activeSelf);
-            Assert.IsFalse(options.gameObject.activeSelf);
-
-            guide.Close();
-            Assert.IsFalse(guide.gameObject.activeSelf);
-            Assert.IsTrue(options.gameObject.activeSelf);
-
             opt.CloseSettings();
             Assert.IsFalse(options.gameObject.activeSelf, "OptionsMenu MUST close after ZURÜCK.");
             Assert.IsTrue(mainMenu.gameObject.activeSelf, "MainMenu MUST be active again after ZURÜCK.");
+
+            // V16: HELP submenu opens directly from MainMenu and returns cleanly to MainMenu
+            guide.Open();
+            Assert.IsTrue(guide.gameObject.activeSelf);
+            Assert.IsFalse(mainMenu.gameObject.activeSelf);
+
+            guide.Close();
+            Assert.IsFalse(guide.gameObject.activeSelf);
+            Assert.IsTrue(mainMenu.gameObject.activeSelf, "HELP must return cleanly to MainMenu.");
         }
         finally
         {
@@ -579,14 +580,14 @@ public class PipelineV5VerificationTests
             mm.ShowNext(opt);
             Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening OptionsMenu MUST pause MainMenu background.");
 
-            optComp.OpenItemGuide();
-            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening ItemGuide MUST keep background paused.");
-
-            canvas.transform.Find("ItemGuidePanel").GetComponent<ItemGuidePanelUI>().Close();
-            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Returning to OptionsMenu MUST keep background paused.");
-
             optComp.CloseSettings();
             Assert.IsFalse(MenuBackgroundPause.IsPaused, "Closing OptionsMenu back to MainMenu MUST resume background.");
+
+            var guideComp = canvas.transform.Find("ItemGuidePanel").GetComponent<ItemGuidePanelUI>();
+            guideComp.Open();
+            Assert.IsTrue(MenuBackgroundPause.IsPaused, "Opening HELP MUST pause MainMenu background.");
+            guideComp.Close();
+            Assert.IsFalse(MenuBackgroundPause.IsPaused, "Closing HELP back to MainMenu MUST resume background.");
 
             if (shopUi != null)
             {
@@ -680,7 +681,7 @@ public class PipelineV5VerificationTests
     public void V14_AllButtonsRounded_And_SlidersOpaqueNoColorTint()
     {
         UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
-        string[] checkBtns = { "DiffBtn_0", "DiffBtn_1", "DiffBtn_2", "LangEnBtn", "LangDeBtn", "RekTab_0", "RekTab_1", "RekTab_2", "StartButton", "LanguageQuickBtn" };
+        string[] checkBtns = { "LangEnBtn", "LangDeBtn", "RekTab_0", "RekTab_1", "RekTab_2", "StartButton", "HelpButton", "LanguageQuickBtn" };
         foreach (string bn in checkBtns)
         {
             UnityEngine.UI.Button found = null;
@@ -774,7 +775,7 @@ public class PipelineV5VerificationTests
         Assert.IsNotNull(rimImp, "ui_neon_rim.png importer missing.");
         Assert.AreEqual(new Vector4(36f, 36f, 36f, 36f), rimImp.spriteBorder, "ui_neon_rim spriteBorder must be (36,36,36,36).");
 
-        // 2. Game.unity: CoinSlotInsertPool, top-right score target, coinSlotWorldTarget, balanced spots
+        // 2. Game.unity: CoinSlotInsertPool, top-right KILOJOULE target, coinSlotWorldTarget, balanced spots
         UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
         var gameCoinPool = Object.FindAnyObjectByType<CoinSlotInsertPool>(FindObjectsInactive.Include);
         Assert.IsNotNull(gameCoinPool, "Game.unity must contain CoinSlotInsertPool.");
@@ -785,7 +786,7 @@ public class PipelineV5VerificationTests
         var kso = new SerializedObject(kps);
         var scoreRect = kso.FindProperty("scoreTargetRect").objectReferenceValue as RectTransform;
         Assert.IsNotNull(scoreRect, "KeepPlayerScore.scoreTargetRect must be wired.");
-        Assert.Greater(scoreRect.anchoredPosition.x, 0f, "Score target must sit in the top-right HUD area.");
+        Assert.Greater(scoreRect.anchoredPosition.x, 0f, "KILOJOULE target must sit in the top-right HUD area.");
         Assert.IsNotNull(kso.FindProperty("coinSlotWorldTarget").objectReferenceValue, "KeepPlayerScore.coinSlotWorldTarget must be wired.");
 
         var gameLights = Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude);
@@ -799,35 +800,22 @@ public class PipelineV5VerificationTests
             }
         }
 
-        // 3. MainMenu.unity: CoinSlotInsertPool draw order, CoinSlotAnchor, DiffBtn_0/1/2 outlines
+        // 3. MainMenu.unity: V16 Help panel, no DifficultyRow / EconomyExplainBar, Coins/Records draw order
         UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
         var menuCoinPool = Object.FindAnyObjectByType<CoinSlotInsertPool>(FindObjectsInactive.Include);
         Assert.IsNotNull(menuCoinPool, "MainMenu.unity must contain CoinSlotInsertPool.");
         var menuCanvasTr = GameObject.Find("Canvas").transform;
         var optTr = menuCanvasTr.Find("OptionsMenu");
         var shopTr = menuCanvasTr.Find("ShopPanel");
+        var helpTr = menuCanvasTr.Find("ItemGuidePanel");
         Assert.IsNotNull(optTr, "Canvas/OptionsMenu missing.");
         Assert.IsNotNull(shopTr, "Canvas/ShopPanel missing.");
+        Assert.IsNotNull(helpTr, "Canvas/ItemGuidePanel (HELP) missing.");
         Assert.Greater(optTr.GetSiblingIndex(), menuCoinPool.transform.GetSiblingIndex(), "OptionsMenu must draw ABOVE CoinSlotInsertPool.");
         Assert.Greater(shopTr.GetSiblingIndex(), menuCoinPool.transform.GetSiblingIndex(), "ShopPanel must draw ABOVE CoinSlotInsertPool.");
-
-        var catcher = Object.FindAnyObjectByType<MenuRobotCatcher>(FindObjectsInactive.Include);
-        Assert.IsNotNull(catcher);
-        Assert.IsNotNull(catcher.CoinSlotAnchor, "MenuRobotCatcher.coinSlotAnchor must be wired.");
-
-        foreach (var dn in new[] { "DiffBtn_0", "DiffBtn_1", "DiffBtn_2" })
-        {
-            var go = GameObject.Find("Canvas/MainMenu/DifficultyRow/" + dn);
-            Assert.IsNotNull(go, $"{dn} missing.");
-            var st = go.GetComponent<UINeonButtonStyle>();
-            Assert.IsNotNull(st, $"{dn} missing UINeonButtonStyle.");
-            Assert.IsNotNull(st.NeonRimSprite, $"{dn} missing NeonRimSprite.");
-            Assert.AreEqual("ui_neon_rim", st.NeonRimSprite.name);
-            foreach (var ol in go.GetComponents<UnityEngine.UI.Outline>())
-            {
-                Assert.IsFalse(ol.enabled, $"{dn} legacy Outline must be disabled to prevent jagged artifacts.");
-            }
-        }
+        Assert.IsNull(GameObject.Find("Canvas/MainMenu/DifficultyRow"), "V16: DifficultyRow must be removed from MainMenu.");
+        Assert.IsNull(GameObject.Find("Canvas/MainMenu/EconomyExplainBar"), "V16: EconomyExplainBar must be removed from MainMenu.");
+        Assert.IsNotNull(GameObject.Find("Canvas/MainMenu/HelpButton"), "V16: HelpButton must exist in MainMenu.");
         Assert.LessOrEqual(Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsInactive.Exclude).Length, 5, "MainMenu Light2D budget exceeded.");
 
         // 4. UINeonButtonStyle PPU scaling & selected-state rim
@@ -857,5 +845,61 @@ public class PipelineV5VerificationTests
         // 5. OptionMenu active language segment uses SunsetMagenta (NOT LaserCobalt blue)
         string optCode = File.ReadAllText("Assets/Scripts/MenuManager/OptionMenu.cs");
         StringAssert.Contains("active ? SnackinatorTheme.SunsetMagenta", optCode, "OptionMenu active language segment must use SunsetMagenta.");
+    }
+
+    [Test]
+    public void V16_MenuRecordsHelpSettings_VerticalArm_And_EndScreens_Configured()
+    {
+        // 1. MainMenu checks
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var guide = Object.FindAnyObjectByType<ItemGuidePanelUI>(FindObjectsInactive.Include);
+        Assert.IsNotNull(guide, "HELP ItemGuidePanelUI missing.");
+        Assert.AreEqual(5, guide.SnackRows.Length, "HELP must list all 5 snacks with KJ values.");
+        Assert.AreEqual(6, guide.Rows.Length, "HELP must list all 6 Bonus & Malus items.");
+
+        var shopUi = Object.FindAnyObjectByType<ShopAndMetaUI>(FindObjectsInactive.Include);
+        var sSo = new SerializedObject(shopUi);
+        Assert.AreEqual(3, sSo.FindProperty("tierCards").arraySize, "RECORDS must showcase 3 processor tiers.");
+
+        var opt = Object.FindAnyObjectByType<OptionMenu>(FindObjectsInactive.Include);
+        var oSo = new SerializedObject(opt);
+        Assert.IsNotNull(oSo.FindProperty("m_modeSelectorRow").objectReferenceValue, "SETTINGS must wire conditional ModeSelectorRow.");
+
+        var mrs = Object.FindAnyObjectByType<MenuRainSpawner>();
+        var mrsSo = new SerializedObject(mrs);
+        Assert.LessOrEqual(mrsSo.FindProperty("maxSnacks").intValue, 12, "MainMenu demo rain must be calmer.");
+
+        // 2. Game scene checks
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Game.unity", UnityEditor.SceneManagement.OpenSceneMode.Single);
+        var armGo = new GameObject("TestVerticalArm");
+        try
+        {
+            var auto = armGo.AddComponent<AutomaticMovement>();
+            auto.SetPhaseForTest(AutomaticMovement.ArmPhase.Rising);
+            float startY = auto.BottomStartY + 1f;
+            float upY = auto.SimulateVerticalStepForTest(startY, 1f, 0.2f);
+            Assert.Greater(upY, startY, "Upward input must raise the arm.");
+            float downAttemptY = auto.SimulateVerticalStepForTest(upY, -1f, 0.2f);
+            Assert.AreEqual(upY, downAttemptY, 0.001f, "Downward input must NOT lower the arm manually.");
+            float dragDownY = auto.SimulateDragStepForTest(upY, upY - 4f, 0.2f);
+            Assert.AreEqual(upY, dragDownY, 0.001f, "Dragging downward must NOT lower the arm manually.");
+
+            auto.SimulateVerticalStepForTest(auto.TopEndY - 0.02f, 1f, 0.2f);
+            Assert.AreEqual(AutomaticMovement.ArmPhase.TopPause, auto.CurrentPhase, "Reaching top must enter TopPause before automatic descent.");
+        }
+        finally
+        {
+            Object.DestroyImmediate(armGo);
+        }
+
+        // 3. Win & Loose scene checks
+        foreach (var endPath in new[] { "Assets/Scenes/Win.unity", "Assets/Scenes/Loose.unity" })
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene(endPath, UnityEditor.SceneManagement.OpenSceneMode.Single);
+            Assert.IsNotNull(Object.FindAnyObjectByType<EndScreenMoodAndCoinAnimator>(FindObjectsInactive.Include), $"{endPath} missing EndScreenMoodAndCoinAnimator.");
+            Assert.IsNotNull(GameObject.Find("Canvas/MainMenu/ShopButton"), $"{endPath} missing ShopButton.");
+            Assert.IsNotNull(GameObject.Find("Canvas/MainMenu/EndVendingMachine"), $"{endPath} missing EndVendingMachine.");
+            Assert.IsNotNull(GameObject.Find("Canvas/MainMenu/EndRobotHero"), $"{endPath} missing EndRobotHero.");
+        }
     }
 }

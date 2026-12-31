@@ -351,13 +351,7 @@ public class SnackSpawner : MonoBehaviour
     private SnackConfig PickReachableRegular(List<SnackConfig> list)
     {
         if (list == null || list.Count == 0) return null;
-        var valid = new List<SnackConfig>(list.Count);
-        for (int i = 0; i < list.Count; i++)
-        {
-            SnackConfig c = list[i];
-            if (c != null && (arm == null || arm.position.y < c.spawnY - 1.2f)) valid.Add(c);
-        }
-        return valid.Count == 0 ? list[Random.Range(0, list.Count)] : valid[Random.Range(0, valid.Count)];
+        return list[Random.Range(0, list.Count)];
     }
 
     private int GetPlayerColumn()
@@ -419,7 +413,6 @@ public class SnackSpawner : MonoBehaviour
     private void SpawnInColumn(SnackConfig config, int preferredCol)
     {
         if (config == null || !pools.ContainsKey(config)) return;
-        if (arm != null && arm.position.y >= config.spawnY) return;
 
         lastGlobalSpawnTime = Time.time;
         if (preferredCol >= 0) columnLastSpawnTime[preferredCol] = Time.time;
@@ -487,7 +480,6 @@ public class SnackSpawner : MonoBehaviour
     {
         if (!spawningEnabled || !GameManager.IsRoundActive) return;
         if (config == null || !pools.TryGetValue(config, out List<GameObject> list)) return;
-        if (arm != null && arm.position.y >= y) return;
 
         GameObject obj = GetInactive(list);
         if (obj == null) return;

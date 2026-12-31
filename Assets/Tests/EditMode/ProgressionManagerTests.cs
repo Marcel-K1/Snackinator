@@ -140,19 +140,48 @@ public class ProgressionManagerTests
         Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Normal));
         Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Turbo));
         Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
+        Assert.IsFalse(ProgressionManager.HasMultipleDifficultiesUnlocked());
         Assert.IsFalse(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Turbo));
 
-        var r1 = ProgressionManager.RecordRunResult(260, 4, 12, 0, 0, 0);
+        Assert.AreEqual("Raspberry PI", ProgressionManager.GetDifficultyDefinition(GameDifficultyMode.Normal).displayName);
+        Assert.AreEqual("Intel Pentium", ProgressionManager.GetDifficultyDefinition(GameDifficultyMode.Turbo).displayName);
+        Assert.AreEqual("Quantum Dot", ProgressionManager.GetDifficultyDefinition(GameDifficultyMode.Chaos).displayName);
+
+        var r1 = ProgressionManager.RecordRunResult(260, 4, 12, 0, 0, 0, true);
         Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Turbo));
+        Assert.IsTrue(ProgressionManager.HasMultipleDifficultiesUnlocked());
         Assert.IsFalse(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
-        Assert.IsTrue(r1.newlyUnlockedDifficulties.Contains("TURBO"));
+        Assert.IsTrue(r1.newlyUnlockedDifficulties.Contains("Intel Pentium"));
         Assert.IsTrue(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Turbo));
         Assert.AreEqual(GameDifficultyMode.Turbo, ProgressionManager.GetSelectedDifficulty());
+        // Player can step back down to easier mode
+        Assert.IsTrue(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Normal));
+        Assert.AreEqual(GameDifficultyMode.Normal, ProgressionManager.GetSelectedDifficulty());
 
-        var r2 = ProgressionManager.RecordRunResult(560, 6, 20, 0, 0, 1);
+        var r2 = ProgressionManager.RecordRunResult(560, 6, 20, 0, 0, 1, true);
         Assert.IsTrue(ProgressionManager.IsDifficultyUnlocked(GameDifficultyMode.Chaos));
-        Assert.IsTrue(r2.newlyUnlockedDifficulties.Contains("CHAOS"));
+        Assert.IsTrue(r2.newlyUnlockedDifficulties.Contains("Quantum Dot"));
         Assert.IsTrue(ProgressionManager.TrySelectDifficulty(GameDifficultyMode.Chaos));
+    }
+
+    [Test]
+    public void V16_WinCreditsCoins_And_LoseDeductsClampedToZero()
+    {
+        ProgressionManager.Data.coins = 5;
+        var loseRes = ProgressionManager.RecordRunResult(80, 2, 12, 0, 0, 0, false);
+        Assert.IsFalse(loseRes.beatBest);
+        Assert.AreEqual(0, ProgressionManager.Data.coins, "Lost run must clamp coin balance >= 0, never negative.");
+        Assert.AreEqual(0, loseRes.coinsAfter);
+
+        ProgressionManager.Data.coins = 20;
+        var losePartial = ProgressionManager.RecordRunResult(120, 2, 6, 0, 0, 0, false);
+        Assert.AreEqual(14, ProgressionManager.Data.coins, "Lost run must deduct inserted snack coins.");
+        Assert.AreEqual(-6, losePartial.coinDelta);
+
+        var winRes = ProgressionManager.RecordRunResult(300, 5, 10, 0, 0, 0, true);
+        Assert.IsTrue(winRes.beatBest);
+        Assert.Greater(ProgressionManager.Data.coins, 14, "Winning run must refill/credit coins.");
+        Assert.Greater(winRes.coinDelta, 0);
     }
 
     [Test]

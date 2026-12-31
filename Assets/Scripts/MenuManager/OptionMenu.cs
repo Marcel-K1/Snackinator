@@ -35,9 +35,15 @@ public class OptionMenu : MonoBehaviour
     [SerializeField] private MenuManager m_menuManager;
     [SerializeField] private GameObject m_fallbackReturnPanel;
 
-    [Header("Bonus & Malus Item Guide (Settings)")]
+    [Header("Bonus & Malus Item Guide (Legacy Optional)")]
     [SerializeField] private Button m_itemGuideButton;
     [SerializeField] private ItemGuidePanelUI m_itemGuidePanel;
+
+    [Header("Unlocked Difficulty Mode Selector")]
+    [SerializeField] private GameObject m_modeSelectorRow;
+    [SerializeField] private Button m_modeCycleButton;
+    [SerializeField] private TextMeshProUGUI m_modeValueLabel;
+    [SerializeField] private TextMeshProUGUI m_modeRowTitleLabel;
 
     [Header("SFX Slider Preview")]
     [SerializeField] private float sfxPreviewCooldown = 0.16f;
@@ -120,6 +126,10 @@ public class OptionMenu : MonoBehaviour
         if (m_itemGuideButton != null)
         {
             m_itemGuideButton.onClick.AddListener(OpenItemGuide);
+        }
+        if (m_modeCycleButton != null)
+        {
+            m_modeCycleButton.onClick.AddListener(CycleUnlockedDifficulty);
         }
         if (m_langEnButton != null)
         {
@@ -236,6 +246,54 @@ public class OptionMenu : MonoBehaviour
         }
         RefreshVolumeReadouts();
         RefreshLanguageLabel();
+        RefreshModeSelector();
+    }
+
+    public void CycleUnlockedDifficulty()
+    {
+        if (!ProgressionManager.HasMultipleDifficultiesUnlocked())
+        {
+            RefreshModeSelector();
+            return;
+        }
+        int current = (int)ProgressionManager.GetSelectedDifficulty();
+        int len = ProgressionManager.Difficulties.Length;
+        for (int step = 1; step <= len; step++)
+        {
+            int candidate = (current + step) % len;
+            GameDifficultyMode mode = (GameDifficultyMode)candidate;
+            if (ProgressionManager.IsDifficultyUnlocked(mode))
+            {
+                ProgressionManager.TrySelectDifficulty(mode);
+                break;
+            }
+        }
+        RefreshModeSelector();
+        FindAnyObjectByType<ShopAndMetaUI>()?.RefreshAll();
+    }
+
+    public void RefreshModeSelector()
+    {
+        bool show = ProgressionManager.HasMultipleDifficultiesUnlocked();
+        if (m_modeSelectorRow != null)
+        {
+            m_modeSelectorRow.SetActive(show);
+        }
+        if (!show) return;
+
+        if (m_modeRowTitleLabel != null)
+        {
+            m_modeRowTitleLabel.text = LocalizationManager.Get("lbl_mode");
+        }
+        if (m_modeValueLabel != null)
+        {
+            DifficultyDefinition def = ProgressionManager.GetSelectedDifficultyDefinition();
+            string tagKey = def.mode == GameDifficultyMode.Normal ? "tier_easy" : (def.mode == GameDifficultyMode.Turbo ? "tier_medium" : "tier_hard");
+            m_modeValueLabel.text = $"{def.displayName.ToUpperInvariant()} ({LocalizationManager.Get(tagKey)})";
+            m_modeValueLabel.color = def.mode == GameDifficultyMode.Normal
+                ? SnackinatorTheme.CobaltHalo
+                : (def.mode == GameDifficultyMode.Turbo ? SnackinatorTheme.AmberGlow : SnackinatorTheme.SunsetMagenta);
+        }
     }
 
     private void RefreshVolumeReadouts()
@@ -370,6 +428,7 @@ public class OptionMenu : MonoBehaviour
     {
         RefreshVolumeReadouts();
         RefreshLanguageLabel();
+        RefreshModeSelector();
     }
 
     private void RefreshLanguageLabel()

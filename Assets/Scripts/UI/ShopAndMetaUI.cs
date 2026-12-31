@@ -6,16 +6,35 @@ using UnityEngine.UI;
 
 public class ShopAndMetaUI : MonoBehaviour
 {
+    [System.Serializable]
+    public struct TierCardUI
+    {
+        public Image cardBg;
+        public Image accentBar;
+        public Image progressFill;
+        public TextMeshProUGUI nameText;
+        public TextMeshProUGUI diffTagText;
+        public TextMeshProUGUI statusText;
+        public Button cardButton;
+    }
+
+    public static bool OpenShopOnStart { get; set; }
+
     [Header("MainMenu Header")]
     [SerializeField] private TextMeshProUGUI coinsText;
     [SerializeField] private TextMeshProUGUI highscoreBadgeText;
     [SerializeField] private TextMeshProUGUI quickLangLabel;
     [SerializeField] private MenuRobotCatcher menuRobotCatcher;
+    [SerializeField] private bool coinsTextIsDemoKilojoules = true;
 
-    [Header("Difficulty Mode Selector (Unlocked by Highscore)")]
+    [Header("Difficulty Mode Selector (Optional Legacy)")]
     [SerializeField] private Button[] difficultyButtons;
     [SerializeField] private TextMeshProUGUI[] difficultyLabels;
     [SerializeField] private Image[] difficultyBackgrounds;
+
+    [Header("Records Tier Progression Showcase (Raspberry PI / Intel Pentium / Quantum Dot)")]
+    [SerializeField] private TierCardUI[] tierCards;
+    [SerializeField] private TextMeshProUGUI tierSettingsHintText;
 
     [Header("Shop Panel (Only Working Content!)")]
     [SerializeField] private GameObject shopPanel;
@@ -78,6 +97,11 @@ public class ShopAndMetaUI : MonoBehaviour
         UINeonButtonStyle.ResetFocusState();
         ApplyRekordeTab(0);
         RefreshAll();
+        if (OpenShopOnStart)
+        {
+            OpenShopOnStart = false;
+            OpenShop();
+        }
     }
 
     private void HandleLanguageChanged(GameLanguage lang)
@@ -204,10 +228,10 @@ public class ShopAndMetaUI : MonoBehaviour
     public void RefreshAll()
     {
         ProgressionSaveData d = ProgressionManager.Data;
-        int displayHighScore = Mathf.Max(ProgressionManager.GetEffectiveHighScore(), Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)));
-        string coinLine = LocalizationManager.Format("lbl_coins_fmt", d.coins);
+        int displayHighScore = ProgressionManager.GetSyncedBestKilojoules();
+        string coinLine = LocalizationManager.Format("lbl_coins_fmt", Mathf.Max(0, d.coins));
 
-        if (coinsText != null) coinsText.text = coinLine;
+        if (!coinsTextIsDemoKilojoules && coinsText != null) coinsText.text = coinLine;
         if (shopCoinsText != null) shopCoinsText.text = coinLine;
         if (highscoreBadgeText != null) highscoreBadgeText.text = LocalizationManager.Format("lbl_record_fmt", displayHighScore);
         if (quickLangLabel != null) quickLangLabel.text = LocalizationManager.Get("lbl_lang_short");
@@ -220,10 +244,93 @@ public class ShopAndMetaUI : MonoBehaviour
         }
 
         RefreshDifficultyButtons();
+        RefreshTierCards(displayHighScore);
         RefreshUpgrades(d);
         RefreshSkins(d);
         RefreshThemes(d);
         RefreshLeaderboardPanel(d);
+    }
+
+    private void RefreshTierCards(int bestKj)
+    {
+        if (tierCards == null || tierCards.Length == 0) return;
+        GameDifficultyMode selected = ProgressionManager.GetSelectedDifficulty();
+        string[] diffTagKeys = { "tier_easy", "tier_medium", "tier_hard" };
+        Color[] accents = { SnackinatorTheme.CobaltHalo, SnackinatorTheme.AmberGlow, SnackinatorTheme.SunsetMagenta };
+
+        for (int i = 0; i < tierCards.Length && i < ProgressionManager.Difficulties.Length; i++)
+        {
+            TierCardUI card = tierCards[i];
+            DifficultyDefinition def = ProgressionManager.Difficulties[i];
+            bool unlocked = bestKj >= def.unlockHighscore;
+            bool active = unlocked && selected == def.mode;
+            Color accent = accents[i % accents.Length];
+            float progress = def.unlockHighscore <= 0 ? 1f : Mathf.Clamp01((float)bestKj / def.unlockHighscore);
+
+            if (card.nameText != null)
+            {
+                card.nameText.text = def.displayName.ToUpperInvariant();
+                card.nameText.color = unlocked ? SnackinatorTheme.IceWhite : mutedInk;
+            }
+            if (card.diffTagText != null)
+            {
+                string tag = LocalizationManager.Get(diffTagKeys[Mathf.Min(i, diffTagKeys.Length - 1)]);
+                card.diffTagText.text = $"{tag}  •  x{def.scoreMultiplier:0.##}";
+                card.diffTagText.color = unlocked ? accent : mutedInk;
+            }
+            if (card.statusText != null)
+            {
+                if (active)
+                {
+                    card.statusText.text = LocalizationManager.Get("tier_active");
+                    card.statusText.color = SnackinatorTheme.SunGold;
+                }
+                else if (unlocked)
+                {
+                    card.statusText.text = LocalizationManager.Get("tier_unlocked");
+                    card.statusText.color = SnackinatorTheme.SemanticBonusGreen;
+                }
+                else
+                {
+                    card.statusText.text = $"{bestKj} / {def.unlockHighscore} KJ";
+                    card.statusText.color = mutedInk;
+                }
+            }
+            if (card.accentBar != null)
+            {
+                card.accentBar.color = unlocked ? accent : new Color(0.28f, 0.31f, 0.48f, 0.65f);
+            }
+            if (card.progressFill != null)
+            {
+                card.progressFill.fillAmount = progress;
+                card.progressFill.color = active ? SnackinatorTheme.SunGold : (unlocked ? SnackinatorTheme.SemanticBonusGreen : accent);
+            }
+            if (card.cardButton != null)
+            {
+                card.cardButton.interactable = unlocked;
+            }
+            if (card.cardBg != null)
+            {
+                if (card.cardBg.TryGetComponent(out UINeonButtonStyle bs))
+                {
+                    bs.SetSelectedState(active);
+                }
+                else
+                {
+                    card.cardBg.color = !unlocked ? lockedFill : (active ? activeAccent : secondaryFill);
+                }
+            }
+        }
+
+        if (tierSettingsHintText != null)
+        {
+            bool showHint = ProgressionManager.HasMultipleDifficultiesUnlocked();
+            tierSettingsHintText.gameObject.SetActive(showHint);
+            if (showHint)
+            {
+                tierSettingsHintText.text = LocalizationManager.Get("tier_hint_settings");
+            }
+        }
     }
 
     private void RefreshDifficultyButtons()

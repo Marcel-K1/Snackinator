@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class MenuRobotCatcher : MonoBehaviour
@@ -22,13 +24,19 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private float lookUpScaleLiftY = 1.055f;
     [SerializeField] private float lookUpPosLiftY = 0.12f;
 
-    [Header("Visual Economy Catch Flights (NEVER Persisted!)")]
+    [Header("Visual Kilojoule Catch Flight (NEVER Persisted!)")]
+    [SerializeField] private RectTransform kilojouleTargetRect;
+    [SerializeField] private TextMeshProUGUI kilojouleCounterText;
     [SerializeField] private RectTransform bestTargetRect;
     [SerializeField] private RectTransform coinsTargetRect;
     [SerializeField] private RectTransform coinSlotAnchor;
     [SerializeField] private Sprite scoreIcon;
     [SerializeField] private Sprite coinIcon;
-    [SerializeField] private Color coinPopupColor = new Color(1.000f, 0.722f, 0.180f, 1f); // Gold #FFB82E
+    [SerializeField] private Color coinPopupColor = new Color(1.000f, 0.898f, 0.000f, 1f); // Sun Gold #FFE500
+
+    [Header("Partial Catch Demo Pacing")]
+    [Range(0.1f, 1f)] [SerializeField] private float catchChance = 0.55f;
+    [SerializeField] private float dissolveDuration = 0.26f;
 
     [Header("Friendly Blinking")]
     [Min(1f)] [SerializeField] private float blinkMinInterval = 2.6f;
@@ -52,10 +60,12 @@ public class MenuRobotCatcher : MonoBehaviour
     [SerializeField] private float catchRadiusX = 1.05f;
     [SerializeField] private float catchRadiusY = 0.85f;
 
-    [Header("Facial Reactions")]
-    [SerializeField] private float catchReactionDuration = 0.50f;
+    [Header("Facial Reactions & Active Arm Cheer")]
+    [SerializeField] private float catchReactionDuration = 0.72f;
     [SerializeField] private float missReactionDuration = 1.05f;
-    [SerializeField] private float catchPopDuration = 0.22f;
+    [SerializeField] private float catchPopDuration = 0.28f;
+    [SerializeField] private float cheerHopHeight = 0.34f;
+    [SerializeField] private float cheerSwayAngle = 9.5f;
 
     [Header("Visual Juice (No Highscore Change!)")]
     [SerializeField] private Color popupColor = new Color(1.000f, 0.722f, 0.180f, 1f); // Amber #FFB82E
@@ -74,9 +84,11 @@ public class MenuRobotCatcher : MonoBehaviour
     private float sadBlend;
     private float sadTiltDir = 1f;
     private float curiousLookUpCooldown = 3.2f;
+    private readonly Dictionary<MenuFallingSnack, (int dropId, bool shouldCatch)> dropCatchDecisions = new Dictionary<MenuFallingSnack, (int, bool)>();
 
     public RectTransform CoinSlotAnchor => coinSlotAnchor;
     public int VisualCatchCount { get; private set; }
+    public int DemoKilojoules { get; private set; }
     public string CurrentExpression { get; private set; } = "Idle";
 
     public void TriggerLookUp(float duration = -1f)
@@ -105,6 +117,7 @@ public class MenuRobotCatcher : MonoBehaviour
     private void Start()
     {
         RefreshSkin();
+        RefreshKilojouleText();
     }
 
     public void RefreshSkin()
@@ -118,11 +131,49 @@ public class MenuRobotCatcher : MonoBehaviour
     private void OnEnable()
     {
         MenuFallingSnack.OnSnackMissedGround += HandleSnackMissedGround;
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+        RefreshKilojouleText();
     }
 
     private void OnDisable()
     {
         MenuFallingSnack.OnSnackMissedGround -= HandleSnackMissedGround;
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+    }
+
+    private void HandleLanguageChanged(GameLanguage lang)
+    {
+        RefreshKilojouleText();
+    }
+
+    private void RefreshKilojouleText()
+    {
+        if (kilojouleCounterText != null)
+        {
+            kilojouleCounterText.text = LocalizationManager.Format("lbl_menu_kj_fmt", DemoKilojoules);
+        }
+    }
+
+    public void AddDemoKilojoules(int kj)
+    {
+        DemoKilojoules = Mathf.Max(0, DemoKilojoules + kj);
+        RefreshKilojouleText();
+    }
+
+    private bool ShouldCatchSnack(MenuFallingSnack snack)
+    {
+        if (snack == null) return false;
+        if (dropCatchDecisions.TryGetValue(snack, out var decision) && decision.dropId == snack.DropId)
+        {
+            return decision.shouldCatch;
+        }
+        if (dropCatchDecisions.Count > 64)
+        {
+            dropCatchDecisions.Clear();
+        }
+        bool pick = UnityEngine.Random.value <= catchChance;
+        dropCatchDecisions[snack] = (snack.DropId, pick);
+        return pick;
     }
 
     private void HandleSnackMissedGround(MenuFallingSnack snack)
@@ -185,6 +236,10 @@ public class MenuRobotCatcher : MonoBehaviour
         bobY += lookUpPosLiftY * lookUpBlend;
         bobY -= 0.13f * sadBlend;
 
+        float cheerNorm = happyTimer > 0f ? 1f - Mathf.Clamp01(happyTimer / Mathf.Max(0.05f, catchReactionDuration)) : 0f;
+        float cheerHop = happyTimer > 0f ? Mathf.Sin(cheerNorm * Mathf.PI) * cheerHopHeight : 0f;
+        bobY += cheerHop;
+
         transform.position = new Vector3(newX, baseY + bobY, transform.position.z);
 
         float tilt = Mathf.Clamp(-velX * 1.85f, -maxTiltDeg, maxTiltDeg);
@@ -192,6 +247,11 @@ public class MenuRobotCatcher : MonoBehaviour
         {
             float leanTowardSnack = Mathf.Clamp(-(target.transform.position.x - transform.position.x) * 2.2f, -5.5f, 5.5f);
             tilt += leanTowardSnack * lookUpBlend;
+        }
+        if (happyTimer > 0f)
+        {
+            // Energetic arm-raising celebration sway
+            tilt += Mathf.Sin(cheerNorm * Mathf.PI * 3.0f) * cheerSwayAngle;
         }
         if (sadBlend > 0.01f)
         {
@@ -202,11 +262,17 @@ public class MenuRobotCatcher : MonoBehaviour
 
         float popSx = Mathf.Lerp(1f, 0.965f, lookUpBlend) * Mathf.Lerp(1f, 1.05f, sadBlend);
         float popSy = Mathf.Lerp(1f, lookUpScaleLiftY, lookUpBlend) * Mathf.Lerp(1f, 0.92f, sadBlend);
+        if (happyTimer > 0f)
+        {
+            float cheerStretch = Mathf.Sin(cheerNorm * Mathf.PI) * 0.07f;
+            popSx *= 1f - cheerStretch * 0.45f;
+            popSy *= 1f + cheerStretch;
+        }
         if (popTimer > 0f)
         {
             float t = popTimer / Mathf.Max(0.01f, catchPopDuration);
-            popSx *= Mathf.Lerp(1f, 1.14f, t);
-            popSy *= Mathf.Lerp(1f, 0.89f, t);
+            popSx *= Mathf.Lerp(1f, 1.12f, t);
+            popSy *= Mathf.Lerp(1f, 0.90f, t);
         }
 
         transform.localScale = new Vector3(baseScale.x * popSx, baseScale.y * popSy, baseScale.z);
@@ -264,7 +330,11 @@ public class MenuRobotCatcher : MonoBehaviour
         for (int i = 0; i < snacks.Count; i++)
         {
             MenuFallingSnack s = snacks[i];
-            if (s == null || !s.gameObject.activeInHierarchy || s.HasTouchedGround)
+            if (s == null || !s.gameObject.activeInHierarchy || s.HasTouchedGround || s.IsDissolving)
+            {
+                continue;
+            }
+            if (!ShouldCatchSnack(s))
             {
                 continue;
             }
@@ -293,7 +363,11 @@ public class MenuRobotCatcher : MonoBehaviour
         for (int i = snacks.Count - 1; i >= 0; i--)
         {
             MenuFallingSnack s = snacks[i];
-            if (s == null || !s.gameObject.activeInHierarchy || s.HasTouchedGround)
+            if (s == null || !s.gameObject.activeInHierarchy || s.HasTouchedGround || s.IsDissolving)
+            {
+                continue;
+            }
+            if (!ShouldCatchSnack(s))
             {
                 continue;
             }
@@ -314,15 +388,15 @@ public class MenuRobotCatcher : MonoBehaviour
 
     public void PerformVisualCatch(MenuFallingSnack snack)
     {
-        if (snack == null || snack.HasTouchedGround)
+        if (snack == null || snack.HasTouchedGround || snack.IsDissolving)
         {
             return;
         }
 
         Vector3 fxPos = snack.transform.position;
-        int pts = snack.VisualPoints;
-        snack.MarkCaughtAndRecycle();
-        RegisterVisualCatch(fxPos, pts);
+        int kj = Mathf.Max(1, snack.VisualPoints);
+        snack.StartDissolveAndRecycle(dissolveDuration);
+        RegisterVisualCatch(fxPos, kj);
     }
 
     public void RegisterVisualCatch(Vector3 fxPos, int pts)
@@ -332,26 +406,25 @@ public class MenuRobotCatcher : MonoBehaviour
         happyTimer = catchReactionDuration;
         popTimer = catchPopDuration;
 
-        // Purely visual feedback — NEVER touches HighScore, ScoreData, or PlayerPrefs!
-        if (FlyingDeltaPool.Instance != null && bestTargetRect != null)
+        // ONLY catch animation in MainMenu: dissolved snack flies as pure KJ into KILOJOULE: top-right!
+        // Purely visual feedback — NEVER touches HighScore, ScoreData, Coins, or PlayerPrefs!
+        RectTransform target = kilojouleTargetRect != null ? kilojouleTargetRect : coinsTargetRect;
+        if (FlyingDeltaPool.Instance != null && target != null)
         {
-            Color scoreCol = pts >= 0 ? SnackinatorTheme.SemanticBonusGreen : SnackinatorTheme.SignalRed;
-            string scoreTxt = pts >= 0 ? $"+{pts}" : pts.ToString();
-            FlyingDeltaPool.Instance.SpawnWorldToTarget(fxPos, scoreIcon, scoreTxt, scoreCol, bestTargetRect, 0.96f);
-        }
-        if (CoinSlotInsertPool.Instance != null && (coinSlotAnchor != null || coinsTargetRect != null))
-        {
-            CoinSlotInsertPool.Instance.SpawnCoinInsertFromWorld(
-                fxPos + new Vector3(0.35f, 0.25f, 0f),
-                1,
+            FlyingDeltaPool.Instance.SpawnWorldToTarget(
+                fxPos,
                 null,
-                coinSlotAnchor != null ? coinSlotAnchor : coinsTargetRect,
-                coinsTargetRect);
+                $"+{pts} KJ",
+                SnackinatorTheme.SunGold,
+                target,
+                1.04f,
+                () => AddDemoKilojoules(pts));
         }
-        if (CatchSunburstPool.Instance != null)
+        else
         {
-            CatchSunburstPool.Instance.SpawnAt(fxPos, CatchSunburstPool.Instance.RegularColor, 0.92f);
+            AddDemoKilojoules(pts);
         }
+
         OnVisualSnackCaught?.Invoke(fxPos, pts);
         ApplySpriteState("Happy", happySprite != null ? happySprite : idleSprite);
     }

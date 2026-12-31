@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
             score.PlayerScore = 0f;
         }
 
-        highScore = PlayerPrefs.GetFloat(HighScoreKey, 300f);
+        highScore = Mathf.Max(ProgressionManager.GetEffectiveHighScore(), PlayerPrefs.GetFloat(HighScoreKey, 0f));
 
         TimerController activeTimer = time != null ? time : TimerController.instance;
         if (activeTimer != null)
@@ -81,15 +81,16 @@ public class GameManager : MonoBehaviour
         int hazardsHit = RunTracker.Instance != null ? RunTracker.Instance.HazardsHit : 0;
         int feverActivations = RunTracker.Instance != null ? RunTracker.Instance.FeverActivations : 0;
 
+        bool beatBest = highScore <= 0f ? (finalScore > 0f) : (finalScore > highScore);
         ComboSystem.Instance?.SaveComboStats();
-        ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, feverActivations);
+        ProgressionManager.RecordRunResult(finalScore, bestCombo, snacksCaught, powerUpsCaught, hazardsHit, feverActivations, beatBest);
 
         int roundedFinal = Mathf.Max(0, Mathf.RoundToInt(finalScore));
         PlayerPrefs.SetFloat(LastScoreKey, finalScore);
         PlayerPrefs.SetInt("LastRunQualifiesLeaderboard", ProgressionManager.QualifiesForLeaderboard(roundedFinal) ? 1 : 0);
         PlayerPrefs.SetInt("LastRunNameSaved", 0);
 
-        if (finalScore >= highScore)
+        if (beatBest)
         {
             PlayerPrefs.SetFloat(HighScoreKey, finalScore);
             PlayerPrefs.Save();

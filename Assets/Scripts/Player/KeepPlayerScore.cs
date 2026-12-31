@@ -1,11 +1,15 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class KeepPlayerScore : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI currentScore;
     [SerializeField] private TextMeshProUGUI highScoreText;
     [SerializeField] private TextMeshProUGUI comboStatusText;
+    [SerializeField] private TextMeshProUGUI comboHintSubText;
+    [SerializeField] private Image comboDecayFillBar;
+    [SerializeField] private TextMeshProUGUI[] comboTierBadges;
     [SerializeField] private TextMeshProUGUI liveCoinsText;
     [SerializeField] private TextMeshProUGUI difficultyBadgeText;
     [SerializeField] private TextMeshProUGUI keypadMiniDisplayText;
@@ -35,7 +39,7 @@ public class KeepPlayerScore : MonoBehaviour
     [SerializeField] private Color creamColor = new Color(0.961f, 0.969f, 1.000f, 1f);  // Ice White #F5F7FF
 
     private float lastDisplayedScore = float.MinValue;
-    private int lastLiveCoins;
+    private int coinsInsertedThisRun;
     private int lastStatusKey = int.MinValue;
     private DifficultyDefinition activeDifficulty;
 
@@ -72,27 +76,17 @@ public class KeepPlayerScore : MonoBehaviour
 
         if (highScoreText != null)
         {
-            highScoreText.text = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f)).ToString();
+            highScoreText.text = $"{ProgressionManager.GetSyncedBestKilojoules()} KJ";
         }
         if (difficultyBadgeText != null)
         {
-            if (activeDifficulty.mode == GameDifficultyMode.Normal)
-            {
-                difficultyBadgeText.text = "NORMAL";
-                difficultyBadgeText.color = turqColor;
-            }
-            else if (activeDifficulty.mode == GameDifficultyMode.Turbo)
-            {
-                difficultyBadgeText.text = $"TURBO x{activeDifficulty.scoreMultiplier:0.##}";
-                difficultyBadgeText.color = amberColor;
-            }
-            else
-            {
-                difficultyBadgeText.text = $"CHAOS x{activeDifficulty.scoreMultiplier:0.##}";
-                difficultyBadgeText.color = coralColor;
-            }
+            difficultyBadgeText.text = $"{activeDifficulty.displayName.ToUpperInvariant()} x{activeDifficulty.scoreMultiplier:0.##}";
+            if (activeDifficulty.mode == GameDifficultyMode.Normal) difficultyBadgeText.color = turqColor;
+            else if (activeDifficulty.mode == GameDifficultyMode.Turbo) difficultyBadgeText.color = amberColor;
+            else difficultyBadgeText.color = coralColor;
         }
 
+        coinsInsertedThisRun = 0;
         RefreshScoreDisplay();
         RefreshStatusText();
     }
@@ -191,31 +185,33 @@ public class KeepPlayerScore : MonoBehaviour
                 }
                 break;
             default:
-                string scoreLabel = mult > 1 ? $"+{roundedGain} x{mult}" : $"+{roundedGain}";
+                string scoreLabel = mult > 1 ? $"+{roundedGain} KJ x{mult}" : $"+{roundedGain} KJ";
                 FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos, scoreIcon, scoreLabel, bonusGreen, scoreTargetRect, mult > 1 ? 1.12f : 1.02f);
                 if (mult >= 2)
                 {
                     FlyingDeltaPool.Instance?.SpawnWorldToTarget(popupPos + Vector3.up * 0.35f, comboIcon, $"x{mult}", bonusGreen, comboTargetRect, 0.98f);
                 }
+
+                // EXACTLY 1 Coin inserted from the RIGHT robot arm per Regular Snack catch!
+                coinsInsertedThisRun++;
+                GameRobotArmsController.Instance?.TriggerRightArmCoinInsert();
+                if (CoinSlotInsertPool.Instance != null)
+                {
+                    Vector3 coinOrigin = GameRobotArmsController.Instance != null
+                        ? GameRobotArmsController.Instance.GetRightArmCoinSpawnWorldPos()
+                        : (popupPos + Vector3.right * 0.5f);
+                    CoinSlotInsertPool.Instance.SpawnCoinInsertFromWorld(
+                        coinOrigin,
+                        1,
+                        coinSlotWorldTarget,
+                        null,
+                        coinsTargetRect,
+                        () => VendingMachineDetailFX.Instance?.TriggerCoinSlotInsertFlash());
+                }
                 break;
         }
 
-        int prevCoins = lastLiveCoins;
         RefreshScoreDisplay();
-        if (lastLiveCoins > prevCoins)
-        {
-            int coinDelta = lastLiveCoins - prevCoins;
-            if (CoinSlotInsertPool.Instance != null)
-            {
-                CoinSlotInsertPool.Instance.SpawnCoinInsertFromWorld(
-                    popupPos + Vector3.right * 0.35f,
-                    coinDelta,
-                    coinSlotWorldTarget,
-                    null,
-                    coinsTargetRect,
-                    () => VendingMachineDetailFX.Instance?.TriggerCoinSlotInsertFlash());
-            }
-        }
     }
 
     private void Update()
@@ -223,6 +219,13 @@ public class KeepPlayerScore : MonoBehaviour
         if (scoreData != null && !Mathf.Approximately(scoreData.PlayerScore, lastDisplayedScore))
         {
             RefreshScoreDisplay();
+        }
+        if (comboDecayFillBar != null)
+        {
+            comboDecayFillBar.fillAmount = ComboSystem.Instance != null ? ComboSystem.Instance.ComboDecayNormalized : 0f;
+            comboDecayFillBar.color = (ComboSystem.Instance != null && ComboSystem.Instance.IsFeverActive)
+                ? coralColor
+                : (ComboSystem.Instance != null && ComboSystem.Instance.EffectiveMultiplier >= 2 ? amberColor : turqColor);
         }
         RefreshStatusText();
     }
@@ -232,14 +235,10 @@ public class KeepPlayerScore : MonoBehaviour
         if (scoreData == null) return;
         lastDisplayedScore = scoreData.PlayerScore;
         int roundedScore = Mathf.RoundToInt(lastDisplayedScore);
-        if (currentScore != null) currentScore.text = roundedScore.ToString();
-        int bestCombo = ComboSystem.Instance != null ? ComboSystem.Instance.BestCombo : 0;
-        int scoreCoins = Mathf.Max(0, Mathf.RoundToInt((roundedScore / 10f) * activeDifficulty.coinMultiplier));
-        int comboCoins = Mathf.Max(0, bestCombo / 3);
-        lastLiveCoins = scoreCoins + comboCoins;
+        if (currentScore != null) currentScore.text = $"{roundedScore} KJ";
         if (liveCoinsText != null)
         {
-            liveCoinsText.text = $"+{lastLiveCoins}";
+            liveCoinsText.text = $"{coinsInsertedThisRun}";
         }
     }
 
@@ -311,7 +310,59 @@ public class KeepPlayerScore : MonoBehaviour
         else
         {
             comboStatusText.text = LocalizationManager.Get("hud_ready");
-            comboStatusText.color = new Color(creamColor.r, creamColor.g, creamColor.b, 0.50f);
+            comboStatusText.color = new Color(creamColor.r, creamColor.g, creamColor.b, 0.72f);
+        }
+
+        if (comboHintSubText != null)
+        {
+            if (combo <= 0)
+            {
+                comboHintSubText.text = LocalizationManager.Get("combo_hint_idle");
+                comboHintSubText.color = SnackinatorTheme.MutedLavender;
+            }
+            else if (cs != null && combo < cs.Tier2Combo)
+            {
+                comboHintSubText.text = LocalizationManager.Format("combo_hint_next_fmt", cs.Tier2Combo - combo, 2);
+                comboHintSubText.color = amberColor;
+            }
+            else if (cs != null && combo < cs.Tier3Combo)
+            {
+                comboHintSubText.text = LocalizationManager.Format("combo_hint_next_fmt", cs.Tier3Combo - combo, 3);
+                comboHintSubText.color = amberColor;
+            }
+            else if (cs != null && combo < cs.FeverComboStep)
+            {
+                comboHintSubText.text = LocalizationManager.Format("combo_hint_fever_fmt", cs.FeverComboStep - combo);
+                comboHintSubText.color = coralColor;
+            }
+            else if (cs != null && combo < cs.Tier4Combo)
+            {
+                comboHintSubText.text = LocalizationManager.Format("combo_hint_next_fmt", cs.Tier4Combo - combo, 4);
+                comboHintSubText.color = mintColor;
+            }
+            else if (cs != null && combo < cs.Tier5Combo)
+            {
+                comboHintSubText.text = LocalizationManager.Format("combo_hint_next_fmt", cs.Tier5Combo - combo, 5);
+                comboHintSubText.color = mintColor;
+            }
+            else
+            {
+                comboHintSubText.text = LocalizationManager.Get("combo_hint_max");
+                comboHintSubText.color = mintColor;
+            }
+        }
+
+        if (comboTierBadges != null && comboTierBadges.Length > 0)
+        {
+            int[] thresholds = { 3, 6, 8, 10 };
+            for (int i = 0; i < comboTierBadges.Length && i < thresholds.Length; i++)
+            {
+                if (comboTierBadges[i] == null) continue;
+                bool reached = combo >= thresholds[i] || (i == 2 && fever);
+                comboTierBadges[i].color = reached
+                    ? (i == 2 ? coralColor : (i == 3 ? mintColor : amberColor))
+                    : new Color(creamColor.r, creamColor.g, creamColor.b, 0.34f);
+            }
         }
     }
 }

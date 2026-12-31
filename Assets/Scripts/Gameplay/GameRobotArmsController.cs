@@ -10,6 +10,8 @@ using UnityEngine.Rendering.Universal;
 /// </summary>
 public class GameRobotArmsController : MonoBehaviour
 {
+    public static GameRobotArmsController Instance { get; private set; }
+
     [Header("Arm References")]
     [SerializeField] private Transform leftArm;
     [SerializeField] private Transform rightArm;
@@ -57,6 +59,12 @@ public class GameRobotArmsController : MonoBehaviour
     [SerializeField] private float catchKickDuration = 0.22f;
     [SerializeField] private float hazardRecoilOffset = 0.55f;
 
+    [Header("Right-Arm Coin Insert Animation")]
+    [SerializeField] private float coinThrowDuration = 0.28f;
+    [SerializeField] private Vector2 coinThrowOffset = new Vector2(-1.15f, 3.2f);
+    [SerializeField] private float coinThrowAngle = 24f;
+    [SerializeField] private Vector3 rightHandTipLocalOffset = new Vector3(-1.35f, 1.55f, 0f);
+
     [Header("Idle Breath")]
     [SerializeField] private float idleBreathAmplitude = 0.14f;
     [SerializeField] private float idleBreathSpeed = 2.0f;
@@ -69,6 +77,7 @@ public class GameRobotArmsController : MonoBehaviour
     private float rightBaseRotZ;
     private float catchKickTimer;
     private float hazardKickTimer;
+    private float rightCoinThrowTimer;
     private float smoothNormX;
     private float smoothNormY;
 
@@ -77,6 +86,7 @@ public class GameRobotArmsController : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         mpb = new MaterialPropertyBlock();
         if (playerMovement == null) playerMovement = FindAnyObjectByType<PlayerMovement>();
         if (armMovement == null) armMovement = FindAnyObjectByType<AutomaticMovement>();
@@ -100,6 +110,23 @@ public class GameRobotArmsController : MonoBehaviour
         Color skin = ProgressionManager.GetSelectedSkin().color;
         if (leftArmRenderer != null) leftArmRenderer.color = skin;
         if (rightArmRenderer != null) rightArmRenderer.color = skin;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public void TriggerRightArmCoinInsert()
+    {
+        rightCoinThrowTimer = Mathf.Max(0.10f, coinThrowDuration);
+    }
+
+    public Vector3 GetRightArmCoinSpawnWorldPos()
+    {
+        return rightArm != null
+            ? rightArm.TransformPoint(rightHandTipLocalOffset)
+            : new Vector3(9.8f, -9.2f, 0f);
     }
 
     private void OnEnable()
@@ -174,11 +201,19 @@ public class GameRobotArmsController : MonoBehaviour
             leftArm.localEulerAngles = new Vector3(0f, 0f, lrot);
         }
 
+        float throwT = 0f;
+        if (rightCoinThrowTimer > 0f)
+        {
+            rightCoinThrowTimer = Mathf.Max(0f, rightCoinThrowTimer - dt);
+            float norm = 1f - (rightCoinThrowTimer / Mathf.Max(0.05f, coinThrowDuration));
+            throwT = Mathf.Sin(norm * Mathf.PI);
+        }
+
         if (rightArm != null)
         {
-            float rx = rightBasePos.x + smoothNormX * horizontalFollowX - kickT * catchKickOffset + recoilT * hazardRecoilOffset + shakeX;
-            float ry = rightBasePos.y + smoothNormY * verticalFollowY - breath + returnDrop + kickT * 0.34f;
-            float rrot = rightBaseRotZ - smoothNormX * maxTiltDegrees + kickT * catchKickAngle - recoilT * 12f;
+            float rx = rightBasePos.x + smoothNormX * horizontalFollowX - kickT * catchKickOffset + recoilT * hazardRecoilOffset + shakeX + throwT * coinThrowOffset.x;
+            float ry = rightBasePos.y + smoothNormY * verticalFollowY - breath + returnDrop + kickT * 0.34f + throwT * coinThrowOffset.y;
+            float rrot = rightBaseRotZ - smoothNormX * maxTiltDegrees + kickT * catchKickAngle - recoilT * 12f + throwT * coinThrowAngle;
             rightArm.localPosition = new Vector3(rx, ry, rightBasePos.z);
             rightArm.localEulerAngles = new Vector3(0f, 0f, rrot);
         }

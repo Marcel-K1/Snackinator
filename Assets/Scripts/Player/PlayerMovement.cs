@@ -16,8 +16,12 @@ public class PlayerMovement : MonoBehaviour
     private Camera mainCam;
     private bool isDragging;
     private float targetWorldX;
+    private float targetWorldY;
     private float keyboardInput;
     private int activeFingerId = -1;
+
+    public bool IsPointerDragging => isDragging;
+    public float PointerWorldY => targetWorldY;
 
     public float SpeedPlayer
     {
@@ -170,6 +174,7 @@ public class PlayerMovement : MonoBehaviour
         float distance = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
         Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, distance));
         targetWorldX = Mathf.Clamp(worldPos.x, minX, maxX);
+        targetWorldY = worldPos.y;
     }
 
     private static bool IsPointerOverUI(int fingerId)

@@ -5,8 +5,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Clean, live-localized (EN + DE) Bonus & Malus item overview panel inside Settings.
-/// Shows icon, BONUS/MALUS tag, item title, and concise effect/duration description.
+/// HELP submenu in MainMenu (live-localized EN + DE):
+/// Displays both Snack energy values (Kilojoule) AND Bonus & Malus items cleanly.
 /// </summary>
 public class ItemGuidePanelUI : MonoBehaviour
 {
@@ -21,16 +21,31 @@ public class ItemGuidePanelUI : MonoBehaviour
         public TextMeshProUGUI descText;
     }
 
+    [Serializable]
+    public struct SnackEnergyRow
+    {
+        public string nameKey;
+        public int kilojoules;
+        public Image iconImage;
+        public TextMeshProUGUI nameText;
+        public TextMeshProUGUI kjText;
+    }
+
     [Header("Panel Wiring")]
+    [SerializeField] private GameObject returnPanelRoot;
     [SerializeField] private GameObject optionsMenuRoot;
     [SerializeField] private TextMeshProUGUI headerText;
+    [SerializeField] private TextMeshProUGUI snacksSectionHeader;
+    [SerializeField] private TextMeshProUGUI itemsSectionHeader;
     [SerializeField] private Button backButton;
+    [SerializeField] private SnackEnergyRow[] snackRows;
     [SerializeField] private GuideRow[] rows;
 
     [Header("Tag Colors (Hybrid Semantic)")]
     [SerializeField] private Color bonusTagColor = new Color(0.235f, 0.902f, 0.478f, 1f); // Semantic Bonus Green #3CE67A
     [SerializeField] private Color malusTagColor = new Color(1.000f, 0.000f, 0.498f, 1f); // Sunset Magenta #FF007F
 
+    public SnackEnergyRow[] SnackRows => snackRows;
     public GuideRow[] Rows => rows;
     public Button BackButton => backButton;
 
@@ -63,6 +78,7 @@ public class ItemGuidePanelUI : MonoBehaviour
         }
         UINeonButtonStyle.ResetFocusState();
         MenuBackgroundPause.SetPaused(true);
+        if (returnPanelRoot != null) returnPanelRoot.SetActive(false);
         if (optionsMenuRoot != null) optionsMenuRoot.SetActive(false);
         gameObject.SetActive(true);
         Refresh();
@@ -76,15 +92,51 @@ public class ItemGuidePanelUI : MonoBehaviour
         }
         UINeonButtonStyle.ResetFocusState();
         gameObject.SetActive(false);
-        if (optionsMenuRoot != null) optionsMenuRoot.SetActive(true);
-        MenuBackgroundPause.SetPaused(optionsMenuRoot != null);
+        if (returnPanelRoot != null)
+        {
+            returnPanelRoot.SetActive(true);
+            MenuBackgroundPause.SetPaused(false);
+        }
+        else if (optionsMenuRoot != null)
+        {
+            optionsMenuRoot.SetActive(true);
+            MenuBackgroundPause.SetPaused(true);
+        }
+        else
+        {
+            MenuBackgroundPause.SetPaused(false);
+        }
     }
 
     public void Refresh()
     {
         if (headerText != null)
         {
-            headerText.text = LocalizationManager.Get("title_items_guide");
+            headerText.text = LocalizationManager.Get("title_help");
+        }
+        if (snacksSectionHeader != null)
+        {
+            snacksSectionHeader.text = LocalizationManager.Get("hdr_help_snacks");
+        }
+        if (itemsSectionHeader != null)
+        {
+            itemsSectionHeader.text = LocalizationManager.Get("hdr_help_items");
+        }
+        if (snackRows != null)
+        {
+            for (int i = 0; i < snackRows.Length; i++)
+            {
+                var sr = snackRows[i];
+                if (sr.nameText != null && !string.IsNullOrEmpty(sr.nameKey))
+                {
+                    sr.nameText.text = LocalizationManager.Get(sr.nameKey);
+                }
+                if (sr.kjText != null)
+                {
+                    sr.kjText.text = $"{sr.kilojoules} KJ";
+                    sr.kjText.color = SnackinatorTheme.SunGold;
+                }
+            }
         }
         if (rows == null) return;
         for (int i = 0; i < rows.Length; i++)

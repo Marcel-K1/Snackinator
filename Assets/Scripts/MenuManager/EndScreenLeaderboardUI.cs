@@ -66,7 +66,7 @@ public class EndScreenLeaderboardUI : MonoBehaviour
 
     private void RefreshDisplay()
     {
-        int highScore = Mathf.RoundToInt(PlayerPrefs.GetFloat(GameManager.HighScoreKey, 300f));
+        int highScore = ProgressionManager.GetSyncedBestKilojoules();
         string runSummary = PlayerPrefs.GetString(ProgressionManager.LastRunSummaryKey, string.Empty);
 
         if (scoreSummaryText != null)
